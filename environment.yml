@@ -1,0 +1,16 @@
+name: bto_visualiser
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - pandas=3.1.0
+  - requests=2.34.2
+  - python-dotenv=1.2.4
+  - pdfplumber=0.11.10
+  - playwright-python=1.64.1
+  - nodejs=26.12.1
+  - pyyaml=6.0.3
+  - pypdf=6.21.4
+  - networkx=3.7
+  - pytest=9.2.0
+  - ruff=0.17.2

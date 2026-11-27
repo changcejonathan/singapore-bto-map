@@ -1,0 +1,14 @@
+policy_id,category,ceiling_sgd,extended_family_ceiling_sgd,family_nucleus_ceiling_sgd,source_ref
+INCOME_CEILINGS_2026-02,2-room Flexi 99-year lease,7000,21000,14000,annex_b_2026-11-06T0218.pdf p2 Table B(1); p2 note
+INCOME_CEILINGS_2026-02,2-room Flexi short lease,14000,21000,14000,annex_b_2026-11-06T0218.pdf p2 Table B(1); p2 note
+INCOME_CEILINGS_2026-02,3-room,14000,21000,14000,annex_b_2026-11-06T0218.pdf p2 Table B(1); p2 note
+INCOME_CEILINGS_2026-02,3Gen,21000,21000,14000,annex_b.pdf p1 Table B; p1 note
+INCOME_CEILINGS_2026-02,4-room,14000,21000,14000,annex_b_2026-11-06T0218.pdf p2 Table B(1); p2 note
+INCOME_CEILINGS_2026-02,5-room,14000,21000,14000,annex_b_2026-11-06T0218.pdf p2 Table B(1); p2 note
+INCOME_CEILINGS_2026-08,2-room Flexi 99-year lease,8000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note
+INCOME_CEILINGS_2026-08,2-room Flexi short lease,16000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note
+INCOME_CEILINGS_2026-08,3-room,16000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note
+INCOME_CEILINGS_2026-08,3Gen,24000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note
+INCOME_CEILINGS_2026-08,4-room,16000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note
+INCOME_CEILINGS_2026-08,5-room,16000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note
+INCOME_CEILINGS_2026-08,CCA,16000,24000,16000,annex_b_2026-11-06T0211.pdf p1 Table B; p2 note

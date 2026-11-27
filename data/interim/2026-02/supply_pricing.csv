@@ -1,0 +1,23 @@
+release,project_name,flat_type,flat_type_printed,flat_variant,lease_years,units,floor_area_sqm,floor_area_min_sqm,floor_area_max_sqm,internal_floor_area_sqm,internal_floor_area_min_sqm,internal_floor_area_max_sqm,price_min,price_max,est_wait_months,white_option,white_price_reduction_sgd,source_file,source_ref,extractor_version
+2026-02,Sembawang Voyage,2-room Flexi,2-room Flexi,,99,81,40,40,40,38,38,38,150000,187000,44,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Voyage,2-room Flexi,2-room Flexi,,99,210,48,48,48,46,46,46,175000,228000,44,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Voyage,4-room,4-room,,99,454,93,93,93,90,90,90,304000,422000,44,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Voyage,5-room,5-room,,99,428,113,113,113,110,110,110,439000,582000,44,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Deck,2-room Flexi,2-room Flexi,,99,42,40,40,40,38,38,38,158000,190000,33,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Deck,2-room Flexi,2-room Flexi,,99,146,48,48,48,46,46,46,175000,237000,33,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Deck,3-room,3-room,,99,84,69,69,69,66,66,66,261000,343000,33,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Deck,4-room,4-room,,99,271,93,93,93,90,90,90,338000,426000,33,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Sembawang Deck,5-room,5-room,,99,234,113,113,113,110,110,110,479000,585000,33,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Tampines Bliss,3-room,3-room,,99,80,69,69,69,66,66,66,363000,444000,23,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Tampines Bliss,4-room,4-room,,99,204,94,94,94,90,90,90,481000,600000,23,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Tampines Nova,2-room Flexi,2-room Flexi,,99,24,40,40,40,38,38,38,197000,235000,32,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Tampines Nova,2-room Flexi,2-room Flexi,,99,98,48,48,48,46,46,46,214000,292000,32,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Tampines Nova,4-room,4-room,,99,133,93,93,93,90,90,90,459000,602000,32,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Kim Keat Crest,2-room Flexi,2-room Flexi,,99,58,40,40,40,38,38,38,203000,253000,37,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Kim Keat Crest,2-room Flexi,2-room Flexi,,99,219,48,48,48,46,46,46,229000,304000,37,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Kim Keat Crest,3-room,3-room,,99,87,67,67,67,64,64,64,356000,450000,37,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Kim Keat Crest,4-room,4-room,,99,787,89,89,89,86,86,86,455000,624000,37,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Redhill Peaks,2-room Flexi,2-room Flexi,,99,92,40,40,40,38,38,38,215000,295000,55,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Redhill Peaks,2-room Flexi,2-room Flexi,,99,276,49,49,49,46,46,46,257000,373000,55,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Redhill Peaks,3-room,3-room,,99,91,67,67,67,64,64,64,385000,537000,55,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1
+2026-02,Redhill Peaks,4-room,4-room,,99,593,90,90,90,86,86,86,563000,783000,55,false,,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a),1

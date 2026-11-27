@@ -1,0 +1,208 @@
+slot,rule,ok,detail
+project_roster,required release,pass,all filled
+project_roster,required project_name,pass,all filled
+project_roster,required town,pass,all filled
+project_roster,required classification,pass,all filled
+project_roster,allowed classification,pass,all allowed
+project_roster,"unique_key ['release', 'project_name']",pass,"7 rows, keys unique"
+project_roster,"covers ['release', 'project_name'] supply_pricing",pass,same 7 keys as supply_pricing
+project_roster,sum_equals release_total_units supply_pricing,pass,"('2026-06',): 6952"
+subsidy_recovery,required release,pass,all filled
+subsidy_recovery,required project_name,pass,all filled
+subsidy_recovery,required classification,pass,all filled
+subsidy_recovery,allowed classification,pass,all allowed
+subsidy_recovery,required subsidy_recovery_pct,pass,all filled
+subsidy_recovery,"unique_key ['release', 'project_name']",pass,"4 rows, keys unique"
+subsidy_recovery,range subsidy_recovery_pct 1 100,pass,within 1..100
+subsidy_recovery,"covers ['release', 'project_name'] project_roster",pass,same 4 keys as project_roster
+supply_pricing,required release,pass,all filled
+supply_pricing,required project_name,pass,all filled
+supply_pricing,required flat_type,pass,all filled
+supply_pricing,allowed flat_type,pass,all allowed
+supply_pricing,required flat_type_printed,pass,all filled
+supply_pricing,allowed flat_variant,pass,all allowed
+supply_pricing,required lease_years,pass,all filled
+supply_pricing,required units,pass,all filled
+supply_pricing,required floor_area_sqm,pass,all filled
+supply_pricing,required floor_area_min_sqm,pass,all filled
+supply_pricing,required floor_area_max_sqm,pass,all filled
+supply_pricing,required internal_floor_area_sqm,pass,all filled
+supply_pricing,required internal_floor_area_min_sqm,pass,all filled
+supply_pricing,required internal_floor_area_max_sqm,pass,all filled
+supply_pricing,required price_min,pass,all filled
+supply_pricing,required price_max,pass,all filled
+supply_pricing,required est_wait_months,pass,all filled
+supply_pricing,required white_option,pass,all filled
+supply_pricing,"unique_key ['release', 'project_name', 'flat_type', 'flat_variant', 'floor_area_sqm']",pass,"28 rows, keys unique"
+supply_pricing,positive_int units,pass,all positive integers
+supply_pricing,positive_int lease_years,pass,all positive integers
+supply_pricing,min_le_max price_min price_max,pass,price_min <= price_max
+supply_pricing,min_le_max floor_area_min_sqm floor_area_max_sqm,pass,floor_area_min_sqm <= floor_area_max_sqm
+supply_pricing,min_le_max internal_floor_area_min_sqm internal_floor_area_max_sqm,pass,internal_floor_area_min_sqm <= internal_floor_area_max_sqm
+supply_pricing,pattern est_wait_months,pass,all match '\\d+( ?/ ?\\d+)?'
+supply_pricing,required_if white_price_reduction_sgd,pass,filled wherever white_option=true
+supply_pricing,sequence,pass,enforced in the extractor (flexi_lease_table)
+hdb_resale_comparables,required release,pass,all filled
+hdb_resale_comparables,required project_name,pass,all filled
+hdb_resale_comparables,required flat_type,pass,all filled
+hdb_resale_comparables,allowed flat_type,pass,all allowed
+hdb_resale_comparables,required no_comparables,pass,all filled
+hdb_resale_comparables,required comparable_lease_note,pass,all filled
+hdb_resale_comparables,"unique_key ['release', 'project_name', 'flat_type']",pass,"21 rows, keys unique"
+hdb_resale_comparables,min_le_max resale_price_min resale_price_max,pass,resale_price_min <= resale_price_max
+hdb_resale_comparables,required_if resale_price_min,pass,filled wherever no_comparables=false
+hdb_resale_comparables,plain_text comparable_lease_note,pass,"no forbidden text, all within 400 chars"
+hdb_resale_comparables,"covers ['release', 'project_name'] project_roster",pass,same 7 keys as project_roster
+hdb_resale_comparables,"matches ['resale_price_min', 'resale_price_max']",pass,all 21 Annex A project x flat type rows agree
+income_ceilings,required release,pass,all filled
+income_ceilings,required project_name,pass,all filled
+income_ceilings,required category,pass,all filled
+income_ceilings,allowed category,pass,all allowed
+income_ceilings,required ceiling_sgd,pass,all filled
+income_ceilings,required extended_family_ceiling_sgd,pass,all filled
+income_ceilings,required family_nucleus_ceiling_sgd,pass,all filled
+income_ceilings,"unique_key ['release', 'project_name', 'category']",pass,"28 rows, keys unique"
+income_ceilings,positive_int ceiling_sgd,pass,all positive integers
+income_ceilings,consistent_within ceiling_sgd,pass,one value per group in 6 groups
+income_ceilings,"covers ['release', 'project_name'] project_roster",pass,same 7 keys as project_roster
+application_rates,required release,pass,all filled
+application_rates,required as_at,pass,all filled
+application_rates,required final,pass,all filled
+application_rates,required section,pass,all filled
+application_rates,allowed section,pass,all allowed
+application_rates,allowed applicant_group,pass,all allowed
+application_rates,required rate,pass,all filled
+application_rates,required is_median,pass,all filled
+application_rates,"unique_key ['release', 'as_at', 'section', 'town', 'flat_type_printed', 'applicant_group']",pass,"48 rows, keys unique"
+application_rates,required_unless applicant_group,pass,filled wherever section isn't Community Care Apartments
+application_rates,range rate 0 10000,pass,within 0..10000
+application_rates,positive_int units,pass,all positive integers
+application_rates,units_match_supply supply_pricing,pass,16 rows over 1 as_at date(s) equal supply_pricing; every supply project x flat type in exactly one row
+supply_pricing,Annex A sections = Table 1 classification,pass,7 projects agree
+subsidy_recovery,Table 2 classification = Table 1,pass,4 projects agree
+project_roster,lead paragraph project count = Table 1 rows,pass,7 = 7 (press_release.html lead para)
+supply_pricing,price ranges in supply table text = cells,pass,28 (annex_a.pdf p1)
+supply_pricing,second price set covers the supply rows,pass,"Sembawang Portico: {'2-room Flexi': 2, '3-room': 1, '4-room': 1, '5-room': 1} (annex_a.pdf p2 note 5)"
+supply_pricing,second price set covers the supply rows,pass,"Sembawang Brook: {'2-room Flexi': 2, '3-room': 1, '4-room': 1, '5-room': 1, '3Gen': 1} (annex_a.pdf p2 note 5)"
+supply_pricing,price ranges in lease table text = cells,pass,34 (annex_a.pdf p5)
+supply_pricing,price ranges in lease table text = cells,pass,62 (annex_a.pdf p6)
+supply_pricing,leases in order,pass,Sembawang Portico: 15 20 25 30 35 40 45 99 (annex_a.pdf p5 Table A(1)(i))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Sembawang Portico: [(142000, 184000), (157000, 225000)] (annex_a.pdf p5 Table A(1)(i))"
+supply_pricing,leases in order,pass,Sembawang Brook: 15 20 25 30 35 40 45 99 (annex_a.pdf p5 Table A(1)(i))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Sembawang Brook: [(139000, 187000), (164000, 218000)] (annex_a.pdf p5 Table A(1)(i))"
+supply_pricing,leases in order,pass,Woodgrove Acres: 15 20 25 30 35 40 45 99 (annex_a.pdf p6 Table A(1)(i))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Woodgrove Acres: [(137000, 170000), (164000, 211000)] (annex_a.pdf p6 Table A(1)(i))"
+supply_pricing,leases in order,pass,Kebun Baru Breeze: 15 20 25 30 35 40 45 99 (annex_a.pdf p6 Table A(1)(i))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Kebun Baru Breeze: [(191000, 275000), (255000, 349000)] (annex_a.pdf p6 Table A(1)(i))"
+supply_pricing,leases in order,pass,Lakeview Cascadia: 15 20 25 30 35 40 45 99 (annex_a.pdf p6 Table A(1)(i))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Lakeview Cascadia: [(216000, 287000), (257000, 361000)] (annex_a.pdf p6 Table A(1)(i))"
+supply_pricing,leases in order,pass,Berlayar Rise: 15 20 25 30 35 40 45 99 (annex_a.pdf p6 Table A(1)(i))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Berlayar Rise: [(247000, 341000), (296000, 406000)] (annex_a.pdf p6 Table A(1)(i))"
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,8 (annex_a.pdf p3)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,8 (annex_a.pdf p3)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,4 (annex_a.pdf p3)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,4 (annex_a.pdf p4)
+hdb_resale_comparables,page-break continuation,pass,"Woodgrove Acres: first on p4, before the project's '#' note (annex_a.pdf p4 Table A(1)(d))"
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,3 (annex_a.pdf p4)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,3 (annex_a.pdf p4)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,3 (annex_a.pdf p4)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,5 (annex_a.pdf p5)
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Sembawang Portico: no '-' rows (annex_a.pdf p3 Table A(1)(b))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Sembawang Brook: no '-' rows (annex_a.pdf p3 Table A(1)(c))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Woodgrove Acres: no '-' rows (annex_a.pdf p4 Table A(1)(d))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Kebun Baru Ridge: 3-room (annex_a.pdf p4 Table A(1)(e))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Kebun Baru Breeze: 2-room (annex_a.pdf p4 Table A(1)(f))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Lakeview Cascadia: 2-room (annex_a.pdf p4 Table A(1)(g))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Berlayar Rise: 2-room (annex_a.pdf p5 Table A(1)(h))
+income_ceilings,class in row label = roster,pass,Lakeview Cascadia: Prime (annex_b.pdf p1 Table B)
+income_ceilings,class in row label = roster,pass,Berlayar Rise: Prime (annex_b.pdf p1 Table B)
+income_ceilings,class in row label = roster,pass,Kebun Baru Ridge: Plus (annex_b.pdf p1 Table B)
+income_ceilings,class in row label = roster,pass,Kebun Baru Breeze: Plus (annex_b.pdf p1 Table B)
+income_ceilings,class in row label = roster,pass,Sembawang Portico: Standard (annex_b.pdf p1 Table B)
+income_ceilings,class in row label = roster,pass,Sembawang Brook: Standard (annex_b.pdf p1 Table B)
+income_ceilings,class in row label = roster,pass,Woodgrove Acres: Standard (annex_b.pdf p1 Table B)
+income_ceilings,'$' figures in text = cells = records,pass,28 (annex_b.pdf p1)
+income_ceilings,note follows the BTO table,pass,"For an extended family, the income ceiling is $21,000. The income ceiling for each family nucleus cannot exceed $14,000 (annex_b.pdf p1)"
+application_rates,final,pass,as at 11:59pm on 24 June 2026 = sections' as_at (rates_2026-11-06T0151.html line 21)
+application_rates,2-Room Flexi BTO Flats: rows read,pass,"5 town rows, 1 MEDIAN row(s), 4 rate column(s) (rates_2026-11-06T0151.html table 1)"
+application_rates,3-Room and Bigger BTO Flats: rows read,pass,"11 town rows, 1 MEDIAN row(s), 2 rate column(s) (rates_2026-11-06T0151.html table 2)"
+application_rates,towns and projects in roster,pass,every town cell's projects are in the roster with that town and class (separator '(?:▪|- )') (rates_2026-11-06T0151.html )
+site_plan,required release,pass,all filled
+site_plan,required project_name,pass,all filled
+site_plan,required block,pass,all filled
+site_plan,required storeys,pass,all filled
+site_plan,required tenure,pass,all filled
+site_plan,allowed tenure,pass,all allowed
+site_plan,allowed flat_variant,pass,all allowed
+site_plan,required units,pass,all filled
+site_plan,"unique_key ['release', 'project_name', 'block', 'tenure', 'flat_type', 'flat_variant']",pass,"89 rows, keys unique"
+site_plan,"references ['release', 'project_name'] project_roster",pass,every key is in project_roster
+site_plan,required_if flat_type,pass,filled wherever tenure=home_ownership
+site_plan,positive_int units,pass,all positive integers
+site_plan,pattern storeys,pass,all match '^\\d+(/\\d+)?$'
+site_plan,sums_match units supply_pricing,pass,22 groups equal supply_pricing both ways (total 6952)
+application_rates,final as_at = status.csv closed date,pass,final rates as at 2026-06-24; closed 2026-06-24
+projects,subsidy_recovery_status agrees with press release Table 2,pass,"{'Plus': 'per_project', 'Prime': 'per_project', 'Standard': 'none'} for 7 projects; per_project exactly where Table 2 prints a percentage"
+required_slots,missing_slots.csv,pass,none listed
+releases,table key ['release'],pass,"1 rows, keys unique"
+projects,table key ['project_id'],pass,"7 rows, keys unique"
+flat_types,"table key ['project_id', 'flat_type', 'flat_variant', 'floor_area_sqm']",pass,"28 rows, keys unique"
+hdb_resale_comparables,"table key ['project_id', 'flat_type']",pass,"21 rows, keys unique"
+application_rates,"table key ['release', 'as_at', 'section', 'town', 'flat_type_printed', 'applicant_group']",pass,"48 rows, keys unique"
+resale_levels,window complete and every pair built,pass,22 project x flat type rows
+site_location,Sembawang Portico: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1530255103: 1.458658,103.813682"
+site_location,Sembawang Brook: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1530255101: 1.459889,103.813029"
+site_location,Woodgrove Acres: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1335101565: 1.427694,103.782802"
+site_location,Kebun Baru Ridge: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/292420396: 1.37638,103.835567"
+site_location,Kebun Baru Breeze: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1266719054: 1.368258,103.832367"
+site_location,Lakeview Cascadia: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1528464453: 1.349047,103.83612"
+site_location,Berlayar Rise: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1423013740: 1.269304,103.809111"
+site_location,required release,pass,all filled
+site_location,required project_name,pass,all filled
+site_location,required lat,pass,all filled
+site_location,required lon,pass,all filled
+site_location,required location_method,pass,all filled
+site_location,allowed location_method,pass,all allowed
+site_location,required outline,pass,all filled
+site_location,required outline_method,pass,all filled
+site_location,allowed outline_method,pass,all allowed
+site_location,required confirmed_by,pass,left to the required-slot check (all filled)
+site_location,required confirmed_on,pass,left to the required-slot check (all filled)
+site_location,"unique_key ['release', 'project_name']",pass,"7 rows, keys unique"
+site_location,"references ['release', 'project_name'] project_roster",pass,every key is in project_roster
+site_location,range lat 1.15 1.48,pass,within 1.15..1.48
+site_location,range lon 103.6 104.1,pass,within 103.6..104.1
+site_location,point_in_polygon,pass,7 points inside
+site_location,Sembawang Portico: bounding road Admiralty Lane,pass,13.0 m from the outline edge (limit 50 m; 9 OSM ways)
+site_location,Sembawang Portico: bounding road Sembawang Drive,pass,6.8 m from the outline edge (limit 50 m; 23 OSM ways)
+site_location,Sembawang Portico: bounding road Admiralty Walk,pass,8.6 m from the outline edge (limit 50 m; 2 OSM ways)
+site_location,Sembawang Brook: bounding road Admiralty Lane,pass,10.7 m from the outline edge (limit 50 m; 10 OSM ways)
+site_location,Sembawang Brook: bounding road Sembawang Drive,pass,5.2 m from the outline edge (limit 50 m; 24 OSM ways)
+site_location,Woodgrove Acres: bounding road Woodgrove Avenue,pass,14.1 m from the outline edge (limit 50 m; 20 OSM ways)
+site_location,Woodgrove Acres: bounding road Woodgrove Close,pass,8.9 m from the outline edge (limit 50 m; 1 OSM ways)
+site_location,Kebun Baru Ridge: bounding road Ang Mo Kio Avenue 2,pass,8.9 m from the outline edge (limit 50 m; 36 OSM ways)
+site_location,Kebun Baru Breeze: bounding road Ang Mo Kio Avenue 1,pass,13.2 m from the outline edge (limit 50 m; 21 OSM ways)
+site_location,Kebun Baru Breeze: bounding road Ang Mo Kio Rise,pass,11.1 m from the outline edge (limit 50 m; 3 OSM ways)
+site_location,Lakeview Cascadia: bounding road Upper Thomson Road,pass,3.3 m from the outline edge (limit 50 m; 63 OSM ways)
+site_location,Berlayar Rise: bounding road Berlayar Street,pass,10.2 m from the outline edge (limit 50 m; 2 OSM ways)
+site_location,Berlayar Rise: bounding road Berlayar Drive,pass,9.8 m from the outline edge (limit 50 m; 1 OSM ways)
+walk_to_mrt,Sembawang Portico: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Sembawang Brook: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Woodgrove Acres: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Kebun Baru Ridge: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Kebun Baru Breeze: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Lakeview Cascadia: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Berlayar Rise: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,every located project routed,pass,7 walks from the site_point
+site_outlines,table key ['project_id'],pass,"7 rows, keys unique"
+walk_to_mrt,table key ['project_id'],pass,"7 rows, keys unique"
+resale_levels,"table key ['project_id', 'flat_type']",pass,"22 rows, keys unique"
+frozen,tables/application_rates,pass,rebuild equals the frozen file
+frozen,tables/flat_types,pass,rebuild equals the frozen file
+frozen,tables/hdb_resale_comparables,pass,rebuild equals the frozen file
+frozen,tables/projects,pass,rebuild equals the frozen file
+frozen,tables/releases,pass,rebuild equals the frozen file
+frozen,derived/resale_levels,pass,rebuild equals the frozen file
+frozen,derived/site_outlines,pass,rebuild equals the frozen file
+frozen,derived/walk_to_mrt,pass,rebuild equals the frozen file
+frozen,inputs.csv,pass,every input read is pinned

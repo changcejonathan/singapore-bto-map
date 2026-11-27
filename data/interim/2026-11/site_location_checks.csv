@@ -1,0 +1,23 @@
+project_name,check,ok,detail,distance_m
+Sembawang Anchor,site point inside outline,pass,"1.45778,103.815944 in way/1208715887",
+Plantation Dew,site point inside outline,pass,"1.352135,103.733142 in way/1321722710",
+Chencharu Acres,site point inside outline,pass,"1.4136,103.829232 in way/1553925269",
+Bayshore Sails,site point inside outline,pass,"1.313897,103.942574 in way/1535460992",
+Bayshore Oasis,site point inside outline,pass,"1.312826,103.943972 in way/1292602141",
+Merpati Meadow,site point inside outline,pass,"1.328363,103.88106 in way/1532713281",
+Toa Payoh Hillside,site point inside outline,pass,"1.337514,103.841574 in way/553693067",
+Sembawang Anchor,bounding road Admiralty Lane,pass,9.9 m from the outline edge (limit 50 m; 17 OSM ways),9.9
+Sembawang Anchor,bounding road Sembawang Drive,pass,12.2 m from the outline edge (limit 50 m; 27 OSM ways),12.2
+Plantation Dew,bounding road Plantation Walk,pass,5.1 m from the outline edge (limit 50 m; 1 OSM ways),5.1
+Plantation Dew,bounding road Tengah Garden Avenue,pass,10.1 m from the outline edge (limit 50 m; 11 OSM ways),10.1
+Chencharu Acres,bounding road Yishun Walk,pass,10.6 m from the outline edge (limit 50 m; 4 OSM ways),10.6
+Chencharu Acres,bounding road Yishun Street 82,exception,road not found in OSM: no OSM highway named 'Yishun Street 82' within 300 m of the outline (data/raw/osm/2026-11/osm_bounding_roads_2026-11-06T2129.json); reviewed by user: Marked under construction on the site plan; not in OSM as of 2026-11-06,
+Bayshore Sails,bounding road Bayshore Drive,pass,10.8 m from the outline edge (limit 50 m; 11 OSM ways),10.8
+Bayshore Sails,bounding road Bayshore Road,pass,16.6 m from the outline edge (limit 50 m; 23 OSM ways),16.6
+Bayshore Oasis,bounding road Bayshore Drive,pass,10.5 m from the outline edge (limit 50 m; 11 OSM ways),10.5
+Bayshore Oasis,bounding road Bayshore Walk,pass,10.4 m from the outline edge (limit 50 m; 4 OSM ways),10.4
+Merpati Meadow,bounding road Merpati Road,pass,8.0 m from the outline edge (limit 50 m; 12 OSM ways),8.0
+Merpati Meadow,bounding road Jalan Anggerek,pass,3.3 m from the outline edge (limit 50 m; 22 OSM ways),3.3
+Merpati Meadow,bounding road Jalan Raya,pass,3.3 m from the outline edge (limit 50 m; 4 OSM ways),3.3
+Toa Payoh Hillside,bounding road Toa Payoh Rise,pass,13.5 m from the outline edge (limit 50 m; 35 OSM ways),13.5
+Toa Payoh Hillside,bounding road Toa Payoh Link,exception,road too far: 80.2 m from the outline edge (limit 50 m; 4 OSM ways); reviewed by user: Plan boundary includes the park along Toa Payoh Link; the OSM construction outline covers only the housing parcel,80.2

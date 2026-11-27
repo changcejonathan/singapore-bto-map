@@ -1,0 +1,7 @@
+project_id,release,town,project_name,classification,subsidy_recovery_status,subsidy_recovery_pct,name_markers,source_ref
+2026-02_SEMBAWANG_1,2026-02,Sembawang,Sembawang Voyage,Standard,none,,,press_release_2026-11-06T0218.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-02_SEMBAWANG_2,2026-02,Sembawang,Sembawang Deck,Standard,none,,,press_release_2026-11-06T0218.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-02_TAMPINES_1,2026-02,Tampines,Tampines Bliss,Standard,none,,,press_release_2026-11-06T0218.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-02_TAMPINES_2,2026-02,Tampines,Tampines Nova,Plus,per_project,6,,press_release_2026-11-06T0218.html Table 1; press_release_2026-11-06T0218.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-02_TOA-PAYOH_1,2026-02,Toa Payoh,Kim Keat Crest,Plus,per_project,6,,press_release_2026-11-06T0218.html Table 1; press_release_2026-11-06T0218.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-02_BUKIT-MERAH_1,2026-02,Bukit Merah,Redhill Peaks,Prime,per_project,12,1,press_release_2026-11-06T0218.html Table 1; press_release_2026-11-06T0218.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10

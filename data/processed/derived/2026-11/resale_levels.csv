@@ -1,0 +1,24 @@
+project_id,flat_type,resale_town,resale_flat_type,tier,window_start,window_end,n,median,q1,q3,min,max,comparable_k,comparable_min,comparable_max,ref_n,ref_median,ref_median_lease_years,blank_reason,note,source_ref
+2026-11_SEMBAWANG_1,2-room Flexi,SEMBAWANG,2 ROOM,85+,2025-11,2026-10,92,380000,365000,400000,322000,435000,,,,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_SEMBAWANG_1,3-room,SEMBAWANG,3 ROOM,85+,2025-11,2026-10,95,520000,505000,550000,440000,673000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_SEMBAWANG_1,4-room,SEMBAWANG,4 ROOM,85+,2025-11,2026-10,230,655000,610097,700000,540000,889000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_SEMBAWANG_1,5-room,SEMBAWANG,5 ROOM,85+,2025-11,2026-10,59,803000,780000,827500,685000,895000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TENGAH_1,2-room Flexi,TENGAH,2 ROOM,none,2025-11,2026-10,,,,,,,0,,,,,,No resale flats in Tengah in the resale dataset: no flats there have been resold yet,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TENGAH_1,3-room,TENGAH,3 ROOM,none,2025-11,2026-10,,,,,,,0,,,,,,No resale flats in Tengah in the resale dataset: no flats there have been resold yet,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TENGAH_1,4-room,TENGAH,4 ROOM,none,2025-11,2026-10,,,,,,,0,,,,,,No resale flats in Tengah in the resale dataset: no flats there have been resold yet,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TENGAH_1,5-room,TENGAH,5 ROOM,none,2025-11,2026-10,,,,,,,0,,,,,,No resale flats in Tengah in the resale dataset: no flats there have been resold yet,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TENGAH_1,3Gen,TENGAH,MULTI-GENERATION,none,2025-11,2026-10,,,,,,,0,,,,,,No resale flats in Tengah in the resale dataset: no flats there have been resold yet,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_YISHUN_1,2-room Flexi,YISHUN,2 ROOM,85+,2025-11,2026-10,50,364000,355222,379500,330000,395500,,,,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_YISHUN_1,3-room,YISHUN,3 ROOM,85+,2025-11,2026-10,108,490000,475000,505222,430000,625000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_YISHUN_1,4-room,YISHUN,4 ROOM,85+,2025-11,2026-10,336,600000,570000,622250,490000,823888,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_YISHUN_1,5-room,YISHUN,5 ROOM,85+,2025-11,2026-10,128,730000,690666,770000,625000,924000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_BEDOK_1,2-room Flexi,BEDOK,2 ROOM,none,2025-11,2026-10,,,,,,,2,415000,420000,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_BEDOK_1,3-room,BEDOK,3 ROOM,85+,2025-11,2026-10,45,628800,615000,660000,568000,730000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_BEDOK_1,4-room,BEDOK,4 ROOM,85+,2025-11,2026-10,139,925000,850000,989000,740000,1280000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_BEDOK_2,2-room Flexi,BEDOK,2 ROOM,none,2025-11,2026-10,,,,,,,2,415000,420000,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_BEDOK_2,4-room,BEDOK,4 ROOM,85+,2025-11,2026-10,139,925000,850000,989000,740000,1280000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_GEYLANG_1,2-room Flexi,GEYLANG,2 ROOM,reference,2025-11,2026-10,,,,,,,0,,,20,286500,44,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_GEYLANG_1,4-room,GEYLANG,4 ROOM,85+,2025-11,2026-10,47,1008000,961000,1057388,828000,1110000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TOA-PAYOH_1,Community Care Apartment,,,,2025-11,2026-10,,,,,,,,,,,,,"CCAs have no resale market: HDB prints no CCA comparables, and the resale dataset has no CCA flat type",,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TOA-PAYOH_1,2-room Flexi,TOA PAYOH,2 ROOM,reference,2025-11,2026-10,,,,,,,1,450000,450000,22,280000,42,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-11_TOA-PAYOH_1,4-room,TOA PAYOH,4 ROOM,85+,2025-11,2026-10,239,1090000,1034000,1150000,820000,1368000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv

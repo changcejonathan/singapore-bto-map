@@ -1,0 +1,542 @@
+station_name,exit_code,lon,lat,source_ref
+MARINE PARADE MRT STATION,Exit 2,103.90459124473303,1.302531699392386,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE PARADE MRT STATION,Exit 3,103.90605286229047,1.303593996641583,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE PARADE MRT STATION,Exit 4,103.90762749031286,1.3045658550115677,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE PARADE MRT STATION,Exit 6,103.90778792411058,1.3042985347100633,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE PARADE MRT STATION,Exit 5,103.90909370848797,1.3055802189000016,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE TERRACE MRT STATION,Exit 4,103.91502013985657,1.3068953217431258,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE TERRACE MRT STATION,Exit 1,103.91505222707929,1.3063987001480175,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE TERRACE MRT STATION,Exit 5,103.91708914206795,1.307438278403651,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE TERRACE MRT STATION,Exit 6,103.91694534600546,1.3070628420288448,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE TERRACE MRT STATION,Exit 2,103.91325299089799,1.3057892098989736,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE TERRACE MRT STATION,Exit 3,103.91308661583462,1.3065792892039465,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG RHU MRT STATION,Exit 1,103.87347790491667,1.296459488281608,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG RHU MRT STATION,Exit 2,103.8736026871191,1.2982000462876002,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG KATONG MRT STATION,Exit 1,103.89704545419403,1.2990386927771713,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG KATONG MRT STATION,Exit 2,103.89769313140535,1.2990161196075827,data/raw/datagovsg/mrt_station_exits.geojson
+SIGLAP MRT STATION,Exit 1,103.9287926248893,1.3088503155584577,data/raw/datagovsg/mrt_station_exits.geojson
+SIGLAP MRT STATION,Exit 2,103.92858629687198,1.309776570718989,data/raw/datagovsg/mrt_station_exits.geojson
+SIGLAP MRT STATION,Exit 3,103.93124593288341,1.310589222582442,data/raw/datagovsg/mrt_station_exits.geojson
+SIGLAP MRT STATION,Exit 4,103.9312910608542,1.3102017218908424,data/raw/datagovsg/mrt_station_exits.geojson
+BAYSHORE MRT STATION,Exit 1,103.94126172566517,1.3118987186917346,data/raw/datagovsg/mrt_station_exits.geojson
+BAYSHORE MRT STATION,Exit 2,103.94067346766076,1.3121838590996928,data/raw/datagovsg/mrt_station_exits.geojson
+BAYSHORE MRT STATION,Exit 3,103.94072100418352,1.31356798026815,data/raw/datagovsg/mrt_station_exits.geojson
+BAYSHORE MRT STATION,Exit 4,103.94267591982259,1.3135263973574927,data/raw/datagovsg/mrt_station_exits.geojson
+BAYSHORE MRT STATION,Exit 5,103.94258441308978,1.3128967114776557,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG KATONG MRT STATION,Exit 3,103.89771528877114,1.300229200662339,data/raw/datagovsg/mrt_station_exits.geojson
+CITY HALL MRT STATION,Exit C,103.85298028770758,1.2930418479082573,data/raw/datagovsg/mrt_station_exits.geojson
+QUEENSTOWN MRT STATION,Exit C,103.80558472989604,1.2954462560700986,data/raw/datagovsg/mrt_station_exits.geojson
+QUEENSTOWN MRT STATION,Exit D,103.80549220488795,1.2953829305261282,data/raw/datagovsg/mrt_station_exits.geojson
+COMMONWEALTH MRT STATION,Exit C,103.7987785726048,1.3020770458031892,data/raw/datagovsg/mrt_station_exits.geojson
+COMMONWEALTH MRT STATION,Exit D,103.7987202587723,1.3020127193513336,data/raw/datagovsg/mrt_station_exits.geojson
+CLEMENTI MRT STATION,Exit D,103.76557011618358,1.3140784143450015,data/raw/datagovsg/mrt_station_exits.geojson
+CLEMENTI MRT STATION,Exit C,103.76574981571945,1.3141622981069079,data/raw/datagovsg/mrt_station_exits.geojson
+JURONG EAST MRT STATION,Exit D,103.74229819330705,1.3335813310891886,data/raw/datagovsg/mrt_station_exits.geojson
+ANG MO KIO MRT STATION,Exit D,103.84982457247968,1.3698823752681695,data/raw/datagovsg/mrt_station_exits.geojson
+SOMERSET MRT STATION,Exit C,103.83876558428138,1.3004362205899318,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS NORTH MRT STATION,Exit 2,103.78510227142458,1.4490472997072523,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 5,103.78896432811273,1.4358439359358868,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 7,103.78797676882189,1.4344955258377818,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS SOUTH MRT STATION,Exit 1,103.79302746334568,1.4273020172478001,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS SOUTH MRT STATION,Exit 2,103.79341369273166,1.4276049641345527,data/raw/datagovsg/mrt_station_exits.geojson
+QUEENSTOWN MRT STATION,Exit A,103.80618277713309,1.2942472621509544,data/raw/datagovsg/mrt_station_exits.geojson
+REDHILL MRT STATION,Exit A,103.81699445855267,1.2893707046735148,data/raw/datagovsg/mrt_station_exits.geojson
+REDHILL MRT STATION,Exit B,103.81724937307973,1.2894858753609895,data/raw/datagovsg/mrt_station_exits.geojson
+COMMONWEALTH MRT STATION,Exit B,103.79805788203096,1.3027527769977458,data/raw/datagovsg/mrt_station_exits.geojson
+COMMONWEALTH MRT STATION,Exit A,103.79795829226589,1.3026481614077343,data/raw/datagovsg/mrt_station_exits.geojson
+TIONG BAHRU MRT STATION,Exit A,103.82699059514609,1.285759455898818,data/raw/datagovsg/mrt_station_exits.geojson
+TIONG BAHRU MRT STATION,Exit B,103.8274964133934,1.286361941390426,data/raw/datagovsg/mrt_station_exits.geojson
+HARBOURFRONT MRT STATION,Exit C,103.82253165162558,1.265259883734691,data/raw/datagovsg/mrt_station_exits.geojson
+HARBOURFRONT MRT STATION,Exit B,103.82050881113204,1.2651546823431958,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 4,103.83203980088224,1.3045604741192454,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 1,103.83252425937934,1.304892178137147,data/raw/datagovsg/mrt_station_exits.geojson
+NEWTON MRT STATION,Exit A,103.83788132539095,1.312597796688079,data/raw/datagovsg/mrt_station_exits.geojson
+NEWTON MRT STATION,Exit B,103.83821906936093,1.3120754621212656,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 2,103.8326196115145,1.3043543985604196,data/raw/datagovsg/mrt_station_exits.geojson
+LAVENDER MRT STATION,Exit A,103.86304306290333,1.307169460472736,data/raw/datagovsg/mrt_station_exits.geojson
+LAVENDER MRT STATION,Exit B,103.86265031662273,1.3076185391316715,data/raw/datagovsg/mrt_station_exits.geojson
+KALLANG MRT STATION,Exit B,103.87158707586144,1.311781770543804,data/raw/datagovsg/mrt_station_exits.geojson
+KALLANG MRT STATION,Exit A,103.87173056416847,1.3115404829755273,data/raw/datagovsg/mrt_station_exits.geojson
+ALJUNIED MRT STATION,Exit B,103.88247288778244,1.3164879303040784,data/raw/datagovsg/mrt_station_exits.geojson
+ALJUNIED MRT STATION,Exit A,103.88249665045747,1.316238485344709,data/raw/datagovsg/mrt_station_exits.geojson
+LITTLE INDIA MRT STATION,Exit B,103.84898508971142,1.306563555357783,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit B,103.85476376775568,1.313543965975699,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit E,103.85265097067983,1.3118835372381634,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit F,103.85319939114183,1.3114220464813349,data/raw/datagovsg/mrt_station_exits.geojson
+PROMENADE MRT STATION,Exit A,103.86067361130195,1.2917116609988615,data/raw/datagovsg/mrt_station_exits.geojson
+TOA PAYOH MRT STATION,Exit A,103.84772380431387,1.3323764420302064,data/raw/datagovsg/mrt_station_exits.geojson
+LAKESIDE MRT STATION,Exit A,103.720448529393,1.3439833412621969,data/raw/datagovsg/mrt_station_exits.geojson
+CHINESE GARDEN MRT STATION,Exit C,103.73339313576297,1.3415658263325776,data/raw/datagovsg/mrt_station_exits.geojson
+CHINESE GARDEN MRT STATION,Exit B,103.73274182554528,1.3419820895649266,data/raw/datagovsg/mrt_station_exits.geojson
+CHINESE GARDEN MRT STATION,Exit A,103.73222015482936,1.3424387432399767,data/raw/datagovsg/mrt_station_exits.geojson
+ADMIRALTY MRT STATION,Exit A,103.80098952191813,1.4403456612830383,data/raw/datagovsg/mrt_station_exits.geojson
+SEMBAWANG MRT STATION,Exit A,103.82010973575841,1.4488373194331288,data/raw/datagovsg/mrt_station_exits.geojson
+SEMBAWANG MRT STATION,Exit B,103.81979020457172,1.4487682603258423,data/raw/datagovsg/mrt_station_exits.geojson
+YISHUN MRT STATION,Exit A,103.83478360318439,1.429397167315948,data/raw/datagovsg/mrt_station_exits.geojson
+YISHUN MRT STATION,Exit D,103.83486348521703,1.4291065074428853,data/raw/datagovsg/mrt_station_exits.geojson
+KHATIB MRT STATION,Exit C,103.83288691369441,1.4175447068525804,data/raw/datagovsg/mrt_station_exits.geojson
+KHATIB MRT STATION,Exit A,103.83292241700968,1.4170582124269768,data/raw/datagovsg/mrt_station_exits.geojson
+KHATIB MRT STATION,Exit B,103.83270666774294,1.4171434179297155,data/raw/datagovsg/mrt_station_exits.geojson
+SEMBAWANG MRT STATION,Exit D,103.82040156029227,1.448927331537594,data/raw/datagovsg/mrt_station_exits.geojson
+PASIR RIS MRT STATION,Exit B,103.94913694034909,1.372886236352008,data/raw/datagovsg/mrt_station_exits.geojson
+PASIR RIS MRT STATION,Exit A,103.94933342664457,1.3728419690805276,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit A,103.94476631210706,1.3537640125402173,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit C,103.9449039578947,1.353398312649212,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit C,103.74451779877056,1.3857361854031247,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit A,103.7445571353678,1.385431280875975,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 3,103.83277079650809,1.304161137655932,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 7,103.83217160123877,1.3031675344788836,data/raw/datagovsg/mrt_station_exits.geojson
+SOMERSET MRT STATION,Exit B,103.838458985164,1.300766518771738,data/raw/datagovsg/mrt_station_exits.geojson
+DHOBY GHAUT MRT STATION,Exit A,103.84678797178553,1.2984450920481716,data/raw/datagovsg/mrt_station_exits.geojson
+DHOBY GHAUT MRT STATION,Exit B,103.84522955892908,1.2990558907089098,data/raw/datagovsg/mrt_station_exits.geojson
+DHOBY GHAUT MRT STATION,Exit E,103.84537229423007,1.2997484706698177,data/raw/datagovsg/mrt_station_exits.geojson
+DHOBY GHAUT MRT STATION,Exit F,103.84584231801777,1.299634891911056,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit C,103.85568570391386,1.3000069406998658,data/raw/datagovsg/mrt_station_exits.geojson
+CITY HALL MRT STATION,Exit A,103.85302041355058,1.2932271103418318,data/raw/datagovsg/mrt_station_exits.geojson
+CITY HALL MRT STATION,Exit B,103.8519602177464,1.2930999185799508,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit B,103.85633662767292,1.3007821987656956,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit A,103.85592408146064,1.3012040895646393,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 1,103.83865770171187,1.2816024282435041,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 2,103.8389348372173,1.2816753456885712,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit B,103.8465445904738,1.2766717422526974,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit A,103.84483401420995,1.2764085007399384,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit C,103.84653355796422,1.2760892299950208,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit D,103.84690880020437,1.276064828263426,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit H,103.85162171586596,1.285258281201247,data/raw/datagovsg/mrt_station_exits.geojson
+DHOBY GHAUT MRT STATION,Exit D,103.8450301318641,1.29993066561743,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit E,103.94265881069441,1.355853444764249,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER CHANGI MRT STATION,Exit A,103.9613284805394,1.3418611973421342,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES EAST MRT STATION,Exit B,103.95517001422066,1.3555882263947188,data/raw/datagovsg/mrt_station_exits.geojson
+JALAN BESAR MRT STATION,Exit B,103.85524456461457,1.3054672798932725,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK NORTH MRT STATION,Exit A,103.91804982398726,1.3351262662136352,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER CHANGI MRT STATION,Exit A,103.96096063018997,1.3420065422681042,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK NORTH MRT STATION,Exit B,103.91906282344867,1.3341660744472075,data/raw/datagovsg/mrt_station_exits.geojson
+BENDEMEER MRT STATION,Exit B,103.86321923143063,1.3134807250255989,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES WEST MRT STATION,Exit A,103.93819674000568,1.3456305876139147,data/raw/datagovsg/mrt_station_exits.geojson
+UBI MRT STATION,Exit B,103.89858557091625,1.329830770674731,data/raw/datagovsg/mrt_station_exits.geojson
+FORT CANNING MRT STATION,Exit B,103.84442503156531,1.2928302759457175,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK NORTH MRT STATION,Exit B,103.91913430266187,1.3343724902032656,data/raw/datagovsg/mrt_station_exits.geojson
+MATTAR MRT STATION,Exit B,103.88374838731283,1.3264635221670715,data/raw/datagovsg/mrt_station_exits.geojson
+FORT CANNING MRT STATION,Exit A,103.84417003419682,1.2924060955782486,data/raw/datagovsg/mrt_station_exits.geojson
+UBI MRT STATION,Exit A,103.89987669085686,1.3299508282897736,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER CHANGI MRT STATION,Exit C,103.96161727307985,1.3419926673422482,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER CHANGI MRT STATION,Exit B,103.96147626842628,1.3410376791225642,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS SOUTH MRT STATION,Exit 5,103.79436521102042,1.4258433869092755,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 8,103.83811712967395,1.2823216309524463,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 7,103.83864019518941,1.2810220177189033,data/raw/datagovsg/mrt_station_exits.geojson
+MAXWELL MRT STATION,Exit 3,103.84291630554293,1.2801915223809375,data/raw/datagovsg/mrt_station_exits.geojson
+MAXWELL MRT STATION,Exit 1,103.84416441347508,1.2810342552625935,data/raw/datagovsg/mrt_station_exits.geojson
+MAXWELL MRT STATION,Exit 2,103.84489545926178,1.2809194365909107,data/raw/datagovsg/mrt_station_exits.geojson
+SHENTON WAY MRT STATION,Exit 1,103.85183570738151,1.2774620583356546,data/raw/datagovsg/mrt_station_exits.geojson
+SHENTON WAY MRT STATION,Exit 5,103.85180797805077,1.2771436461188985,data/raw/datagovsg/mrt_station_exits.geojson
+SHENTON WAY MRT STATION,Exit 4,103.85103408604942,1.2776559417698303,data/raw/datagovsg/mrt_station_exits.geojson
+SHENTON WAY MRT STATION,Exit 2,103.85091509462848,1.2770030544242335,data/raw/datagovsg/mrt_station_exits.geojson
+SHENTON WAY MRT STATION,Exit 3,103.85012877107079,1.277629581126691,data/raw/datagovsg/mrt_station_exits.geojson
+SHENTON WAY MRT STATION,Exit 6,103.84989322327651,1.2779292050949722,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA BAY MRT STATION,Exit 1,103.85447003295413,1.2773530329779264,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA BAY MRT STATION,Exit 5,103.85431950195625,1.2746932644544062,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA BAY MRT STATION,Exit 4,103.85648883626318,1.2736342091095512,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA BAY MRT STATION,Exit 3,103.85537174149034,1.2754163658971882,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA BAY MRT STATION,Exit 2,103.85500333791994,1.2761589313162336,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit E,103.8515225951546,1.2832115821243628,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit B,103.85147997829907,1.2846068745370232,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit G,103.85147813199741,1.2850168973017784,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit A,103.85143835365814,1.2841251477036855,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit D,103.85135321456237,1.283641390877421,data/raw/datagovsg/mrt_station_exits.geojson
+GARDENS BY THE BAY MRT STATION,Exit 3,103.86715412214197,1.2783034399681215,data/raw/datagovsg/mrt_station_exits.geojson
+GARDENS BY THE BAY MRT STATION,Exit 2,103.86796876727624,1.2788262233339731,data/raw/datagovsg/mrt_station_exits.geojson
+GARDENS BY THE BAY MRT STATION,Exit 1,103.86858673411133,1.280370755955639,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA SOUTH MRT STATION,Exit 1,103.8615038787278,1.2735748044859307,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA SOUTH MRT STATION,Exit 2,103.86177721011121,1.2738599495197072,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA SOUTH MRT STATION,Exit 3,103.86289430462864,1.273135205086787,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA SOUTH MRT STATION,Exit 4,103.86266850887442,1.2755114146116426,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT GOMBAK MRT STATION,Exit C,103.75172661484677,1.3590649797518373,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT GOMBAK MRT STATION,Exit A,103.75207638937478,1.359069846241564,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT GOMBAK MRT STATION,Exit D,103.75195099052644,1.3592978528191881,data/raw/datagovsg/mrt_station_exits.geojson
+BOON LAY MRT STATION,Exit B,103.70614554796673,1.338420695657893,data/raw/datagovsg/mrt_station_exits.geojson
+BOON LAY MRT STATION,Exit C,103.70595515261101,1.3387381087333912,data/raw/datagovsg/mrt_station_exits.geojson
+BOON LAY MRT STATION,Exit A,103.7054089949691,1.3382799880819698,data/raw/datagovsg/mrt_station_exits.geojson
+PAYA LEBAR MRT STATION,Exit E,103.89323439978084,1.318287499415408,data/raw/datagovsg/mrt_station_exits.geojson
+PAYA LEBAR MRT STATION,Exit F,103.89260940023549,1.3167375002646893,data/raw/datagovsg/mrt_station_exits.geojson
+HUME MRT STATION,Exit 1,103.76869550039065,1.3550632998007643,data/raw/datagovsg/mrt_station_exits.geojson
+HUME MRT STATION,Exit 2,103.7686516998054,1.3548287003188688,data/raw/datagovsg/mrt_station_exits.geojson
+TELOK AYER MRT STATION,Exit E,103.84750000000379,1.282700000363803,data/raw/datagovsg/mrt_station_exits.geojson
+TAI SENG MRT STATION,Exit C,103.88826122803613,1.3357723930680265,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit G,103.8570674271026,1.298956504761158,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit E,103.85740802281678,1.2993046168253164,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit F,103.85714752525624,1.299638234031808,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit H,103.8560351842958,1.3003434851398612,data/raw/datagovsg/mrt_station_exits.geojson
+PUNGGOL COAST MRT STATION,Exit 1,103.90953285042141,1.414836116762752,data/raw/datagovsg/mrt_station_exits.geojson
+PUNGGOL COAST MRT STATION,Exit 2,103.91068131895568,1.4150889312124821,data/raw/datagovsg/mrt_station_exits.geojson
+KEPPEL MRT STATION,Exit 1,103.82959534031491,1.2696653261809359,data/raw/datagovsg/mrt_station_exits.geojson
+KEPPEL MRT STATION,Exit 2,103.82962481278612,1.2705454759594066,data/raw/datagovsg/mrt_station_exits.geojson
+KEPPEL MRT STATION,Exit 3,103.8311098360443,1.2709494322028136,data/raw/datagovsg/mrt_station_exits.geojson
+PRINCE EDWARD ROAD MRT STATION,Exit 1,103.84557526142366,1.27303384497102,data/raw/datagovsg/mrt_station_exits.geojson
+PRINCE EDWARD ROAD MRT STATION,Exit 2,103.84686122154847,1.273435421768412,data/raw/datagovsg/mrt_station_exits.geojson
+CANTONMENT MRT STATION,Exit 1,103.83570263425636,1.2721320701886019,data/raw/datagovsg/mrt_station_exits.geojson
+CANTONMENT MRT STATION,Exit 2,103.83599830791842,1.2737364875563113,data/raw/datagovsg/mrt_station_exits.geojson
+CANTONMENT MRT STATION,Exit 3,103.83849204384164,1.2736397754772506,data/raw/datagovsg/mrt_station_exits.geojson
+CANTONMENT MRT STATION,Exit 4,103.8377136424707,1.2726821629250715,data/raw/datagovsg/mrt_station_exits.geojson
+BUANGKOK MRT STATION,Exit A,103.89288383673062,1.3834097909898952,data/raw/datagovsg/mrt_station_exits.geojson
+TELOK AYER MRT STATION,Exit D,103.84809999968618,1.2826000004195686,data/raw/datagovsg/mrt_station_exits.geojson
+SPRINGLEAF MRT STATION,Exit 1,103.81800341495403,1.3987872483653485,data/raw/datagovsg/mrt_station_exits.geojson
+LENTOR MRT STATION,Exit 2,103.83582345202382,1.3858909900868417,data/raw/datagovsg/mrt_station_exits.geojson
+LENTOR MRT STATION,Exit 1,103.8353599767011,1.3854098299074886,data/raw/datagovsg/mrt_station_exits.geojson
+LENTOR MRT STATION,Exit 3,103.83739808002932,1.38460195423691,data/raw/datagovsg/mrt_station_exits.geojson
+LENTOR MRT STATION,Exit 4,103.83733866006392,1.3836277515432962,data/raw/datagovsg/mrt_station_exits.geojson
+LENTOR MRT STATION,Exit 5,103.83683953269572,1.384162375361772,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 3,103.83746104124462,1.3735320920974323,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 2,103.837031676998,1.3737197610491918,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 1,103.83671675130967,1.3727039723470345,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 7,103.83628496724023,1.3713773076184756,data/raw/datagovsg/mrt_station_exits.geojson
+HOLLAND VILLAGE MRT STATION,Exit B,103.79576910839042,1.3110694836596164,data/raw/datagovsg/mrt_station_exits.geojson
+ONE-NORTH MRT STATION,Exit B,103.78792780616781,1.3003594934794571,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 3,103.83978923248007,1.280993276156108,data/raw/datagovsg/mrt_station_exits.geojson
+DOVER MRT STATION,Exit A,103.7783047152878,1.3114154334487695,data/raw/datagovsg/mrt_station_exits.geojson
+DOVER MRT STATION,Exit B,103.7784647713041,1.3116931916796435,data/raw/datagovsg/mrt_station_exits.geojson
+BOON LAY MRT STATION,Exit D,103.70565003803485,1.3386295077959716,data/raw/datagovsg/mrt_station_exits.geojson
+BOON LAY MRT STATION,Exit E,103.70535335319977,1.338514120931197,data/raw/datagovsg/mrt_station_exits.geojson
+BOON LAY MRT STATION,Exit F,103.70579503136489,1.3382732219770168,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT BATOK MRT STATION,Exit B,103.7499369555793,1.349389587768077,data/raw/datagovsg/mrt_station_exits.geojson
+JOO KOON MRT STATION,Exit A,103.67852070901132,1.3275020844586545,data/raw/datagovsg/mrt_station_exits.geojson
+JOO KOON MRT STATION,Exit B,103.67864407707678,1.3279561114378626,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit D,103.7442235839257,1.3857053906700119,data/raw/datagovsg/mrt_station_exits.geojson
+KRANJI MRT STATION,Exit D,103.76249677052948,1.4251249593550084,data/raw/datagovsg/mrt_station_exits.geojson
+DOWNTOWN MRT STATION,Exit C,103.85315209196104,1.2794443683916052,data/raw/datagovsg/mrt_station_exits.geojson
+DOWNTOWN MRT STATION,Exit D,103.85301375913124,1.2791760407808874,data/raw/datagovsg/mrt_station_exits.geojson
+TELOK AYER MRT STATION,Exit C,103.84884165606141,1.282250664264074,data/raw/datagovsg/mrt_station_exits.geojson
+TELOK AYER MRT STATION,Exit B,103.84877332815995,1.2824972750387271,data/raw/datagovsg/mrt_station_exits.geojson
+ONE-NORTH MRT STATION,Exit D,103.78778481055383,1.3000747028842092,data/raw/datagovsg/mrt_station_exits.geojson
+KENT RIDGE MRT STATION,Exit C,103.784490451682,1.2939847851670137,data/raw/datagovsg/mrt_station_exits.geojson
+KENT RIDGE MRT STATION,Exit D,103.78453465663856,1.2932188028411657,data/raw/datagovsg/mrt_station_exits.geojson
+LITTLE INDIA MRT STATION,Exit D,103.84899998224137,1.3068547371908685,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT PANJANG MRT STATION,Exit A,103.76203436087093,1.3787662376388572,data/raw/datagovsg/mrt_station_exits.geojson
+JURONG EAST MRT STATION,Exit C,103.74276208165342,1.3327486846258436,data/raw/datagovsg/mrt_station_exits.geojson
+JURONG EAST MRT STATION,Exit A,103.74175989830943,1.3339896039381867,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 5,103.83954924144093,1.2789469557328974,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 6,103.83853725196758,1.27905123851202,data/raw/datagovsg/mrt_station_exits.geojson
+CLARKE QUAY MRT STATION,Exit C,103.84666583385501,1.289383851872467,data/raw/datagovsg/mrt_station_exits.geojson
+CLARKE QUAY MRT STATION,Exit F,103.84712974273279,1.2894055668026585,data/raw/datagovsg/mrt_station_exits.geojson
+CLARKE QUAY MRT STATION,Exit A,103.84606454377302,1.2868987878357088,data/raw/datagovsg/mrt_station_exits.geojson
+CLARKE QUAY MRT STATION,Exit E,103.84703264329924,1.2890001830713862,data/raw/datagovsg/mrt_station_exits.geojson
+CHINATOWN MRT STATION,Exit C,103.8428128535836,1.284674897368101,data/raw/datagovsg/mrt_station_exits.geojson
+CHINATOWN MRT STATION,Exit E,103.84442811940502,1.2850440806089183,data/raw/datagovsg/mrt_station_exits.geojson
+LAKESIDE MRT STATION,Exit C,103.72171282700319,1.3443041699686624,data/raw/datagovsg/mrt_station_exits.geojson
+LAKESIDE MRT STATION,Exit B,103.72107541274288,1.344081457519484,data/raw/datagovsg/mrt_station_exits.geojson
+KRANJI MRT STATION,Exit C,103.76175468556137,1.4251259491570445,data/raw/datagovsg/mrt_station_exits.geojson
+HARBOURFRONT MRT STATION,Exit A,103.82250980721876,1.2650850346118385,data/raw/datagovsg/mrt_station_exits.geojson
+TANAH MERAH MRT STATION,Exit B,103.9457230415822,1.3270612758143558,data/raw/datagovsg/mrt_station_exits.geojson
+TANAH MERAH MRT STATION,Exit A,103.94579472792945,1.3268577483881843,data/raw/datagovsg/mrt_station_exits.geojson
+CLEMENTI MRT STATION,Exit A,103.76498210259511,1.3153735578744434,data/raw/datagovsg/mrt_station_exits.geojson
+CLEMENTI MRT STATION,Exit B,103.76518556672941,1.3154691294316818,data/raw/datagovsg/mrt_station_exits.geojson
+BUONA VISTA MRT STATION,Exit A,103.79044917530257,1.3073094507702407,data/raw/datagovsg/mrt_station_exits.geojson
+BUONA VISTA MRT STATION,Exit B,103.79065661943288,1.3071972570585428,data/raw/datagovsg/mrt_station_exits.geojson
+BUONA VISTA MRT STATION,Exit C,103.79059939037006,1.3069128886104584,data/raw/datagovsg/mrt_station_exits.geojson
+QUEENSTOWN MRT STATION,Exit B,103.80631147275847,1.2943299089060527,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit A,103.85477274737836,1.312326909037027,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit G,103.85550098237228,1.3122590364129927,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit I,103.85580665725489,1.311765877296202,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit H,103.8560988521155,1.3118835080609075,data/raw/datagovsg/mrt_station_exits.geojson
+BOON KENG MRT STATION,Exit C,103.86070683328751,1.317914816472307,data/raw/datagovsg/mrt_station_exits.geojson
+POTONG PASIR MRT STATION,Exit A,103.86896644470293,1.3328013522428703,data/raw/datagovsg/mrt_station_exits.geojson
+NICOLL HIGHWAY MRT STATION,Exit B,103.86415174770211,1.2996607596837686,data/raw/datagovsg/mrt_station_exits.geojson
+BOTANIC GARDENS MRT STATION,Exit A,103.81497690573431,1.3225346329493606,data/raw/datagovsg/mrt_station_exits.geojson
+SOMERSET MRT STATION,Exit D,103.83973414808479,1.3002411386798598,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA SOUTH PIER MRT STATION,Exit A,103.86233005096989,1.2705299895186322,data/raw/datagovsg/mrt_station_exits.geojson
+MARINA SOUTH PIER MRT STATION,Exit B,103.86357966976392,1.2714378371622164,data/raw/datagovsg/mrt_station_exits.geojson
+CHINATOWN MRT STATION,Exit G,103.8444585417297,1.284736083637029,data/raw/datagovsg/mrt_station_exits.geojson
+CHINATOWN MRT STATION,Exit F,103.84546253179646,1.2842747760727764,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT PANJANG MRT STATION,Exit B,103.76137050495701,1.3786188940125126,data/raw/datagovsg/mrt_station_exits.geojson
+HILLVIEW MRT STATION,Exit A,103.76768829010308,1.3624742379450678,data/raw/datagovsg/mrt_station_exits.geojson
+BEAUTY WORLD MRT STATION,Exit A,103.7759842962261,1.3416961499328006,data/raw/datagovsg/mrt_station_exits.geojson
+BEAUTY WORLD MRT STATION,Exit C,103.7757615456262,1.3399818737845794,data/raw/datagovsg/mrt_station_exits.geojson
+KING ALBERT PARK MRT STATION,Exit B,103.78456158478065,1.33597604551556,data/raw/datagovsg/mrt_station_exits.geojson
+SIXTH AVENUE MRT STATION,Exit B,103.7968481782287,1.3315213014357175,data/raw/datagovsg/mrt_station_exits.geojson
+TAN KAH KEE MRT STATION,Exit B,103.80780087370651,1.3261461588254935,data/raw/datagovsg/mrt_station_exits.geojson
+BOTANIC GARDENS MRT STATION,Exit B,103.81591414579154,1.3226846123363898,data/raw/datagovsg/mrt_station_exits.geojson
+NEWTON MRT STATION,Exit C,103.83824238163545,1.313617269149807,data/raw/datagovsg/mrt_station_exits.geojson
+LITTLE INDIA MRT STATION,Exit F,103.84830439913581,1.307683536558851,data/raw/datagovsg/mrt_station_exits.geojson
+ROCHOR MRT STATION,Exit B,103.85310433564943,1.304214777033743,data/raw/datagovsg/mrt_station_exits.geojson
+DOWNTOWN MRT STATION,Exit A,103.85264656001088,1.2797734552829652,data/raw/datagovsg/mrt_station_exits.geojson
+DOWNTOWN MRT STATION,Exit E,103.85247804639863,1.2795279106323079,data/raw/datagovsg/mrt_station_exits.geojson
+DOWNTOWN MRT STATION,Exit B,103.85290812847026,1.2796013182822525,data/raw/datagovsg/mrt_station_exits.geojson
+BRIGHT HILL MRT STATION,Exit 1,103.83363541399386,1.3640371821656152,data/raw/datagovsg/mrt_station_exits.geojson
+BRIGHT HILL MRT STATION,Exit 2,103.83351063156859,1.3632827623551678,data/raw/datagovsg/mrt_station_exits.geojson
+BRIGHT HILL MRT STATION,Exit 4,103.83195382945166,1.3631639565255047,data/raw/datagovsg/mrt_station_exits.geojson
+BRIGHT HILL MRT STATION,Exit 3,103.83237571105509,1.3621838048498118,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER THOMSON MRT STATION,Exit 2,103.8318330090042,1.3557365747065533,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER THOMSON MRT STATION,Exit 1,103.8319161968925,1.354833644682351,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER THOMSON MRT STATION,Exit 5,103.83263517825011,1.3544178218637264,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER THOMSON MRT STATION,Exit 3,103.83392459060627,1.3541445663788472,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER THOMSON MRT STATION,Exit 4,103.83379386731406,1.3535030102965167,data/raw/datagovsg/mrt_station_exits.geojson
+CALDECOTT MRT STATION,Exit 2,103.84038749923758,1.3382597299418082,data/raw/datagovsg/mrt_station_exits.geojson
+CALDECOTT MRT STATION,Exit 3,103.84046474529944,1.3378320231792558,data/raw/datagovsg/mrt_station_exits.geojson
+CALDECOTT MRT STATION,Exit 4,103.83988242975174,1.3367508751106454,data/raw/datagovsg/mrt_station_exits.geojson
+CANBERRA MRT STATION,Exit D,103.82925464394748,1.443511338844814,data/raw/datagovsg/mrt_station_exits.geojson
+CANBERRA MRT STATION,Exit A,103.82952797586145,1.443630141060561,data/raw/datagovsg/mrt_station_exits.geojson
+CANBERRA MRT STATION,Exit C,103.82970029333653,1.4428044654120509,data/raw/datagovsg/mrt_station_exits.geojson
+CANBERRA MRT STATION,Exit B,103.82996174120925,1.4429351481829502,data/raw/datagovsg/mrt_station_exits.geojson
+CANBERRA MRT STATION,Exit E,103.83011623317348,1.4432559135570144,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 2,103.7865080837622,1.436673114687528,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 3,103.78710822541109,1.4372433670398619,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 4,103.78800546566868,1.4375403735797483,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 1,103.78573562446458,1.4366968752462377,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS MRT STATION,Exit 6,103.78908910975163,1.4348151751388867,data/raw/datagovsg/mrt_station_exits.geojson
+YISHUN MRT STATION,Exit C,103.8350908427129,1.4291168143137056,data/raw/datagovsg/mrt_station_exits.geojson
+TAI SENG MRT STATION,Exit B,103.88821406777215,1.3346208772307528,data/raw/datagovsg/mrt_station_exits.geojson
+BARTLEY MRT STATION,Exit B,103.8789086939245,1.3435010615293341,data/raw/datagovsg/mrt_station_exits.geojson
+BARTLEY MRT STATION,Exit A,103.88025589326459,1.342248749216091,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit H,103.873546495734,1.3497276995143592,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit A,103.87395739539099,1.3494816802550018,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit D,103.87432194657637,1.3499015921064987,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit C,103.87369401449845,1.350595104421425,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit F,103.87144934034903,1.3509482779369533,data/raw/datagovsg/mrt_station_exits.geojson
+LORONG CHUAN MRT STATION,Exit B,103.86291829995642,1.3517385379127682,data/raw/datagovsg/mrt_station_exits.geojson
+LORONG CHUAN MRT STATION,Exit A,103.86493367346459,1.3514391035751394,data/raw/datagovsg/mrt_station_exits.geojson
+BOON KENG MRT STATION,Exit B,103.86190367551879,1.3192351959974773,data/raw/datagovsg/mrt_station_exits.geojson
+POTONG PASIR MRT STATION,Exit C,103.86870389318757,1.3310667109798315,data/raw/datagovsg/mrt_station_exits.geojson
+POTONG PASIR MRT STATION,Exit B,103.86933323936297,1.3311481407339933,data/raw/datagovsg/mrt_station_exits.geojson
+SOMERSET MRT STATION,Exit A,103.83839932657575,1.3000284884873998,data/raw/datagovsg/mrt_station_exits.geojson
+ONE-NORTH MRT STATION,Exit C,103.78756545620355,1.2997146976063356,data/raw/datagovsg/mrt_station_exits.geojson
+BRAS BASAH MRT STATION,Exit B,103.85047427550748,1.2960462130772386,data/raw/datagovsg/mrt_station_exits.geojson
+BRAS BASAH MRT STATION,Exit A,103.85132725338609,1.296858921771042,data/raw/datagovsg/mrt_station_exits.geojson
+BRAS BASAH MRT STATION,Exit C,103.85024985270456,1.2970144329639453,data/raw/datagovsg/mrt_station_exits.geojson
+BRAS BASAH MRT STATION,Exit D,103.8501575209801,1.2975514851835557,data/raw/datagovsg/mrt_station_exits.geojson
+BRAS BASAH MRT STATION,Exit E,103.85042319251075,1.297535451717088,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit A,103.8563055547391,1.2933705482768734,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT BATOK MRT STATION,Exit C,103.74976656493072,1.3495200607327413,data/raw/datagovsg/mrt_station_exits.geojson
+CHINATOWN MRT STATION,Exit D,103.84347621052814,1.285406459986675,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT BATOK MRT STATION,Exit D,103.74911839418894,1.3484053759049566,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT BATOK MRT STATION,Exit A,103.7499739902577,1.3495610753524367,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit G,103.94272349669535,1.3545963387281112,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK RESERVOIR MRT STATION,Exit A,103.93288682250619,1.336347760899778,data/raw/datagovsg/mrt_station_exits.geojson
+YISHUN MRT STATION,Exit B,103.83486553346143,1.4296362919100813,data/raw/datagovsg/mrt_station_exits.geojson
+YISHUN MRT STATION,Exit E,103.83564365493329,1.4296655971646168,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit G,103.87286669539574,1.3507901994138853,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit B,103.87364132190379,1.3498337382561254,data/raw/datagovsg/mrt_station_exits.geojson
+SERANGOON MRT STATION,Exit E,103.87290211634077,1.3508202454303972,data/raw/datagovsg/mrt_station_exits.geojson
+TAI SENG MRT STATION,Exit A,103.88762743726211,1.3359140849264504,data/raw/datagovsg/mrt_station_exits.geojson
+EUNOS MRT STATION,Exit C,103.90321518697834,1.3195299188012677,data/raw/datagovsg/mrt_station_exits.geojson
+SEMBAWANG MRT STATION,Exit C,103.81975896600352,1.44915683716069,data/raw/datagovsg/mrt_station_exits.geojson
+HOUGANG MRT STATION,Exit B,103.89297240097162,1.3719461165527262,data/raw/datagovsg/mrt_station_exits.geojson
+CHANGI AIRPORT MRT STATION,Exit A,103.98927664241383,1.3563414210048035,data/raw/datagovsg/mrt_station_exits.geojson
+CHANGI AIRPORT MRT STATION,Exit B,103.98730457979791,1.3572202560601727,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit G,103.85492020244,1.2935864007363411,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit C,103.85585520377214,1.2929043369195197,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit B,103.85617567093513,1.2929271873364572,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit C,103.8515625354869,1.2836305207274084,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit J,103.85129603343073,1.28262623356678,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit F,103.85096090209325,1.2825385749191898,data/raw/datagovsg/mrt_station_exits.geojson
+RAFFLES PLACE MRT STATION,Exit I,103.85143330239858,1.282382307297459,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit E,103.84709579119706,1.2762591011325783,data/raw/datagovsg/mrt_station_exits.geojson
+BENCOOLEN MRT STATION,Exit B,103.84956047759098,1.2981994004556694,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES EAST MRT STATION,Exit C,103.95570471137918,1.3555531715017815,data/raw/datagovsg/mrt_station_exits.geojson
+MATTAR MRT STATION,Exit A,103.88273206724486,1.327251414091795,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit A,103.744560000291,1.3853999999695223,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit B,103.74447000005159,1.3845999997090193,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit C,103.74447000018996,1.385729999564578,data/raw/datagovsg/mrt_station_exits.geojson
+CHOA CHU KANG MRT STATION,Exit D,103.74411000039194,1.3853699997077467,data/raw/datagovsg/mrt_station_exits.geojson
+GUL CIRCLE MRT STATION,Exit A,103.6604441438593,1.31903226656851,data/raw/datagovsg/mrt_station_exits.geojson
+GUL CIRCLE MRT STATION,Exit B,103.65943494551723,1.3188371831334533,data/raw/datagovsg/mrt_station_exits.geojson
+TUAS CRESCENT MRT STATION,Exit A,103.64895874126714,1.3207638171122238,data/raw/datagovsg/mrt_station_exits.geojson
+TUAS CRESCENT MRT STATION,Exit B,103.64928678910867,1.3212435963986766,data/raw/datagovsg/mrt_station_exits.geojson
+TUAS WEST ROAD MRT STATION,Exit A,103.63928434470874,1.3298724241392643,data/raw/datagovsg/mrt_station_exits.geojson
+TUAS WEST ROAD MRT STATION,Exit B,103.6397907112947,1.3301823302320677,data/raw/datagovsg/mrt_station_exits.geojson
+TUAS LINK MRT STATION,Exit A,103.63724572002151,1.3404268992051425,data/raw/datagovsg/mrt_station_exits.geojson
+TUAS LINK MRT STATION,Exit B,103.63684066747358,1.3409400722685778,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit C,103.96216102186416,1.3359509717156908,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit D,103.96310068176199,1.3348348883432715,data/raw/datagovsg/mrt_station_exits.geojson
+MACPHERSON MRT STATION,Exit E,103.88861521167733,1.3261927775504818,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit E,103.96212337687385,1.3348633135054835,data/raw/datagovsg/mrt_station_exits.geojson
+MACPHERSON MRT STATION,Exit D,103.88845483437636,1.3251454586796771,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit G,103.96304900743186,1.3350193203868175,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit A,103.96183679508403,1.3354828221659554,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit F,103.96286574628039,1.3347119482410732,data/raw/datagovsg/mrt_station_exits.geojson
+SPRINGLEAF MRT STATION,Exit 2,103.81839060713808,1.3978208040575055,data/raw/datagovsg/mrt_station_exits.geojson
+SPRINGLEAF MRT STATION,Exit 3,103.81808162380058,1.3976841788785623,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS NORTH MRT STATION,Exit 1,103.7854290806745,1.4479365024965063,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER ROAD MRT STATION,Exit A,103.80796523070785,1.31749372589551,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER ROAD MRT STATION,Exit B,103.80738923455762,1.3175520161722278,data/raw/datagovsg/mrt_station_exits.geojson
+HOLLAND VILLAGE MRT STATION,Exit C,103.79575377011341,1.3107112013327236,data/raw/datagovsg/mrt_station_exits.geojson
+HOLLAND VILLAGE MRT STATION,Exit A,103.79613910248287,1.3112202657771888,data/raw/datagovsg/mrt_station_exits.geojson
+BAYFRONT MRT STATION,Exit C,103.85959687218748,1.2828349086889401,data/raw/datagovsg/mrt_station_exits.geojson
+BAYFRONT MRT STATION,Exit B,103.85975918022659,1.2827052247082797,data/raw/datagovsg/mrt_station_exits.geojson
+BEAUTY WORLD MRT STATION,Exit B,103.77545067944088,1.341582214549837,data/raw/datagovsg/mrt_station_exits.geojson
+BISHAN MRT STATION,Exit D,103.85020108196488,1.3510532199332945,data/raw/datagovsg/mrt_station_exits.geojson
+BISHAN MRT STATION,Exit A,103.8483049917219,1.350579598712016,data/raw/datagovsg/mrt_station_exits.geojson
+BOON KENG MRT STATION,Exit A,103.86150235706886,1.3201068759913108,data/raw/datagovsg/mrt_station_exits.geojson
+SENGKANG MRT STATION,Exit D,103.89570545661016,1.3923708436315307,data/raw/datagovsg/mrt_station_exits.geojson
+SENGKANG MRT STATION,Exit B,103.89563689436537,1.3917956376620702,data/raw/datagovsg/mrt_station_exits.geojson
+SENGKANG MRT STATION,Exit A,103.89540572075428,1.3918291197182173,data/raw/datagovsg/mrt_station_exits.geojson
+SENGKANG MRT STATION,Exit C,103.89520939988465,1.3908815860944936,data/raw/datagovsg/mrt_station_exits.geojson
+PUNGGOL MRT STATION,Exit A,103.90230599665618,1.405339576226845,data/raw/datagovsg/mrt_station_exits.geojson
+PUNGGOL MRT STATION,Exit B,103.90259819698754,1.4051862417636451,data/raw/datagovsg/mrt_station_exits.geojson
+BUANGKOK MRT STATION,Exit B,103.89346315223678,1.382649722820209,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT PANJANG MRT STATION,Exit A,103.76192293420945,1.379007969740763,data/raw/datagovsg/mrt_station_exits.geojson
+ROCHOR MRT STATION,Exit A,103.85237502163348,1.3034041065355197,data/raw/datagovsg/mrt_station_exits.geojson
+DOWNTOWN MRT STATION,Exit F,103.85242774644063,1.2797962396920595,data/raw/datagovsg/mrt_station_exits.geojson
+TELOK AYER MRT STATION,Exit A,103.84850654389615,1.2818873892355847,data/raw/datagovsg/mrt_station_exits.geojson
+PIONEER MRT STATION,Exit A,103.69715537341133,1.3373446269204403,data/raw/datagovsg/mrt_station_exits.geojson
+KRANJI MRT STATION,Exit B,103.76194060609642,1.4248526446610568,data/raw/datagovsg/mrt_station_exits.geojson
+KRANJI MRT STATION,Exit A,103.76201851559114,1.4247391712175417,data/raw/datagovsg/mrt_station_exits.geojson
+MARSILING MRT STATION,Exit C,103.7738204510363,1.4324695224000648,data/raw/datagovsg/mrt_station_exits.geojson
+MARSILING MRT STATION,Exit A,103.77421049331159,1.4328016943533108,data/raw/datagovsg/mrt_station_exits.geojson
+PAYA LEBAR MRT STATION,Exit A,103.89278832410525,1.3182159921500778,data/raw/datagovsg/mrt_station_exits.geojson
+PAYA LEBAR MRT STATION,Exit B,103.89221716863163,1.3183474668988477,data/raw/datagovsg/mrt_station_exits.geojson
+YIO CHU KANG MRT STATION,Exit C,103.84464576043435,1.3819536213060495,data/raw/datagovsg/mrt_station_exits.geojson
+YIO CHU KANG MRT STATION,Exit A,103.84483419549113,1.3816444074306995,data/raw/datagovsg/mrt_station_exits.geojson
+YIO CHU KANG MRT STATION,Exit B,103.84494684754169,1.381547520536042,data/raw/datagovsg/mrt_station_exits.geojson
+ADMIRALTY MRT STATION,Exit C,103.80054245816031,1.4405962856579384,data/raw/datagovsg/mrt_station_exits.geojson
+OUTRAM PARK MRT STATION,Exit 4,103.84038678709574,1.280213353869118,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 4,103.83679597809743,1.3712763229015377,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 5,103.83676032658745,1.3707773381548525,data/raw/datagovsg/mrt_station_exits.geojson
+MAYFLOWER MRT STATION,Exit 6,103.83630873474603,1.370896144193217,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD BOULEVARD MRT STATION,Exit 1,103.82363789843602,1.3036239533903895,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD BOULEVARD MRT STATION,Exit 2,103.82389561211956,1.3024633242845058,data/raw/datagovsg/mrt_station_exits.geojson
+GREAT WORLD MRT STATION,Exit 5,103.83340550437103,1.2965525945647354,data/raw/datagovsg/mrt_station_exits.geojson
+GREAT WORLD MRT STATION,Exit 1,103.83390463124832,1.2933209760726394,data/raw/datagovsg/mrt_station_exits.geojson
+GREAT WORLD MRT STATION,Exit 2,103.83262710318911,1.2928694999212986,data/raw/datagovsg/mrt_station_exits.geojson
+GREAT WORLD MRT STATION,Exit 6,103.83284101464868,1.293184344647582,data/raw/datagovsg/mrt_station_exits.geojson
+GREAT WORLD MRT STATION,Exit 3,103.83273405917555,1.2938199765544345,data/raw/datagovsg/mrt_station_exits.geojson
+GREAT WORLD MRT STATION,Exit 4,103.83303710057669,1.296029832789246,data/raw/datagovsg/mrt_station_exits.geojson
+HAVELOCK MRT STATION,Exit 3,103.83336952027848,1.2888435633535371,data/raw/datagovsg/mrt_station_exits.geojson
+NAPIER MRT STATION,Exit 1,103.81948377777624,1.3069359879223381,data/raw/datagovsg/mrt_station_exits.geojson
+NAPIER MRT STATION,Exit 2,103.8195066211851,1.3063449793684014,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 12,103.8306630989529,1.302857614748984,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 11,103.83049672354741,1.3042179790540407,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 10,103.83112657424772,1.3040457054348609,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 9,103.83150686184108,1.3036655162164055,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 8,103.83178613555991,1.303445719589311,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 13,103.83212482963054,1.3022992113235183,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 5,103.83202381515746,1.303944717459933,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES EAST MRT STATION,Exit D,103.95571743792196,1.3569701935566743,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit F,103.84692758023486,1.2773794881071403,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit G,103.8469531475443,1.277784540365026,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit H,103.8464450884119,1.2754509043453175,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit E,103.85556784106937,1.2931288136602324,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit F,103.85510463211058,1.2938195073126744,data/raw/datagovsg/mrt_station_exits.geojson
+ESPLANADE MRT STATION,Exit D,103.85583375578965,1.2926237434666497,data/raw/datagovsg/mrt_station_exits.geojson
+PROMENADE MRT STATION,Exit B,103.86013688440227,1.2938620878762646,data/raw/datagovsg/mrt_station_exits.geojson
+NICOLL HIGHWAY MRT STATION,Exit A,103.8635059552432,1.3001696897088442,data/raw/datagovsg/mrt_station_exits.geojson
+STADIUM MRT STATION,Exit B,103.87622623397485,1.3033702260202458,data/raw/datagovsg/mrt_station_exits.geojson
+STADIUM MRT STATION,Exit A,103.87439998828935,1.3025110877234043,data/raw/datagovsg/mrt_station_exits.geojson
+MOUNTBATTEN MRT STATION,Exit B,103.88324829270354,1.3060459256607546,data/raw/datagovsg/mrt_station_exits.geojson
+MOUNTBATTEN MRT STATION,Exit A,103.8825975357342,1.3067527102284724,data/raw/datagovsg/mrt_station_exits.geojson
+DAKOTA MRT STATION,Exit A,103.88930721534395,1.308814187524259,data/raw/datagovsg/mrt_station_exits.geojson
+DAKOTA MRT STATION,Exit B,103.88797933768159,1.3080967504054488,data/raw/datagovsg/mrt_station_exits.geojson
+PAYA LEBAR MRT STATION,Exit C,103.8917211215916,1.3181492854313128,data/raw/datagovsg/mrt_station_exits.geojson
+PAYA LEBAR MRT STATION,Exit D,103.89207769924559,1.3165877194692752,data/raw/datagovsg/mrt_station_exits.geojson
+PROMENADE MRT STATION,Exit C,103.86023648411177,1.2941027563615055,data/raw/datagovsg/mrt_station_exits.geojson
+KHATIB MRT STATION,Exit D,103.83323102003853,1.4178690371168612,data/raw/datagovsg/mrt_station_exits.geojson
+SIMEI MRT STATION,Exit A,103.953818676297,1.3426617945337078,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK MRT STATION,Exit C,103.92940427968887,1.3240746458654598,data/raw/datagovsg/mrt_station_exits.geojson
+BUGIS MRT STATION,Exit D,103.85689065486714,1.2990788488867298,data/raw/datagovsg/mrt_station_exits.geojson
+JURONG EAST MRT STATION,Exit B,103.74264016298261,1.3325262356481666,data/raw/datagovsg/mrt_station_exits.geojson
+YEW TEE MRT STATION,Exit B,103.74732988003458,1.3980677680600264,data/raw/datagovsg/mrt_station_exits.geojson
+YEW TEE MRT STATION,Exit A,103.74719516647077,1.3976554793526916,data/raw/datagovsg/mrt_station_exits.geojson
+YEW TEE MRT STATION,Exit C,103.74743189325034,1.3970007717306616,data/raw/datagovsg/mrt_station_exits.geojson
+YEW TEE MRT STATION,Exit D,103.74711143100039,1.3972725119722809,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT GOMBAK MRT STATION,Exit B,103.75209299569798,1.3586952612690937,data/raw/datagovsg/mrt_station_exits.geojson
+BUKIT PANJANG MRT STATION,Exit A,103.75959784357276,1.3807451173057772,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit F,103.94265368187834,1.3541939276064219,data/raw/datagovsg/mrt_station_exits.geojson
+GEYLANG BAHRU MRT STATION,Exit A,103.87155560756929,1.3215616987402512,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES EAST MRT STATION,Exit A,103.95454044078075,1.356460761667418,data/raw/datagovsg/mrt_station_exits.geojson
+KAKI BUKIT MRT STATION,Exit B,103.90914627626276,1.3349218903427178,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK RESERVOIR MRT STATION,Exit B,103.93348718985506,1.3365549033286315,data/raw/datagovsg/mrt_station_exits.geojson
+BENCOOLEN MRT STATION,Exit C,103.8492717038725,1.2976991176544332,data/raw/datagovsg/mrt_station_exits.geojson
+BENCOOLEN MRT STATION,Exit A,103.85084338471715,1.2991951960301853,data/raw/datagovsg/mrt_station_exits.geojson
+KAKI BUKIT MRT STATION,Exit A,103.90940509862578,1.3353112063695616,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES WEST MRT STATION,Exit B,103.93894850378165,1.3449991975144835,data/raw/datagovsg/mrt_station_exits.geojson
+JALAN BESAR MRT STATION,Exit A,103.8552961254143,1.304889894129293,data/raw/datagovsg/mrt_station_exits.geojson
+BENDEMEER MRT STATION,Exit A,103.86307400593707,1.3138525056222503,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK NORTH MRT STATION,Exit C,103.9178105260292,1.3344225765515134,data/raw/datagovsg/mrt_station_exits.geojson
+UPPER CHANGI MRT STATION,Exit D,103.96104308070888,1.3408404740643267,data/raw/datagovsg/mrt_station_exits.geojson
+GEYLANG BAHRU MRT STATION,Exit B,103.87179427142719,1.3211091157953243,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit D,103.94367818203155,1.354870574817919,data/raw/datagovsg/mrt_station_exits.geojson
+ORCHARD MRT STATION,Exit 6,103.83232091515383,1.3036476952659275,data/raw/datagovsg/mrt_station_exits.geojson
+STEVENS MRT STATION,Exit 5,103.8263225771446,1.320937743414412,data/raw/datagovsg/mrt_station_exits.geojson
+STEVENS MRT STATION,Exit 4,103.82588286965881,1.321519904255611,data/raw/datagovsg/mrt_station_exits.geojson
+STEVENS MRT STATION,Exit 1,103.82572837817727,1.319951635106423,data/raw/datagovsg/mrt_station_exits.geojson
+STEVENS MRT STATION,Exit 2,103.82601359358057,1.3188288961882542,data/raw/datagovsg/mrt_station_exits.geojson
+STEVENS MRT STATION,Exit 3,103.82499157064271,1.3194704609951542,data/raw/datagovsg/mrt_station_exits.geojson
+HAVELOCK MRT STATION,Exit 1,103.83383975335771,1.2866767448179222,data/raw/datagovsg/mrt_station_exits.geojson
+HAVELOCK MRT STATION,Exit 2,103.8334951182318,1.2869440669876508,data/raw/datagovsg/mrt_station_exits.geojson
+HAVELOCK MRT STATION,Exit 5,103.8339619016366,1.289560964282313,data/raw/datagovsg/mrt_station_exits.geojson
+HAVELOCK MRT STATION,Exit 4,103.83400349617219,1.2901668941642899,data/raw/datagovsg/mrt_station_exits.geojson
+CITY HALL MRT STATION,Exit D,103.85180233380913,1.2934548259513226,data/raw/datagovsg/mrt_station_exits.geojson
+KATONG PARK MRT STATION,Exit 2,103.88506921760501,1.2983796827911394,data/raw/datagovsg/mrt_station_exits.geojson
+KATONG PARK MRT STATION,Exit 1,103.88709207500811,1.2975385117765033,data/raw/datagovsg/mrt_station_exits.geojson
+MARINE PARADE MRT STATION,Exit 1,103.9059103666293,1.3020932936434937,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS SOUTH MRT STATION,Exit 3,103.7945604978579,1.4274267600356203,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLANDS SOUTH MRT STATION,Exit 4,103.7944238317872,1.4266842408027618,data/raw/datagovsg/mrt_station_exits.geojson
+PIONEER MRT STATION,Exit B,103.69712945287633,1.3378316280054785,data/raw/datagovsg/mrt_station_exits.geojson
+TANJONG PAGAR MRT STATION,Exit I,103.84565600388527,1.2764479679167846,data/raw/datagovsg/mrt_station_exits.geojson
+BUONA VISTA MRT STATION,Exit D,103.79093006515394,1.3062981416247745,data/raw/datagovsg/mrt_station_exits.geojson
+MARSILING MRT STATION,Exit B,103.77441052069655,1.432751371720061,data/raw/datagovsg/mrt_station_exits.geojson
+MARSILING MRT STATION,Exit D,103.77399713337503,1.4327513609845839,data/raw/datagovsg/mrt_station_exits.geojson
+HARBOURFRONT MRT STATION,Exit E,103.82158029169962,1.2649719595912232,data/raw/datagovsg/mrt_station_exits.geojson
+HARBOURFRONT MRT STATION,Exit D,103.82139885715415,1.2659792549959068,data/raw/datagovsg/mrt_station_exits.geojson
+HARBOURFRONT MRT STATION,Exit A,103.82046835046091,1.2660131831978316,data/raw/datagovsg/mrt_station_exits.geojson
+CHINATOWN MRT STATION,Exit A,103.84379788809954,1.2837127704301896,data/raw/datagovsg/mrt_station_exits.geojson
+CLARKE QUAY MRT STATION,Exit B,103.84590343273553,1.2878057526558389,data/raw/datagovsg/mrt_station_exits.geojson
+CLARKE QUAY MRT STATION,Exit G,103.84659390916543,1.2891992578180935,data/raw/datagovsg/mrt_station_exits.geojson
+LITTLE INDIA MRT STATION,Exit A,103.84936002946029,1.3056052510392235,data/raw/datagovsg/mrt_station_exits.geojson
+LITTLE INDIA MRT STATION,Exit C,103.84970482293288,1.3063515540862423,data/raw/datagovsg/mrt_station_exits.geojson
+LITTLE INDIA MRT STATION,Exit E,103.85032215995454,1.3074264443989476,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit D,103.85297463523698,1.3124536063930647,data/raw/datagovsg/mrt_station_exits.geojson
+FARRER PARK MRT STATION,Exit C,103.85326682482192,1.311910678691349,data/raw/datagovsg/mrt_station_exits.geojson
+MARYMOUNT MRT STATION,Exit B,103.84005891807723,1.3478660721730777,data/raw/datagovsg/mrt_station_exits.geojson
+MARYMOUNT MRT STATION,Exit A,103.83908795680053,1.3489803864213659,data/raw/datagovsg/mrt_station_exits.geojson
+DHOBY GHAUT MRT STATION,Exit C,103.8447478571907,1.299649242161315,data/raw/datagovsg/mrt_station_exits.geojson
+CALDECOTT MRT STATION,Exit 1,103.83940673122467,1.337105316695643,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit A,103.96194295822608,1.3353217243389148,data/raw/datagovsg/mrt_station_exits.geojson
+EXPO MRT STATION,Exit B,103.96207528759587,1.3352529442369512,data/raw/datagovsg/mrt_station_exits.geojson
+ADMIRALTY MRT STATION,Exit B,103.80053346325835,1.440152396746762,data/raw/datagovsg/mrt_station_exits.geojson
+ADMIRALTY MRT STATION,Exit D,103.80136453445112,1.4405333880722966,data/raw/datagovsg/mrt_station_exits.geojson
+ANG MO KIO MRT STATION,Exit C,103.84934327370465,1.3694405305965007,data/raw/datagovsg/mrt_station_exits.geojson
+BAYFRONT MRT STATION,Exit A,103.8587319247403,1.2809674239716435,data/raw/datagovsg/mrt_station_exits.geojson
+BAYFRONT MRT STATION,Exit E,103.85844100365208,1.2811046370918653,data/raw/datagovsg/mrt_station_exits.geojson
+BAYFRONT MRT STATION,Exit D,103.85949384661112,1.2828343544709762,data/raw/datagovsg/mrt_station_exits.geojson
+TAMPINES MRT STATION,Exit B,103.94508956333436,1.3535390816670922,data/raw/datagovsg/mrt_station_exits.geojson
+HOUGANG MRT STATION,Exit C,103.89197502913501,1.372141834832888,data/raw/datagovsg/mrt_station_exits.geojson
+HOUGANG MRT STATION,Exit A,103.89244572315859,1.370208578260921,data/raw/datagovsg/mrt_station_exits.geojson
+KOVAN MRT STATION,Exit B,103.88472173212224,1.3602056230632658,data/raw/datagovsg/mrt_station_exits.geojson
+KOVAN MRT STATION,Exit C,103.88545057800044,1.3600280101444633,data/raw/datagovsg/mrt_station_exits.geojson
+KOVAN MRT STATION,Exit A,103.8843074286358,1.3597075887012466,data/raw/datagovsg/mrt_station_exits.geojson
+EUNOS MRT STATION,Exit A,103.9028941378417,1.3195172748993538,data/raw/datagovsg/mrt_station_exits.geojson
+EUNOS MRT STATION,Exit B,103.90258207761774,1.3195625452697972,data/raw/datagovsg/mrt_station_exits.geojson
+KEMBANGAN MRT STATION,Exit B,103.91289928874629,1.3211521080554456,data/raw/datagovsg/mrt_station_exits.geojson
+KEMBANGAN MRT STATION,Exit A,103.91294107940732,1.3209237602820207,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK MRT STATION,Exit A,103.92915714309531,1.3235686361563497,data/raw/datagovsg/mrt_station_exits.geojson
+BEDOK MRT STATION,Exit B,103.92967308999474,1.3242683427611412,data/raw/datagovsg/mrt_station_exits.geojson
+ANG MO KIO MRT STATION,Exit B,103.84959610065526,1.3696853221997212,data/raw/datagovsg/mrt_station_exits.geojson
+ANG MO KIO MRT STATION,Exit A,103.84993900074095,1.369464706505095,data/raw/datagovsg/mrt_station_exits.geojson
+BISHAN MRT STATION,Exit B,103.84831225598012,1.3510644392737419,data/raw/datagovsg/mrt_station_exits.geojson
+BISHAN MRT STATION,Exit E,103.84843292387485,1.3510348377710364,data/raw/datagovsg/mrt_station_exits.geojson
+BISHAN MRT STATION,Exit C,103.84820928129376,1.3505849115398918,data/raw/datagovsg/mrt_station_exits.geojson
+BRADDELL MRT STATION,Exit C,103.84744083059097,1.3406721639431691,data/raw/datagovsg/mrt_station_exits.geojson
+BRADDELL MRT STATION,Exit B,103.84640649723127,1.3407443190144652,data/raw/datagovsg/mrt_station_exits.geojson
+BRADDELL MRT STATION,Exit A,103.84642954072108,1.341068992069514,data/raw/datagovsg/mrt_station_exits.geojson
+TOA PAYOH MRT STATION,Exit B,103.847577567476,1.3323155366467678,data/raw/datagovsg/mrt_station_exits.geojson
+TOA PAYOH MRT STATION,Exit C,103.84731977363178,1.3329941018374794,data/raw/datagovsg/mrt_station_exits.geojson
+NOVENA MRT STATION,Exit B,103.84333973347628,1.3198958860347805,data/raw/datagovsg/mrt_station_exits.geojson
+NOVENA MRT STATION,Exit A,103.84438933387052,1.321094868302358,data/raw/datagovsg/mrt_station_exits.geojson
+TOA PAYOH MRT STATION,Exit D,103.84651740615568,1.3332787459863253,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLEIGH MRT STATION,Exit C,103.87105380415785,1.339867219941902,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLEIGH MRT STATION,Exit A,103.87094060456803,1.3385106544114485,data/raw/datagovsg/mrt_station_exits.geojson
+WOODLEIGH MRT STATION,Exit B,103.87050846814451,1.3385831494601297,data/raw/datagovsg/mrt_station_exits.geojson
+MACPHERSON MRT STATION,Exit A,103.88979333652624,1.3266787588073006,data/raw/datagovsg/mrt_station_exits.geojson
+MACPHERSON MRT STATION,Exit B,103.89066567522076,1.325855030181965,data/raw/datagovsg/mrt_station_exits.geojson
+MACPHERSON MRT STATION,Exit C,103.89026256557356,1.32548152990651,data/raw/datagovsg/mrt_station_exits.geojson
+ONE-NORTH MRT STATION,Exit A,103.78690746632078,1.2990274987228132,data/raw/datagovsg/mrt_station_exits.geojson
+KENT RIDGE MRT STATION,Exit B,103.78480963188217,1.292428115908549,data/raw/datagovsg/mrt_station_exits.geojson
+KENT RIDGE MRT STATION,Exit A,103.78446589536516,1.2943158870094893,data/raw/datagovsg/mrt_station_exits.geojson
+HAW PAR VILLA MRT STATION,Exit A,103.7820063970724,1.2830552735417646,data/raw/datagovsg/mrt_station_exits.geojson
+PASIR PANJANG MRT STATION,Exit A,103.79203018692041,1.276003232785054,data/raw/datagovsg/mrt_station_exits.geojson
+LABRADOR PARK MRT STATION,Exit A,103.80235555366292,1.2721069580543352,data/raw/datagovsg/mrt_station_exits.geojson
+TELOK BLANGAH MRT STATION,Exit A,103.80988373092025,1.2707212262114045,data/raw/datagovsg/mrt_station_exits.geojson
+TAN KAH KEE MRT STATION,Exit A,103.80779911907287,1.3253330690801757,data/raw/datagovsg/mrt_station_exits.geojson
+CASHEW MRT STATION,Exit A,103.76423448071098,1.3698333185962925,data/raw/datagovsg/mrt_station_exits.geojson
+SIXTH AVENUE MRT STATION,Exit A,103.79656608212053,1.330780469946184,data/raw/datagovsg/mrt_station_exits.geojson
+KING ALBERT PARK MRT STATION,Exit A,103.78303026021548,1.335537077669763,data/raw/datagovsg/mrt_station_exits.geojson
+HILLVIEW MRT STATION,Exit B,103.76710845993587,1.3620843399177323,data/raw/datagovsg/mrt_station_exits.geojson

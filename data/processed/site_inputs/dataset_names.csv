@@ -1,0 +1,4 @@
+source_name,dataset_id,dataset_name,source_ref
+mrt_station_exits,d_b39d3a0871985372d7e1637193335da5,LTA MRT Station Exit (GEOJSON),data/raw/datagovsg/mrt_station_exits_metadata_2026-11-26T2130.json
+planning_area_boundary_2019_nosea,d_4765db0e87b9c86336792efe8a1f7a66,Master Plan 2019 Planning Area Boundary (No Sea),data/raw/datagovsg/planning_area_boundary_2019_nosea_metadata_2026-11-26T2130.json
+resale_prices,d_8b84c4ee58e3cfc0ece0d773c8ca6abc,Resale flat prices based on registration date from Jan-2017 onwards,data/raw/datagovsg/resale_prices_metadata_2026-11-26T2130.json

@@ -1,0 +1,9 @@
+# Lint only (no formatter yet): ruff check
+line-length = 100
+target-version = "py312"
+extend-exclude = ["poc_pipeline"]
+
+[lint]
+# F: pyflakes (unused imports and names, undefined names); E9: syntax errors;
+# W: whitespace warnings; I: import sorting.
+select = ["F", "E9", "W", "I"]

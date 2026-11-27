@@ -1,0 +1,21 @@
+project_name,check,ok,detail,distance_m
+Redhill Peaks,outline chosen among same-name outlines,pass,"chosen from 2 same-name outlines ['way/174078894', 'way/1442277287']: way/174078894, the osm_id set in site_locations.csv",
+Sembawang Voyage,site point inside outline,pass,"1.459684,103.816261 in way/1442749627",
+Sembawang Deck,site point inside outline,pass,"1.458392,103.818628 in way/1442749629",
+Tampines Bliss,site point inside outline,pass,"1.348947,103.951694 in way/75534899",
+Tampines Nova,site point inside outline,pass,"1.356286,103.940969 in way/1249411673",
+Kim Keat Crest,site point inside outline,pass,"1.333187,103.860771 in way/659067834",
+Redhill Peaks,site point inside outline,pass,"1.285805,103.816755 in way/174078894",
+Sembawang Voyage,bounding road Admiralty Street,pass,12.7 m from the outline edge (limit 50 m; 17 OSM ways),12.7
+Sembawang Voyage,bounding road Admiralty Lane,pass,22.6 m from the outline edge (limit 50 m; 13 OSM ways),22.6
+Sembawang Voyage,bounding road Sembawang Drive,pass,20.6 m from the outline edge (limit 50 m; 25 OSM ways),20.6
+Sembawang Deck,bounding road Admiralty Street,pass,10.7 m from the outline edge (limit 50 m; 12 OSM ways),10.7
+Sembawang Deck,bounding road Admiralty Lane,pass,24.7 m from the outline edge (limit 50 m; 12 OSM ways),24.7
+Tampines Bliss,bounding road Tampines Avenue 2,pass,13.4 m from the outline edge (limit 50 m; 28 OSM ways),13.4
+Tampines Bliss,bounding road Tampines Street 22,pass,7.9 m from the outline edge (limit 50 m; 9 OSM ways),7.9
+Tampines Nova,bounding road Tampines Central 8,pass,9.8 m from the outline edge (limit 50 m; 11 OSM ways),9.8
+Tampines Nova,bounding road Tampines Concourse,pass,7.3 m from the outline edge (limit 50 m; 39 OSM ways),7.3
+Tampines Nova,bounding road Tampines Avenue 5,pass,11.4 m from the outline edge (limit 50 m; 26 OSM ways),11.4
+Kim Keat Crest,bounding road Kim Keat Avenue,pass,8.6 m from the outline edge (limit 50 m; 23 OSM ways),8.6
+Redhill Peaks,bounding road Redhill Close,pass,0.0 m from the outline edge (limit 50 m; 27 OSM ways),0.0
+Redhill Peaks,bounding road Jalan Bukit Merah,pass,15.4 m from the outline edge (limit 50 m; 36 OSM ways),15.4

@@ -1,0 +1,291 @@
+release,project_name,block,storeys,tenure,flat_type,flat_variant,units,source_ref
+2026-11,Bayshore Oasis,908A,26/30,home_ownership,2-room Flexi,Type 2,116,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,908A,26/30,home_ownership,4-room,,216,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,909A,30,home_ownership,4-room,,116,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910A,7/30,rental,2-room,,30,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910A,7/30,home_ownership,2-room Flexi,Type 1,58,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910A,7/30,home_ownership,2-room Flexi,Type 2,57,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910A,7/30,home_ownership,4-room,,82,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910B,7/30,home_ownership,2-room Flexi,Type 1,29,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910B,7/30,home_ownership,2-room Flexi,Type 2,87,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Oasis,910B,7/30,home_ownership,4-room,,94,site_plan_bayshore_oasis_2026-11-05.png unit table
+2026-11,Bayshore Sails,902A,7/27,home_ownership,2-room Flexi,Type 2,52,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,902A,7/27,home_ownership,4-room,,76,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,902B,7/34,home_ownership,2-room Flexi,Type 2,66,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,902B,7/34,home_ownership,4-room,,144,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,903A,15/30,rental,2-room Flexi,,58,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,903A,15/30,home_ownership,2-room Flexi,Type 2,202,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,903A,15/30,home_ownership,4-room,,58,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,903B,15/30,home_ownership,2-room Flexi,Type 1,258,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905A,15/30,home_ownership,2-room Flexi,Type 2,114,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905A,15/30,home_ownership,3-room,,29,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905A,15/30,home_ownership,4-room,,115,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905B,7/30,home_ownership,2-room Flexi,Type 1,64,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905B,7/30,home_ownership,2-room Flexi,Type 2,58,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905B,7/30,home_ownership,3-room,,35,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,905B,7/30,home_ownership,4-room,,174,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,906A,7/27,home_ownership,2-room Flexi,Type 2,76,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,906A,7/27,home_ownership,3-room,,26,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Bayshore Sails,906A,7/27,home_ownership,4-room,,90,site_plan_bayshore_sails_2026-11-05.png unit table
+2026-11,Chencharu Acres,992A,15,rental,,,28,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992A,15,home_ownership,2-room Flexi,Type 1,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992A,15,home_ownership,3-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992A,15,home_ownership,4-room,,28,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992A,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992B,15,rental,,,28,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992B,15,home_ownership,2-room Flexi,Type 1,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992B,15,home_ownership,3-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992B,15,home_ownership,4-room,,28,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992B,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992C,15,home_ownership,2-room Flexi,Type 2,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992C,15,home_ownership,3-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992C,15,home_ownership,4-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,992C,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995A,15,home_ownership,2-room Flexi,Type 1,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995A,15,home_ownership,2-room Flexi,Type 2,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995A,15,home_ownership,3-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995A,15,home_ownership,4-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995A,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995B,15,home_ownership,2-room Flexi,Type 2,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995B,15,home_ownership,3-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995B,15,home_ownership,4-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995B,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995C,15,home_ownership,2-room Flexi,Type 2,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995C,15,home_ownership,3-room,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995C,15,home_ownership,4-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,995C,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996A,15,rental,,,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996A,15,home_ownership,2-room Flexi,Type 2,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996A,15,home_ownership,4-room,,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996A,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996B,15,rental,,,210,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996C,15,rental,,,28,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996C,15,home_ownership,2-room Flexi,Type 1,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996C,15,home_ownership,2-room Flexi,Type 2,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996C,15,home_ownership,4-room,,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,996C,15,home_ownership,5-room,,70,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997A,15,home_ownership,2-room Flexi,Type 1,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997A,15,home_ownership,2-room Flexi,Type 2,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997A,15,home_ownership,4-room,,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997A,15,home_ownership,5-room,,70,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997B,15,home_ownership,2-room Flexi,Type 2,28,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997B,15,home_ownership,4-room,,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997B,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997C,15,home_ownership,2-room Flexi,Type 1,14,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997C,15,home_ownership,2-room Flexi,Type 2,42,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997C,15,home_ownership,4-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Chencharu Acres,997C,15,home_ownership,5-room,,56,site_plan_chencharu_acres_2026-11-05.png unit table
+2026-11,Merpati Meadow,137A,18,home_ownership,2-room Flexi,Type 2,51,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Merpati Meadow,137A,18,home_ownership,4-room,,68,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Merpati Meadow,137B,18,home_ownership,2-room Flexi,Type 2,34,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Merpati Meadow,137B,18,home_ownership,4-room,,102,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Merpati Meadow,138A,18,home_ownership,2-room Flexi,Type 1,33,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Merpati Meadow,138A,18,home_ownership,2-room Flexi,Type 2,49,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Merpati Meadow,138A,18,home_ownership,4-room,,101,site_plan_merpati_meadow_2026-11-05.png unit table
+2026-11,Plantation Dew,140A,15,rental,2-room,,22,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140A,15,home_ownership,2-room Flexi,Type 1,14,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140A,15,home_ownership,2-room Flexi,Type 2,6,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140A,15,home_ownership,3-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140A,15,home_ownership,4-room,,42,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140B,15,rental,2-room,,8,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140B,15,home_ownership,2-room Flexi,Type 2,20,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140B,15,home_ownership,4-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140B,15,home_ownership,5-room,,112,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,140B,15,home_ownership,3Gen,,14,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141A,15,rental,2-room,,22,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141A,15,home_ownership,2-room Flexi,Type 1,14,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141A,15,home_ownership,2-room Flexi,Type 2,6,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141A,15,home_ownership,3-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141A,15,home_ownership,4-room,,42,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141B,15,rental,2-room,,40,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141B,15,home_ownership,2-room Flexi,Type 1,14,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141B,15,home_ownership,2-room Flexi,Type 2,86,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141B,15,home_ownership,3-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141B,15,home_ownership,4-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141B,15,home_ownership,5-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141C,15,rental,2-room,,10,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141C,15,home_ownership,2-room Flexi,Type 2,18,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141C,15,home_ownership,4-room,,28,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141C,15,home_ownership,5-room,,112,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Plantation Dew,141C,15,home_ownership,3Gen,,14,site_plan_plantation_dew_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429A,22,home_ownership,2-room Flexi,Type 2,21,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429A,22,home_ownership,4-room,,63,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429A,22,home_ownership,5-room,,84,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429B,22,home_ownership,2-room Flexi,Type 1,42,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429B,22,home_ownership,2-room Flexi,Type 2,63,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429B,22,home_ownership,4-room,,104,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,429B,22,home_ownership,5-room,,42,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,430A,22,home_ownership,2-room Flexi,Type 2,21,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,430A,22,home_ownership,4-room,,63,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,430A,22,home_ownership,5-room,,84,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432A,26,rental,2-room,Type 2,50,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432A,26,home_ownership,2-room Flexi,Type 1,50,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432A,26,home_ownership,3-room,,50,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432A,26,home_ownership,4-room,,50,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432A,26,home_ownership,5-room,,25,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432B,26,home_ownership,2-room Flexi,Type 2,73,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432B,26,home_ownership,3-room,,25,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432B,26,home_ownership,4-room,,100,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432B,26,home_ownership,5-room,,98,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432C,22,home_ownership,2-room Flexi,Type 2,63,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432C,22,home_ownership,3-room,,21,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432C,22,home_ownership,4-room,,84,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Sembawang Anchor,432C,22,home_ownership,5-room,,84,site_plan_sembawang_anchor_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,408A,40,home_ownership,2-room Flexi,Type 1,78,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,408A,40,home_ownership,2-room Flexi,Type 2,116,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,408A,40,home_ownership,4-room,,194,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,409A,31,rental,1-room,,174,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,409A,31,rental,2-room,,58,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410A,43,home_ownership,2-room Flexi,Type 1,39,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410A,43,home_ownership,2-room Flexi,Type 2,160,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410A,43,home_ownership,4-room,,195,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410B,43,home_ownership,2-room Flexi,Type 1,39,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410B,43,home_ownership,2-room Flexi,Type 2,160,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410B,43,home_ownership,4-room,,195,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-11,Toa Payoh Hillside,410C,34,home_ownership,Community Care Apartment,,256,site_plan_toa_payoh_hillside_2026-11-05.png unit table
+2026-06,Berlayar Rise,200A,46,home_ownership,2-room Flexi,Type 1,86,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,200A,46,home_ownership,3-room,,86,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,200A,46,home_ownership,4-room,,172,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,200B,48,home_ownership,2-room Flexi,Type 2,180,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,200B,48,home_ownership,4-room,,180,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,201A,49,home_ownership,2-room Flexi,Type 2,184,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,201A,49,home_ownership,4-room,,184,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,201B,46,home_ownership,2-room Flexi,Type 1,86,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,201B,46,home_ownership,3-room,,86,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,201B,46,home_ownership,4-room,,172,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,204A,39,home_ownership,2-room Flexi,Type 2,152,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,204A,39,home_ownership,4-room,,152,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,204B,33,home_ownership,2-room Flexi,Type 2,128,berlayar_rise.pdf p12 site plan unit table
+2026-06,Berlayar Rise,204B,33,home_ownership,4-room,,128,berlayar_rise.pdf p12 site plan unit table
+2026-06,Kebun Baru Breeze,247A,30,home_ownership,2-room Flexi,Type 1,261,kebun_baru_breeze.pdf p9 site plan unit table
+2026-06,Kebun Baru Breeze,248A,30,home_ownership,2-room Flexi,Type 2,116,kebun_baru_breeze.pdf p9 site plan unit table
+2026-06,Kebun Baru Breeze,248A,30,home_ownership,4-room,,202,kebun_baru_breeze.pdf p9 site plan unit table
+2026-06,Kebun Baru Breeze,248A,30,rental,2-room,,58,kebun_baru_breeze.pdf p9 site plan unit table
+2026-06,Kebun Baru Ridge,183A,21,home_ownership,3-room,,19,kebun_baru_ridge.pdf p8 site plan unit table
+2026-06,Kebun Baru Ridge,183A,21,home_ownership,4-room,,93,kebun_baru_ridge.pdf p8 site plan unit table
+2026-06,Kebun Baru Ridge,184A,21,home_ownership,3-room,,38,kebun_baru_ridge.pdf p8 site plan unit table
+2026-06,Kebun Baru Ridge,184A,21,home_ownership,4-room,,170,kebun_baru_ridge.pdf p8 site plan unit table
+2026-06,Kebun Baru Ridge,184B,20,home_ownership,3-room,,38,kebun_baru_ridge.pdf p8 site plan unit table
+2026-06,Kebun Baru Ridge,184B,20,home_ownership,4-room,,127,kebun_baru_ridge.pdf p8 site plan unit table
+2026-06,Lakeview Cascadia,325A,24/35,home_ownership,2-room Flexi,Type 1,23,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,325A,24/35,home_ownership,2-room Flexi,Type 2,46,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,325A,24/35,home_ownership,4-room,,159,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,326A,24/40,rental,2-room,,34,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,326A,24/40,home_ownership,2-room Flexi,Type 1,78,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,326A,24/40,home_ownership,2-room Flexi,Type 2,90,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,326A,24/40,home_ownership,4-room,,195,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,326B,35,home_ownership,2-room Flexi,Type 2,136,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,326B,35,home_ownership,4-room,,204,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,327A,18,rental,2-room,,16,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,327A,18,home_ownership,2-room Flexi,Type 2,69,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,327A,18,home_ownership,4-room,,85,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,328A,18,home_ownership,2-room Flexi,Type 1,17,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,328A,18,home_ownership,2-room Flexi,Type 2,17,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Lakeview Cascadia,328A,18,home_ownership,4-room,,102,lakeview_cascadia.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437A,30,home_ownership,2-room Flexi,Type 1,58,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437A,30,home_ownership,3-room,,29,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437A,30,home_ownership,4-room,,116,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437A,30,home_ownership,5-room,,87,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437B,30,home_ownership,2-room Flexi,Type 2,58,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437B,30,home_ownership,4-room,,58,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437B,30,home_ownership,5-room,,116,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,437B,30,home_ownership,3Gen,,29,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,438A,26,rental,1-room,,100,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,438A,26,rental,2-room,,100,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,439A,30,home_ownership,2-room Flexi,Type 2,58,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,439A,30,home_ownership,3-room,,58,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,439A,30,home_ownership,4-room,,58,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,439A,30,home_ownership,5-room,,116,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,440A,30,home_ownership,2-room Flexi,Type 2,87,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Brook,440A,30,home_ownership,4-room,,232,sembawang_brook.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433A,26,rental,2-room,,50,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433A,26,home_ownership,2-room Flexi,Type 1,50,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433A,26,home_ownership,2-room Flexi,Type 2,50,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433A,26,home_ownership,3-room,,25,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433A,26,home_ownership,4-room,,75,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433A,26,home_ownership,5-room,,50,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433B,26,home_ownership,2-room Flexi,Type 2,100,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433B,26,home_ownership,3-room,,25,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433B,26,home_ownership,4-room,,125,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,433B,26,home_ownership,5-room,,75,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,434A,26,home_ownership,3-room,,50,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,434A,26,home_ownership,4-room,,100,sembawang_portico.pdf p9 site plan unit table
+2026-06,Sembawang Portico,434A,26,home_ownership,5-room,,150,sembawang_portico.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446A,17,rental,,,32,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446A,17,home_ownership,2-room Flexi,Type 2,16,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446A,17,home_ownership,3-room,,16,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446A,17,home_ownership,4-room,,48,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446A,17,home_ownership,5-room,,64,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446B,17,rental,,,14,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446B,17,home_ownership,2-room Flexi,Type 1,31,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446B,17,home_ownership,2-room Flexi,Type 2,61,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446B,17,home_ownership,3-room,,16,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446B,17,home_ownership,4-room,,31,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,446B,17,home_ownership,5-room,,31,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447A,19,rental,,,35,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447A,19,home_ownership,2-room Flexi,Type 2,18,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447A,19,home_ownership,3-room,,18,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447A,19,home_ownership,4-room,,52,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447A,19,home_ownership,5-room,,72,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447B,18/15,home_ownership,2-room Flexi,Type 2,31,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447B,18/15,home_ownership,3-room,,30,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447B,18/15,home_ownership,4-room,,31,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,447B,18/15,home_ownership,5-room,,90,woodgrove_acres.pdf p9 site plan unit table
+2026-06,Woodgrove Acres,448A,16,rental,,,180,woodgrove_acres.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,443A,26,home_ownership,2-room Flexi,Type 2,75,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,443A,26,home_ownership,4-room,,125,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,443A,26,home_ownership,5-room,,100,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,443B,28,home_ownership,2-room Flexi,Type 2,81,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,443B,28,home_ownership,4-room,,135,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,443B,28,home_ownership,5-room,,108,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445A,29,rental,2-room,,56,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445A,29,home_ownership,4-room,,140,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445A,29,home_ownership,5-room,,112,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445B,28,home_ownership,2-room Flexi,Type 1,81,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445B,28,home_ownership,2-room Flexi,Type 2,54,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445B,28,home_ownership,4-room,,54,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Voyage,445B,28,home_ownership,5-room,,108,brochure_sembawang_voyage_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,446A,22,home_ownership,2-room Flexi,Type 1,42,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,446A,22,home_ownership,2-room Flexi,Type 2,41,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,446A,22,home_ownership,3-room,,41,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,446A,22,home_ownership,4-room,,41,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,446B,20/25,home_ownership,4-room,,86,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,446B,20/25,home_ownership,5-room,,114,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,448A,25,home_ownership,4-room,,72,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,448A,25,home_ownership,5-room,,120,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,448B,20/25,home_ownership,2-room Flexi,Type 2,105,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,448B,20/25,home_ownership,3-room,,43,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Sembawang Deck,448B,20/25,home_ownership,4-room,,72,brochure_sembawang_deck_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Tampines Bliss,200A,10,home_ownership,3-room,,26,brochure_tampines_bliss_2026-11-08T0029.pdf p8 site plan unit table
+2026-02,Tampines Bliss,200A,10,home_ownership,4-room,,80,brochure_tampines_bliss_2026-11-08T0029.pdf p8 site plan unit table
+2026-02,Tampines Bliss,200B,10,home_ownership,3-room,,27,brochure_tampines_bliss_2026-11-08T0029.pdf p8 site plan unit table
+2026-02,Tampines Bliss,200B,10,home_ownership,4-room,,80,brochure_tampines_bliss_2026-11-08T0029.pdf p8 site plan unit table
+2026-02,Tampines Bliss,200C,10,home_ownership,3-room,,27,brochure_tampines_bliss_2026-11-08T0029.pdf p8 site plan unit table
+2026-02,Tampines Bliss,200C,10,home_ownership,4-room,,44,brochure_tampines_bliss_2026-11-08T0029.pdf p8 site plan unit table
+2026-02,Tampines Nova,525A,14,home_ownership,2-room Flexi,Type 2,51,brochure_tampines_nova_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Tampines Nova,525A,14,home_ownership,4-room,,64,brochure_tampines_nova_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Tampines Nova,526A,12/13,home_ownership,2-room Flexi,Type 1,24,brochure_tampines_nova_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Tampines Nova,526A,12/13,home_ownership,2-room Flexi,Type 2,47,brochure_tampines_nova_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Tampines Nova,526A,12/13,home_ownership,4-room,,69,brochure_tampines_nova_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,271A,30,home_ownership,2-room Flexi,Type 2,58,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,271A,30,home_ownership,3-room,,29,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,271A,30,home_ownership,4-room,,203,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,271B,26/30,home_ownership,2-room Flexi,Type 2,58,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,271B,26/30,home_ownership,3-room,,29,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,271B,26/30,home_ownership,4-room,,190,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,272A,24,rental,1-room,,138,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,272A,24,rental,2-room,,90,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,272B,30,rental,2-room,,42,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,272B,30,home_ownership,2-room Flexi,Type 1,58,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,272B,30,home_ownership,2-room Flexi,Type 2,45,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,272B,30,home_ownership,4-room,,203,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,273A,26/30,home_ownership,2-room Flexi,Type 2,58,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,273A,26/30,home_ownership,3-room,,29,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Kim Keat Crest,273A,26/30,home_ownership,4-room,,191,brochure_kim_keat_crest_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,146A,49,home_ownership,2-room Flexi,Type 1,92,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,146A,49,home_ownership,3-room,,91,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,146A,49,home_ownership,4-room,,137,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,147A,49,home_ownership,2-room Flexi,Type 2,138,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,147A,49,home_ownership,4-room,,228,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,148A,49,home_ownership,2-room Flexi,Type 2,138,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table
+2026-02,Redhill Peaks,148A,49,home_ownership,4-room,,228,brochure_redhill_peaks_2026-11-08T0029.pdf p9 site plan unit table

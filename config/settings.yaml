@@ -1,0 +1,205 @@
+# Settings for the acquisition commands (new-release, check, fetch).
+
+# Release states, in order. status.csv may skip states but never go back.
+states: [preview, launched, closed]
+
+# Stages for release sources.csv rows: each is a raw subfolder of data/raw/hdb/<release>/.
+stages: [preview, launch, rates]
+
+# The one stage allowed in each non-release source list. reference_sources.csv (block 7, user
+# 2026-11-24) holds pages from publishers other than HDB and data.gov.sg; each row names its
+# publisher and is saved to data/raw/reference/<publisher folder>/.
+policy_stage: policy
+dataset_stage: dataset
+reference_stage: reference
+
+# How fetch obtains a row. manual = never downloaded; fetch only registers files saved
+# by hand as <name>_<YYYY-MM-DD[THHMM]>.<ext>. datagovsg_metadata = one GET of a data.gov.sg
+# dataset's metadata (its name, for the licence notice), saved as JSON.
+kinds: [pdf, html, js_page, datagovsg, datagovsg_metadata, manual]
+
+# data.gov.sg polling (block 5, user 2026-11-06): after initiate-download, poll-download is
+# called up to `polls` times, `wait_s` seconds apart. wait_s may not go below 12 (the free API
+# allows about one call every 10 s). resale_prices gets several minutes: its export failed
+# to be ready within 5 polls twice on 2026-11-06.
+datagovsg_polling:
+  default: {polls: 5, wait_s: 12}
+  resale_prices: {polls: 30, wait_s: 12}    # 6 minutes
+
+# Overpass endpoints, tried in order (block 5, user 2026-11-06): on an HTTP error, a network
+# error, a non-JSON body or a runtime-error remark, the next is tried. The endpoint that
+# answered is recorded in each snapshot's manifest row (source_url and notes).
+overpass_endpoints:
+  - https://overpass-api.de/api/interpreter
+  - https://overpass.kumi.systems/api/interpreter
+
+# Rows that new-release writes into a new sources.csv, with blank URLs.
+new_release_rows:
+  - {name: preview, stage: preview, kind: manual, repeat: "no",
+     notes: "Flat Portal preview, saved by hand (Queue-it waiting room blocks scripts)"}
+  - {name: press_release, stage: launch, kind: html, repeat: "no", notes: ""}
+  - {name: rates, stage: rates, kind: js_page, repeat: "yes", notes: "Application rate page"}
+
+# ---------------------------------------------------------------------------
+# Catalogue settings (block 2). Read by pipeline/catalogue.py.
+
+# Slots that must be filled before a release can be built in each state (.claude/plan.md,
+# "Release states"). Each later state includes everything the earlier launched state needs.
+required_slots:
+  preview: [preview_cards]
+  launched: [project_roster, supply_pricing, hdb_resale_comparables, subsidy_recovery,
+             site_plan, site_location, income_ceilings, financing_rules, classification_rules]
+  closed: [project_roster, supply_pricing, hdb_resale_comparables, subsidy_recovery,
+           site_plan, site_location, income_ceilings, financing_rules, classification_rules,
+           application_rates]
+
+# Slots used when present but not required in a state. Rates on launch day are provisional.
+optional_slots:
+  launched: [application_rates]
+
+# Required slots that may instead be logged as missing, with the reason in LEARNINGS.md,
+# without failing the required-slot check: a release with no site plan (plan, Decisions >
+# Brochures), and final rates that can't be retrieved (plan, "Missing final rates").
+may_be_logged_missing:
+  site_plan: [launched, closed]
+  application_rates: [closed]
+
+# The exercise toggle: the one in preview plus this many most recent launched exercises.
+toggle:
+  launched_count: 3
+  include_preview: true
+
+# Resale price level (poc_pipeline/LEARNINGS_APPLIED.md, Steps 1 to 3).
+resale_tier_rule:
+  source: poc_pipeline/LEARNINGS_APPLIED.md Step 3
+  match: same_town           # resale town equals the project's town, upper-cased
+  lease_tiers: [85, 75]      # remaining lease at sale >= value, in years, tried in order
+  min_n: 20                  # sales needed for a tier
+  window_months: 12          # full months, ending with the month before the launch month
+  warn_share: "1/3"          # warn when reference + none exceed this share of pairs
+  statistics: [n, median, q1, q3, min, max]   # pandas linear interpolation, whole SGD
+  fallback_tiers: [reference, none]
+  # Completeness (block 5, user 2026-11-06): the window's last month must have at least this
+  # share of the median monthly count (all towns, all flat types) of the 11 months before it,
+  # or the build stops and reports. Same rule for every release.
+  last_month_min_share: 0.8
+  # Towns the resale dataset has never listed, where a project's level is blank with a reason
+  # instead of failing as a possible name mismatch (LEARNINGS, "No Tengah resale data").
+  towns_without_resale_data: [TENGAH]
+
+# BTO flat type -> resale dataset flat_type (LEARNINGS_APPLIED.md Step 1; PoC TYPE_MAP).
+# Variants (Type 1, Type 2, with balcony) and White-flat options take their base flat type.
+# A null resale_flat_type means no resale level: the level is left blank with blank_reason.
+resale_flat_type_map:
+  - {flat_type: 2-room Flexi, resale_flat_type: 2 ROOM, note: "All 2-room resale flats, not only Flexi"}
+  - {flat_type: 3-room, resale_flat_type: 3 ROOM}
+  - {flat_type: 4-room, resale_flat_type: 4 ROOM}
+  - {flat_type: 5-room, resale_flat_type: 5 ROOM}
+  - {flat_type: 3Gen, resale_flat_type: MULTI-GENERATION}
+  - {flat_type: Community Care Apartment, resale_flat_type: null,
+     blank_reason: "CCAs have no resale market: HDB prints no CCA comparables, and the resale dataset has no CCA flat type"}
+
+# Site location checks (block 5, user 2026-11-06). Each road in site_locations.bounding_roads
+# must come within bounding_road_max_m of the outline's edge (OSM draws road centrelines);
+# the measured distance is reported for every road, and a failure stops for review on the
+# check map. Roads are looked for in the outline's bounding box padded by road_search_pad_m.
+#
+# site_point_rule v3 (user, 2026-11-09; OneMap's terms bar publishing its data), the only rule
+# (every release from osm-walks step 6; rules v1 and v2, from OneMap's block points, were
+# removed with the OneMap client in step 5): from the OSM outline alone, its area-weighted
+# centre, or where that falls outside a concave outline, the point inside it farthest from its
+# edges, found to within inside_point_tolerance_m. Recorded in each freeze's NOTES.md.
+site_point_rule:
+  default: v3
+  inside_point_tolerance_m: 1
+site_location_checks:
+  bounding_road_max_m: 50
+  road_search_pad_m: 300
+
+# Walk to the nearest MRT exit (block 5, user 2026-11-06). Start: the site point; the
+# outline-edge start was compared and not chosen (LEARNINGS). A walk whose start gap exceeds
+# flag_start_gap_m is flagged on the check map and in the run report for review; the figure
+# is never changed automatically.
+#
+# Every walk goes over the OSM walking network (pipeline/derived/walk_network.py; user,
+# 2026-11-09, as OneMap's terms bar publishing its routes; the OneMap router was removed in
+# osm-walks step 5).
+# osm_network: the walking network is one Overpass snapshot per release (`walk-network`) of the
+# ways passing way_filter or any of extra_way_filters in each site's outline box padded by
+# snapshot_pad_m. A route that
+# comes within edge_guard_m of that box's edge is an error.
+# way_filter: OSMnx 2.1.1 (PyPI, 2026-07-21), osmnx/_overpass.py _get_network_filter, the
+# "walk" filter, with settings.default_access '["access"!~"private"]' put in, copied as is.
+# extra_way_filters (user, 2026-11-09): cycleways open to people on foot. OSMnx's walk filter
+# drops every highway=cycleway, but Singapore's park connectors, their signalised crossings
+# included, are tagged highway=cycleway + foot=designated; without them walks detoured (one by
+# 10 km, LEARNINGS "Walk validation against OneMap").
+# metres_per_minute: implied by LTA, Transport Impact Assessment Guidelines (2019), PDF p21:
+# "400m (or 5-min walk) ... 800m (or 10-min walk)"; PDF p23 pairs 160 m with a 2-minute walk.
+# LTA states no speed; 80 m a minute is what those pairs imply.
+walk_to_mrt:
+  start: point
+  flag_start_gap_m: 100
+  osm_network:
+    snapshot_pad_m: 2500
+    edge_guard_m: 200
+    metres_per_minute: 80
+    way_filter: '["highway"]["area"!~"yes"]["access"!~"private"]["highway"!~"abandoned|bus_guideway|construction|cycleway|motor|no|planned|platform|proposed|raceway|razed|rest_area|services"]["foot"!~"no"]["service"!~"private"]["sidewalk"!~"separate"]["sidewalk:both"!~"separate"]["sidewalk:left"!~"separate"]["sidewalk:right"!~"separate"]'
+    extra_way_filters:
+      - '["highway"="cycleway"]["foot"~"^(yes|designated|permissive)$"]["access"!~"private"]'
+    # barriers (user, 2026-11-09: no walk may cross an expressway or water without a mapped
+    # bridge or underpass): Singapore's expressways are highway=motorway; water is waterways
+    # (rivers, canals, drains, streams) and water areas. Snapshot osm_walk_barriers
+    # (`walk-barriers`), checked by pipeline/derived/walk_barriers.py.
+    barriers:
+      - '["highway"~"^(motorway|motorway_link)$"]'
+      - '["waterway"~"^(river|canal|drain|stream)$"]'
+      - '["natural"="water"]'
+
+# Input pins for releases not yet frozen (user, 2026-11-07): {release: {input: manifest path}}.
+# A frozen release reads its frozen inputs.csv instead; `freeze` records what was read here.
+# 2026-06 resale_prices: the 2026-10-27 snapshot the PoC parity test validated, not the newest.
+# 2026-02 and 2026-06 (osm-walks step 6, user 2026-11-12): the snapshots their first freezes
+# recorded in inputs.csv, pinned here before those folders are removed, so the re-freeze reads
+# the same files and only the walks change.
+input_pins:
+  "2026-02":
+    resale_prices: data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+    mrt_station_exits: data/raw/datagovsg/mrt_station_exits.geojson
+  "2026-06":
+    resale_prices: data/raw/datagovsg/resale_prices_2017_onwards.csv
+    mrt_station_exits: data/raw/datagovsg/mrt_station_exits.geojson
+
+# The page (block 6). links: outside links the page shows, each a policy_sources.csv or
+# reference_sources.csv row (source_name) with a snapshot in the manifest, so the link has a
+# capture behind it.
+# Eligibility link: HDB's "Flat, Grant, and Loan Eligibility" section (user, 2026-11-07).
+web:
+  # Singapore Open Data Licence v1.0 (data.gov.sg/open-data-licence, read 2026-11-08): each
+  # data.gov.sg dataset needs a notice and "a link to the most recent version of this Licence".
+  open_data_licence_url: "https://data.gov.sg/open-data-licence"
+  # OSM copyright link (user, 2026-11-12): OSM's attribution guidelines ask that the credit
+  # link to this page; "© OpenStreetMap contributors" in page_attribution links here.
+  links:
+    - {link_id: eligibility, source_name: eligibility,
+       url: "https://www.hdb.gov.sg/buying-a-flat/flat-grant-and-loan-eligibility"}
+    - {link_id: osm_copyright, source_name: osm_copyright,
+       url: "https://www.openstreetmap.org/copyright"}
+
+# White flats are an option on the base 3/4/5-room rows (user decision 2026-11-06), never
+# their own rows. Their resale level is the base type's, and the panel marks the option.
+white_flat_resale: base_flat_type
+
+# Income-ceiling version decisions (block 4a). A later release may add a category to an
+# existing version only when listed here; any other new category stops the policy build.
+# The build also checks that no release already in the version offered the category (its
+# supply_pricing has no such flat type), which is why its column printed blank there.
+income_ceiling_additions:
+  - version_first_release: "2026-02"
+    category: 3Gen
+    from_release: "2026-06"
+    decided: "user, 2026-11-06 (block 4a, option A)"
+    source_note: >-
+      The 22 Aug 2026 announcement's Table A1 has no 3Gen column, so the value is cited from
+      the 2026-06 administrative annex. 2026-02 Table B(1) prints a 3Gen column with every
+      cell blank because no 2026-02 project offered 3Gen.

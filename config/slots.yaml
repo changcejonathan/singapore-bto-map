@@ -1,0 +1,551 @@
+# Information catalogue: one entry per slot, plus the tables slots are assembled into.
+#
+# Evidence for every signature: docs/slot_survey.md (2026-02, 2026-06, 2026-11).
+# Signatures hold only what all three releases share. Regexes are Python syntax and match
+# after whitespace is collapsed to single spaces; column names match as case-insensitive
+# substrings of the normalised header text. Columns are always found by header text,
+# never by position (the 2026-11 supply table has 13 columns and a 4-row header).
+#
+# Each slot:
+#   source      extracted | keyed | computed
+#   domain      release | policy
+#   record      what one record is
+#   schema      field -> {type, unit, required, allowed, notes}
+#   signature   list of parts; role is primary | labels | cross_check | logged_only
+#               (extracted slots only; keyed and computed slots have none)
+#   validation  list of {rule, ...params}; rule names are listed in pipeline/catalogue.py
+#
+# Every filled slot record also carries the provenance fields below.
+
+provenance_fields: [source_file, source_ref, extractor_version]
+
+types: [string, text, int, decimal, bool, date, month, enum, polygon]
+units: [sgd, sqm, months, years, percent, count, ratio, deg, minutes, metres]
+
+# Documents found by what they say, never by the name or letter HDB gives them (block 4,
+# user 2026-11-06). A signature part whose `document` names one of these is looked for only
+# in the one snapshot of the release's `stage` folder whose first page matches `first_page`
+# (after whitespace is collapsed). No match, or more than one, fails the run.
+documents:
+  admin_annex:
+    stage: launch
+    first_page: 'ADMINISTRATIVE DETAILS FOR [A-Z]+ \d{4} BUILD-TO-ORDER \(BTO\)'
+    notes: "Annex B in 2026-02, 2026-06 and 2026-11; income ceilings were in Annex C in 2025-10"
+
+slots:
+
+  project_roster:
+    source: extracted
+    domain: release
+    record: one project in a release
+    schema:
+      release:            {type: month, required: true}
+      project_name:       {type: string, required: true, notes: "markers (~, ^^, ##, footnote digits) stripped and logged"}
+      town:               {type: string, required: true}
+      classification:     {type: enum, required: true, allowed: [Standard, Plus, Prime]}
+      name_markers:       {type: string, required: false, notes: "markers stripped from the printed name, verbatim"}
+    release_fields:
+      release_total_units: {type: int, unit: count, required: true, notes: "the release's BTO total from the press release lead paragraph"}
+    signature:
+      - part: classification_table
+        role: primary
+        document: press_release
+        kind: html_table
+        title: 'Table \d+: Classification of BTO Projects on Offer in \w+ \d{4} BTO Exercise'
+        columns: [Classification, Project, Town]
+        row_labels: '(Standard|Plus|Prime) Projects?'
+      - part: release_total
+        role: primary
+        document: press_release
+        kind: text
+        pattern: '([\d,]+) (?:BTO )?flats (?:offered )?across \w+ projects'
+    validation:
+      - {rule: unique_key, fields: [release, project_name]}
+      - {rule: covers, fields: [release, project_name], target_slot: supply_pricing, target_fields: [release, project_name]}
+      - {rule: sum_equals, field: release_total_units, target_slot: supply_pricing, target_field: units, group_by: [release]}
+
+  supply_pricing:
+    source: extracted
+    domain: release
+    record: one Annex A supply row (project x flat type x flat variant x floor area)
+    schema:
+      release:                      {type: month, required: true}
+      project_name:                 {type: string, required: true}
+      flat_type:                    {type: enum, required: true, allowed: [2-room Flexi, 3-room, 4-room, 5-room, 3Gen, Community Care Apartment]}
+      flat_type_printed:            {type: text, required: true, notes: "HDB's label with markers stripped, e.g. 'CCA (40-yr Lease)', '4-room (with balcony)'"}
+      flat_variant:                 {type: enum, required: false, allowed: [Type 1, Type 2, with balcony], notes: "only where the supply row itself prints it, in HDB's words; never assigned by price matching, so 2-room Flexi rows are blank unless Annex A labels them"}
+      lease_years:                  {type: int, unit: years, required: true, notes: "99 unless the printed label states a lease, e.g. '(40-yr Lease)'"}
+      units:                        {type: int, unit: count, required: true}
+      floor_area_sqm:               {type: text, unit: sqm, required: true, notes: "verbatim, e.g. '48' or '38 - 40'"}
+      floor_area_min_sqm:           {type: int, unit: sqm, required: true}
+      floor_area_max_sqm:           {type: int, unit: sqm, required: true}
+      internal_floor_area_sqm:      {type: text, unit: sqm, required: true}
+      internal_floor_area_min_sqm:  {type: int, unit: sqm, required: true}
+      internal_floor_area_max_sqm:  {type: int, unit: sqm, required: true}
+      price_min:                    {type: int, unit: sgd, required: true}
+      price_max:                    {type: int, unit: sgd, required: true}
+      est_wait_months:              {type: text, unit: months, required: true, notes: "verbatim, e.g. '49/54', '39 / 41'"}
+      white_option:                 {type: bool, required: true, notes: "true only where Annex A's White-flat note names this flat type for this project"}
+      white_price_reduction_sgd:    {type: int, unit: sgd, required: false, notes: "verbatim from the White-flat note; never subtracted from the price"}
+    signature:
+      - part: supply_table
+        role: primary
+        document: annex_a
+        kind: pdf_table
+        title: 'BTO Flat Supply and Pricing Details'
+        columns: [Project, Waiting Time, Flat Type, Floor Area, Internal Floor Area, No. of Units, Indicative Price Range]
+        row_labels: '(Standard|Plus|Prime) Projects?'
+        header_rows_max: 4
+      - part: flexi_lease_table
+        role: logged_only
+        document: annex_a
+        kind: pdf_table
+        title: 'Indicative Price Range for 2-Room Flexi Flats'
+        columns: [Project, Lease, 2R Flexi (Type 1), 2R Flexi (Type 2)]
+        leases: [15, 20, 25, 30, 35, 40, 45, 99]
+        spans_pages: true
+      - part: white_flat_note
+        role: labels
+        document: annex_a
+        kind: text
+        pattern: 'For white flat layout, the flat price will be reduced by'
+      - part: floor_finish_prices
+        role: logged_only
+        document: annex_a
+        kind: text
+        pattern: 'The selling prices without these items'
+      - part: cca_lease_table
+        role: logged_only
+        document: annex_a
+        kind: pdf_table
+        title: 'Indicative Price Range for Community Care Apartments'
+        columns: [Project, Lease Tenure, CCA]
+        notes: "present, not parsed (user, 2026-11-06): only its presence is logged"
+    validation:
+      - {rule: unique_key, fields: [release, project_name, flat_type, flat_variant, floor_area_sqm]}
+      - {rule: positive_int, field: units}
+      - {rule: positive_int, field: lease_years}
+      - {rule: min_le_max, min: price_min, max: price_max}
+      - {rule: min_le_max, min: floor_area_min_sqm, max: floor_area_max_sqm}
+      - {rule: min_le_max, min: internal_floor_area_min_sqm, max: internal_floor_area_max_sqm}
+      - {rule: pattern, field: est_wait_months, regex: '\d+( ?/ ?\d+)?'}
+      - {rule: required_if, field: white_price_reduction_sgd, when_field: white_option, when_value: true}
+      - {rule: sequence, part: flexi_lease_table, values: [15, 20, 25, 30, 35, 40, 45, 99], notes: "logged table; every project block in order, and a label carried across a page break fails"}
+
+  hdb_resale_comparables:
+    source: extracted
+    domain: release
+    record: one project x flat type that HDB compares
+    schema:
+      release:                         {type: month, required: true}
+      project_name:                    {type: string, required: true}
+      flat_type:                       {type: enum, required: true, allowed: [2-room Flexi, 3-room, 4-room, 5-room, 3Gen]}
+      no_comparables:                  {type: bool, required: true, notes: "true where HDB prints '-'"}
+      resale_price_min:                {type: int, unit: sgd, required: false}
+      resale_price_max:                {type: int, unit: sgd, required: false}
+      resale_floor_area_sqm:           {type: text, unit: sqm, required: false, notes: "verbatim, e.g. '113 sqm - 116 sqm'"}
+      comparable_lease_note:           {type: text, required: true, notes: "the table's '#' note, verbatim"}
+      comparable_remaining_lease_years: {type: int, unit: years, required: false, notes: "only where the note says 'about N years' for this flat type"}
+    signature:
+      - part: comparables_table
+        role: primary
+        document: annex_a
+        kind: pdf_table
+        title: 'Prices of (?P<project>.+?) (?:\(Excluding Grants\) )?and Resale Comparables Nearby'
+        columns: [Flat Type, Estimated Floor Area, Transacted Prices of Resale Flats]
+      - part: press_release_table3
+        role: cross_check
+        document: press_release
+        kind: html_table
+        title: 'Table \d+: Flat Prices in \w+ \d{4} BTO Exercise'
+        columns: [Town, Project, Flat Type, Selling Price (Excluding Grants), Transacted Prices of Resale Flats Nearby]
+    validation:
+      - {rule: unique_key, fields: [release, project_name, flat_type]}
+      - {rule: min_le_max, min: resale_price_min, max: resale_price_max}
+      - {rule: required_if, field: resale_price_min, when_field: no_comparables, when_value: false}
+      - {rule: plain_text, field: comparable_lease_note, max_length: 400,
+         forbid: ['\$\s?\d', 'Flat Type', 'Estimated Floor Area', 'Transacted Prices', 'Resale Flats#', '\bsqm\b'],
+         notes: "the note is prose; a '$' figure or a header word means a table was swallowed (block 3 bug, 2026-06)"}
+      - {rule: covers, fields: [release, project_name], target_slot: project_roster, target_fields: [release, project_name]}
+      - {rule: matches, fields: [resale_price_min, resale_price_max], target_part: press_release_table3, notes: "per town x flat type"}
+
+  subsidy_recovery:
+    source: extracted
+    domain: release
+    record: one Plus or Prime project
+    schema:
+      release:              {type: month, required: true}
+      project_name:         {type: string, required: true}
+      classification:       {type: enum, required: true, allowed: [Plus, Prime]}
+      subsidy_recovery_pct: {type: int, unit: percent, required: true}
+    signature:
+      - part: subsidy_table
+        role: primary
+        document: press_release
+        kind: html_table
+        title: 'Table \d+: Subsidy Recovery Percentages for Plus and Prime Projects'
+        columns: [Classification, Project, Subsidy Recovery Percentage]
+      - part: mop_sentence
+        role: cross_check
+        document: press_release
+        kind: text
+        pattern: '(\d+)-year Minimum Occupation Period \(MOP\)'
+        notes: "wording differs in 2026-11; checked against classification_rules, never a source"
+    validation:
+      - {rule: unique_key, fields: [release, project_name]}
+      - {rule: range, field: subsidy_recovery_pct, min: 1, max: 100}
+      - {rule: covers, fields: [release, project_name], target_slot: project_roster, target_fields: [release, project_name], where: {classification: [Plus, Prime]}}
+
+  site_plan:
+    source: keyed
+    domain: release
+    record: one block x tenure x flat type x flat variant
+    schema:
+      release:        {type: month, required: true}
+      project_name:   {type: string, required: true}
+      block:          {type: string, required: true}
+      storeys:        {type: text, required: true, notes: "as printed, e.g. '30' or '26/30' (a block with two heights)"}
+      tenure:         {type: enum, required: true, allowed: [home_ownership, rental]}
+      flat_type:      {type: string, required: false, notes: "the normalised vocabulary, not the plan's label (the plan's '4 Room' is 4-room; '2-Room Flexi (Rental)' is 2-room Flexi with tenure rental). home_ownership: a supply_pricing flat_type, required. rental: e.g. 1-room, 2-room, 2-room Flexi; blank where the plan prints no flat type (Chencharu Acres)"}
+      flat_variant:   {type: enum, required: false, allowed: [Type 1, Type 2], notes: "as printed on the plan; not compared with Annex A"}
+      units:          {type: int, unit: count, required: true}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [release, project_name, block, tenure, flat_type, flat_variant]}
+      - {rule: references, fields: [release, project_name], target_slot: project_roster, target_fields: [release, project_name], notes: "project_id is resolved from the roster; an unmatched name fails the run"}
+      - {rule: required_if, field: flat_type, when_field: tenure, when_value: home_ownership, notes: "rental rows may be blank (user, 2026-11-06)"}
+      - {rule: positive_int, field: units}
+      - {rule: pattern, field: storeys, regex: '^\d+(/\d+)?$'}
+      - {rule: sums_match, field: units, target_slot: supply_pricing, target_field: units, group_by: [release, project_name, flat_type], scope: [release, project_name], where: {tenure: [home_ownership]}, notes: "plan units summed and Annex A units summed per project x flat type, equal both ways, for projects with plan rows; rental excluded; variants pooled, so 2-room Flexi and 4-room are each one total (user, 2026-11-06)"}
+
+  site_location:
+    source: computed
+    domain: release
+    record: one project's point and outline
+    schema:
+      release:         {type: month, required: true}
+      project_name:    {type: string, required: true}
+      lat:             {type: decimal, unit: deg, required: true}
+      lon:             {type: decimal, unit: deg, required: true}
+      location_method: {type: enum, required: true, allowed: [osm_outline_centroid, osm_outline_inside_point, manual], notes: "rule v3: osm_outline_centroid, or osm_outline_inside_point where the centre falls outside; manual for a point set by hand (onemap_search, rules v1/v2, removed with OneMap in osm-walks step 5)"}
+      outline:         {type: polygon, required: true}
+      outline_method:  {type: enum, required: true, allowed: [osm_way, osm_relation, manual]}
+      osm_id:          {type: string, required: false, notes: "way/<id> or relation/<id>"}
+      osm_snapshot:    {type: string, required: false, notes: "the data/raw/osm snapshot the outline was read from; pins the outline"}
+      bounding_roads:  {type: text, required: false, notes: "roads printed around the site on the site plan, '|'-separated with no spaces (e.g. 'Bayshore Drive|Bayshore Walk'); keyed by hand; read with pipeline/sites.py bounding_roads()"}
+      road_check_exceptions: {type: text, required: false, notes: "bounding roads whose check the user reviewed and accepted, 'road=reason' parts '|'-separated; each road must be in bounding_roads; reported as 'exception', never 'pass'; keyed by hand; read with pipeline/sites.py road_check_exceptions()"}
+      plan_ref:        {type: string, required: false, notes: "reference code printed on the site plan, e.g. 'TP N0 C29'; keyed by hand"}
+      confirmed_by:    {type: string, required: true}
+      confirmed_on:    {type: date, required: true}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [release, project_name]}
+      - {rule: references, fields: [release, project_name], target_slot: project_roster, target_fields: [release, project_name], notes: "project_id is resolved from the roster; an unmatched name fails the run"}
+      - {rule: range, field: lat, min: 1.15, max: 1.48}
+      - {rule: range, field: lon, min: 103.6, max: 104.1}
+      - {rule: point_in_polygon, lat: lat, lon: lon, polygon: outline}
+
+  income_ceilings:
+    source: extracted
+    domain: policy
+    record: one project x flat category, as printed in the release's administrative annex
+    schema:
+      release:                     {type: month, required: true}
+      project_name:                {type: string, required: true}
+      category:                    {type: enum, required: true, allowed: [CCA, 2-room Flexi short lease, 2-room Flexi 99-year lease, 3-room, 4-room, 5-room, 3Gen]}
+      ceiling_sgd:                 {type: int, unit: sgd, required: true, notes: "monthly household income; blank cells are not records"}
+      extended_family_ceiling_sgd: {type: int, unit: sgd, required: true, notes: "from the table note; release-wide"}
+      family_nucleus_ceiling_sgd:  {type: int, unit: sgd, required: true, notes: "from the table note; release-wide"}
+    signature:
+      # The table letter follows the annex letter (B now, C in 2025-10), so it isn't fixed.
+      - part: ceiling_table
+        role: primary
+        document: admin_annex
+        kind: pdf_table
+        title: 'Table [A-Z](?:\(\d\))?: Income Ceilings for \w+ \d{4} BTO Exercise'
+        exclude_title: 'SBF Exercise'
+        columns: [Project, 2-room Flexi, Short, 99-Year, 3-room, 4-room, 5-room, 3Gen]
+        optional_columns: [CCA]
+        header_rows_max: 3
+        spans_pages: true
+        notes: "runs on to the next page with its header repeated (2026-11 p1 to p2)"
+      # 2026-02 prints the note twice, under the BTO table and under the SBF table: the one
+      # used is the first after the BTO table ends and before the next table title.
+      - part: extended_family_note
+        role: primary
+        document: admin_annex
+        kind: text
+        pattern: 'For an extended family, the income ceiling is \$([\d,]+)\. The income ceiling for each family nucleus cannot exceed \$([\d,]+)'
+        after_part: ceiling_table
+      - part: announcement_effective_date
+        role: labels
+        document: income_ceilings_announcement
+        kind: text
+        pattern: 'apply for an HFE letter from (\d{1,2} \w+ \d{4})'
+        notes: "policy_registry effective_from for a revised version (HFE application date basis); never a release's annex"
+      - part: announcement_hfe_rules
+        role: labels
+        document: income_ceilings_announcement_annex_b
+        kind: text
+        pattern: 'Households who apply for an HFE letter on or after (\d{1,2} \w+ \d{4})'
+        notes: "source for a transition release's policy_mapping exception_note"
+      - part: announcement_ceiling_table
+        role: cross_check
+        document: income_ceilings_announcement_annex_a
+        kind: pdf_table
+        title: 'Income Ceilings for Housing and Mortgage Subsidies – Families'
+        columns: [Community Care, 2-room Flexi, Short-, 99-]
+        header_rows_max: 16
+        notes: "Table A1 (families): rows Previous and Revised; columns found by header text. Compared with the versions built from the annexes, never a source of them"
+      - part: announcement_extended_note
+        role: cross_check
+        document: income_ceilings_announcement_annex_a
+        kind: text
+        pattern: 'The revised income ceiling for extended families is \$([\d,]+) .{0,80}?the income for each family nucleus cannot exceed \$([\d,]+)'
+        notes: "Table A1 note '*'; only the revised extended-family figures are printed"
+    validation:
+      - {rule: unique_key, fields: [release, project_name, category]}
+      - {rule: positive_int, field: ceiling_sgd}
+      - {rule: consistent_within, field: ceiling_sgd, group_by: [release, category]}
+      - {rule: covers, fields: [release, project_name], target_slot: project_roster, target_fields: [release, project_name]}
+
+  # Block 4 scope change (user, 2026-11-06): financing_rules, classification_rules,
+  # grant_tiers and allocation_quotas are keyed by hand into data/curated/<slot>_entries.csv,
+  # one row per value, each with source_ref (beginning with the snapshot file name, then the
+  # page/table/para) and quote (the source sentence, or the printed table row, verbatim).
+  # They are validated by the rules below; quote_in_source checks every quote against the
+  # snapshot it cites. income_ceilings stays extracted. Where each value was found:
+  # docs/slot_survey.md sections 8 to 11.
+
+  # Annex B prose in every release: option fees ("An option fee of $... is payable to
+  # book"), downpayment ("Signing of Agreement for Lease": "must pay N% or N% of the flat
+  # price"), the deferred-income 2.5% footnote and the LTV footnotes. Paragraph numbers shift
+  # between releases; the option-fee categories change with what's on offer.
+  financing_rules:
+    source: keyed
+    domain: policy
+    record: one rule (and flat category, for option fees) stated in an administrative annex
+    schema:
+      policy_id:     {type: string, required: true, notes: "e.g. FINANCING_RULES_2026-02"}
+      rule_id:       {type: enum, required: true, allowed: [option_fee, downpayment_hdb_loan, downpayment_fi_loan, downpayment_deferred_income, ltv_hdb_loan, ltv_fi_loan]}
+      flat_category: {type: string, required: false, notes: "option fees only, as named in the sentence"}
+      value:         {type: decimal, required: true}
+      value_unit:    {type: enum, required: true, allowed: [sgd, percent]}
+      quote:         {type: text, required: true, notes: "the sentence, verbatim"}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [policy_id, rule_id, flat_category]}
+      - {rule: quote_in_source, field: quote}
+      - {rule: range, field: value, min: 0, max: 100000}
+
+  # HDB's classification page (mynicehome.gov.sg), table "Standard, Plus, and Prime
+  # Housing Framework", Sale Conditions row; the items also appear as separate text lines
+  # ("5-year MOP", "No subsidy recovery upon resale of flat", ...).
+  classification_rules:
+    source: keyed
+    domain: policy
+    record: one classification
+    schema:
+      policy_id:         {type: string, required: true, notes: "e.g. CLASSIFICATION_2024-10"}
+      classification:    {type: enum, required: true, allowed: [Standard, Plus, Prime]}
+      mop_years:         {type: int, unit: years, required: true}
+      subsidy_recovery:  {type: enum, required: true, allowed: [none, per_project]}
+      whole_flat_rental: {type: enum, required: true, allowed: [allowed_after_mop, not_allowed]}
+      quote:             {type: text, required: true, notes: "the page's Sale Conditions items, ' | '-separated, verbatim"}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [policy_id, classification]}
+      - {rule: positive_int, field: mop_years}
+      - {rule: quote_in_source, field: quote}
+      - {rule: sequence, field: classification, values: [Standard, Plus, Prime], notes: "all three present per policy_id"}
+
+  # The EHG PDF: p1 "Average monthly household income | EHG amount" (16 bands), p2 "Half of
+  # the average monthly household income | EHG (Singles) amount" (16 bands).
+  grant_tiers:
+    source: keyed
+    domain: policy
+    record: one income band of one grant table
+    schema:
+      policy_id:      {type: string, required: true}
+      scheme:         {type: enum, required: true, allowed: [EHG, EHG (Singles)]}
+      income_basis:   {type: text, required: true, notes: "the table's income column header, verbatim"}
+      band_seq:       {type: int, required: true}
+      income_min_sgd: {type: int, unit: sgd, required: false, notes: "blank for 'Not more than'"}
+      income_max_sgd: {type: int, unit: sgd, required: true}
+      amount_sgd:     {type: int, unit: sgd, required: true}
+      quote:          {type: text, required: true, notes: "the printed band row, cells ' | '-separated, verbatim"}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [policy_id, scheme, band_seq]}
+      - {rule: contiguous_bands, min: income_min_sgd, max: income_max_sgd, group_by: [policy_id, scheme]}
+      - {rule: positive_int, field: amount_sgd}
+      - {rule: quote_in_source, field: quote}
+
+  # HDB's Modes of Sale page (js_page snapshot): "BTO flat distribution for non-seniors for
+  # Standard / Plus / Prime flats" tables, and the seniors' prose ("Seniors have at least 40%
+  # or 100 units, whichever is higher"). SBF and ballot-chance tables are out of scope.
+  allocation_quotas:
+    source: keyed
+    domain: policy
+    record: one classification x flat type group x applicant group x scheme
+    schema:
+      policy_id:       {type: string, required: true}
+      classification:  {type: enum, required: true, allowed: [Standard, Plus, Prime]}
+      flat_type_group: {type: text, required: true, notes: "verbatim row label, e.g. '4-room and bigger'"}
+      applicant_group: {type: enum, required: true, allowed: [First-timer Families, Second-timer Families, First-timer Singles, Seniors]}
+      scheme:          {type: string, required: true, notes: "verbatim sub-column, e.g. FPPS, FCS (Proximity), ASSIST, Others"}
+      share_pct:       {type: int, unit: percent, required: false, notes: "blank where HDB prints NA"}
+      min_units:       {type: int, unit: count, required: false, notes: "seniors' '100 units, whichever is higher' only"}
+      quote:           {type: text, required: true, notes: "the printed table row (cells ' | '-separated) or the seniors' sentence, verbatim"}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [policy_id, classification, flat_type_group, applicant_group, scheme]}
+      - {rule: sum_to, field: share_pct, group_by: [policy_id, classification, flat_type_group], total: 100, where: {applicant_group: [First-timer Families, Second-timer Families, First-timer Singles]}}
+      - {rule: quote_in_source, field: quote}
+
+  application_rates:
+    source: extracted
+    domain: release
+    record: one table row x applicant group on one rate-page snapshot
+    # Each rate-page snapshot is matched on its own. Of the snapshots that print the same
+    # as_at date (block 4 D4, user 2026-11-06): provisional pages keep the latest snapshot and
+    # log the others; final pages must print the same figures in every snapshot, or the run
+    # fails and asks.
+    schema:
+      release:          {type: month, required: true}
+      as_at:            {type: date, required: true, notes: "the sections' 'as at' date"}
+      final:            {type: bool, required: true, notes: "true when the page prints final_statement, false when it prints provisional_statement"}
+      section:          {type: enum, required: true, allowed: [Community Care Apartments, 2-Room Flexi BTO Flats, 3-Room and Bigger BTO Flats]}
+      town:             {type: string, required: false, notes: "blank on MEDIAN rows"}
+      projects_printed: {type: text, required: false, notes: "the project list in the town cell, verbatim"}
+      project_names:    {type: text, required: false, notes: "interim only: the projects of projects_printed, '; '-separated, class dropped; for the checks"}
+      flat_type_printed: {type: text, required: false, notes: "3-Room and Bigger section only, e.g. '5-Room/ 3Gen'"}
+      units:            {type: int, unit: count, required: false}
+      applicants:       {type: int, unit: count, required: false}
+      applicant_group:  {type: enum, required: false, allowed: [Seniors, First-Timer Families, First-Timer Singles, Second-Timer Families], notes: "blank only in Community Care Apartments, whose table prints one rate with no group (block 4 D3)"}
+      rate:             {type: decimal, unit: ratio, required: true, notes: "as printed, one decimal place"}
+      is_median:        {type: bool, required: true}
+    signature:
+      - part: section_heading
+        role: primary
+        document: rates
+        kind: html_lines
+        pattern: '^(?P<section>Community Care Apartments|2-Room Flexi BTO Flats|3-Room and Bigger BTO Flats)$'
+      - part: as_at
+        role: primary
+        document: rates
+        kind: html_lines
+        after_part: section_heading
+        pattern: '^Number of Applications Received as at (\d{2} \w{3} \d{4})$'
+        notes: "one per section, on the line after its heading"
+      - part: rate_table
+        role: primary
+        document: rates
+        kind: html_table
+        after_part: section_heading
+        columns: [Town, Number of Units, Number of Applicants, Application Rate]
+        optional_columns: [Flat Type]
+        town_separator: '(?:▪|- )'
+        notes: "2026-02 separates town and projects with '- ', later pages with '▪'"
+      # Exactly one of the next two must match: it decides `final`.
+      - part: final_statement
+        role: labels
+        document: rates
+        kind: html_lines
+        pattern: '^The Number of Applications Received is as at 11:59pm on (\d{1,2} \w+ \d{4})\s?\.$'
+        notes: "printed once applications have closed; its date must equal as_at"
+      - part: provisional_statement
+        role: labels
+        document: rates
+        kind: html_lines
+        pattern: 'the next and final update on the number of applications received will be on (\d{1,2} \w+ \d{4})'
+        notes: "printed during the application period (2026-11-06T0212)"
+    validation:
+      - {rule: unique_key, fields: [release, as_at, section, town, flat_type_printed, applicant_group]}
+      - {rule: required_unless, field: applicant_group, when_field: section, when_value: Community Care Apartments}
+      - {rule: range, field: rate, min: 0, max: 10000}
+      - {rule: positive_int, field: units}
+      - {rule: units_match_supply, target_slot: supply_pricing, pools: {Community Care Apartments: [Community Care Apartment], 2-Room Flexi BTO Flats: [2-room Flexi], 3-Room: [3-room], 4-Room: [4-room], 5-Room: [5-room], 5-Room/ 3Gen: [5-room, 3Gen]}, notes: "units = supply_pricing units summed over the row's projects and its pooled flat types (all variants and leases); every supply project of a pool is in exactly one row per as_at"}
+
+  preview_cards:
+    source: keyed
+    domain: release
+    record: one project card in the Flat Portal preview
+    schema:
+      release:              {type: month, required: true}
+      town:                 {type: string, required: true}
+      project_name:         {type: string, required: false, notes: "only if the preview names it"}
+      flat_types:           {type: text, required: true, notes: "' | '-separated, as shown"}
+      approx_units:         {type: text, required: true, notes: "verbatim, e.g. 'About 1,200'"}
+      approx_location_note: {type: text, required: false}
+      captured_on:          {type: date, required: true}
+    signature: []
+    validation:
+      - {rule: unique_key, fields: [release, town, project_name]}
+
+# Tables the slots are assembled into, with primary keys. docs/schema.md describes them;
+# config/panel_facts.csv must name a table and fields listed here.
+tables:
+  # release tables
+  releases:         {group: release, key: [release], columns: [release, label, state, launch_date, release_total_units, rates_status]}
+  preview:          {group: release, key: [release, preview_seq], columns: [release, preview_seq, project_id, town, project_name, flat_types, approx_units, approx_location_note, captured_on, source_ref]}
+  projects:         {group: release, key: [project_id], columns: [project_id, release, town, project_name, classification, subsidy_recovery_status, subsidy_recovery_pct, name_markers, source_ref]}
+  flat_types:       {group: release, key: [project_id, flat_type, flat_variant, floor_area_sqm], columns: [project_id, flat_type, flat_type_printed, flat_variant, lease_years, units, floor_area_sqm, floor_area_min_sqm, floor_area_max_sqm, internal_floor_area_sqm, internal_floor_area_min_sqm, internal_floor_area_max_sqm, price_min, price_max, est_wait_months, white_option, white_price_reduction_sgd, source_ref]}
+  hdb_resale_comparables: {group: release, key: [project_id, flat_type], columns: [project_id, flat_type, no_comparables, resale_price_min, resale_price_max, resale_floor_area_sqm, comparable_lease_note, comparable_remaining_lease_years, source_ref]}
+  application_rates: {group: release, key: [release, as_at, section, town, flat_type_printed, applicant_group], columns: [release, as_at, final, section, town, projects_printed, flat_type_printed, units, applicants, applicant_group, rate, is_median, source_ref]}
+  # policy tables
+  policy_registry:  {group: policy, key: [policy_id], columns: [policy_id, domain, effective_from, superseded_by, source_name, source_file, source_url, retrieved_at, notes]}
+  income_ceilings:  {group: policy, key: [policy_id, category], columns: [policy_id, category, ceiling_sgd, extended_family_ceiling_sgd, family_nucleus_ceiling_sgd, source_ref]}
+  financing_rules:  {group: policy, key: [policy_id, rule_id, flat_category], columns: [policy_id, rule_id, flat_category, value, value_unit, quote, source_ref]}
+  classification_rules: {group: policy, key: [policy_id, classification], columns: [policy_id, classification, mop_years, subsidy_recovery, whole_flat_rental, quote, source_ref]}
+  grant_tiers:      {group: policy, key: [policy_id, scheme, band_seq], columns: [policy_id, scheme, income_basis, band_seq, income_min_sgd, income_max_sgd, amount_sgd, quote, source_ref]}
+  allocation_quotas: {group: policy, key: [policy_id, classification, flat_type_group, applicant_group, scheme], columns: [policy_id, classification, flat_type_group, applicant_group, scheme, share_pct, min_units, quote, source_ref]}
+  # curated files (data/curated/<name>.csv). Keyed by hand before project IDs exist, so they
+  # use release + project_name; the pipeline resolves project_id against the roster.
+  # osm_snapshot pins the outline to the OSM snapshot it was read from (block 5, user
+  # 2026-11-06): data/raw/osm/<release>/osm_site_outlines_<timestamp>.json.
+  site_locations:   {group: curated, key: [release, project_name], columns: [release, project_name, lat, lon, location_method, osm_id, outline_method, osm_snapshot, bounding_roads, road_check_exceptions, plan_ref, confirmed_by, confirmed_on, notes]}
+  site_plan_units:  {group: curated, key: [release, project_name, block, tenure, flat_type, flat_variant], columns: [release, project_name, block, storeys, tenure, flat_type, flat_variant, units, source_ref]}
+  policy_mapping:   {group: curated, key: [release, domain], columns: [release, domain, policy_id, checked_against, exception_note, checked_on]}
+  # Keyed policy values (block 4 scope change, 2026-11-06): one row per value, with the
+  # quoted source and its source_ref. Built into the policy tables of the same name.
+  classification_rules_entries: {group: curated, key: [policy_id, classification], columns: [policy_id, classification, mop_years, subsidy_recovery, whole_flat_rental, quote, source_ref]}
+  financing_rules_entries: {group: curated, key: [policy_id, rule_id, flat_category], columns: [policy_id, rule_id, flat_category, value, value_unit, quote, source_ref]}
+  grant_tiers_entries: {group: curated, key: [policy_id, scheme, band_seq], columns: [policy_id, scheme, income_basis, band_seq, income_min_sgd, income_max_sgd, amount_sgd, quote, source_ref]}
+  allocation_quotas_entries: {group: curated, key: [policy_id, classification, flat_type_group, applicant_group, scheme], columns: [policy_id, classification, flat_type_group, applicant_group, scheme, share_pct, min_units, quote, source_ref]}
+  # One row per keyed policy version (block 4, D2, user 2026-11-06): its dates for the
+  # registry. effective_from is filled only where `quote` (checked by quote_in_source)
+  # states it. Income-ceiling versions are built from the annexes and never listed here.
+  policy_versions:  {group: curated, key: [policy_id], columns: [policy_id, domain, effective_from, superseded_by, quote, source_ref, notes]}
+  preview_entries:  {group: curated, key: [release, preview_seq], columns: [release, preview_seq, town, project_name, flat_types, approx_units, approx_location_note, captured_on, source_ref]}
+  # derived tables. source_ref names the snapshot each row was computed from (resale CSV,
+  # MRT exits file, OSM snapshot), so a frozen release rebuilds from the same inputs
+  # (block 5, user 2026-11-06).
+  resale_levels:    {group: derived, key: [project_id, flat_type], columns: [project_id, flat_type, resale_town, resale_flat_type, tier, window_start, window_end, n, median, q1, q3, min, max, comparable_k, comparable_min, comparable_max, ref_n, ref_median, ref_median_lease_years, blank_reason, note, source_ref]}
+  # start_point_basis: osm_outline_centroid_v3 | osm_outline_inside_point_v3 (rule v3) |
+  # manual (how the site point was found); start_gap_m: the straight line from the start to
+  # the walking network.
+  walk_to_mrt:      {group: derived, key: [project_id], columns: [project_id, station_name, exit_code, walk_minutes, walk_metres, start_point, start_point_basis, start_gap_m, route_source, source_ref]}
+  site_outlines:    {group: derived, key: [project_id], columns: [project_id, outline, outline_method, osm_id, source_ref]}
+  # site tables (block 6): built by build-site for the page only, never written as CSVs.
+  # walk_routes: walk_to_mrt's route from data/interim/<release>/walk_to_mrt_detail.csv, split
+  #   into the straight start leg (site point -> the network), the route over the OSM walking
+  #   network, and the straight end leg (the network -> the exit), as GeoJSON LineStrings.
+  # mrt_exits: the MRT exits file walk_to_mrt read (site-wide web/data/mrt_exits.json).
+  # planning_areas: URA Master Plan 2019 planning areas, reduced as in the PoC (4 dp, d3
+  #   winding), site-wide web/data/planning_areas.json.
+  # rate_pools: per application_rates table row, the projects it counts together (run's
+  #   checked project_names in data/interim/<release>/application_rates.csv, resolved to
+  #   project_ids through the roster) and the flat types it covers (the units_match_supply
+  #   pools above).
+  # site_links: outside links the page shows (settings.yaml web.links), each with its source.
+  walk_routes:      {group: site, key: [project_id], columns: [project_id, start_leg, network_route, end_leg, source_ref]}
+  mrt_exits:        {group: site, key: [station_name, exit_code], columns: [station_name, exit_code, lat, lon, source_ref]}
+  planning_areas:   {group: site, key: [name], columns: [name, outline, source_ref]}
+  rate_pools:       {group: site, key: [release, as_at, section, town, flat_type_printed], columns: [release, as_at, section, town, flat_type_printed, project_ids, flat_types]}
+  site_links:       {group: site, key: [link_id], columns: [link_id, url, source_name]}
+  # dataset_credits: per release, each data.gov.sg dataset the release's figures read (its
+  #   derived_inputs.csv, plus the planning areas file), with data.gov.sg's own dataset name
+  #   (cached metadata, data/cache/datagovsg/metadata_<id>.json) and the snapshot's
+  #   retrieved_at as the access date: the Singapore Open Data Licence attribution.
+  dataset_credits:  {group: site, key: [source_name], columns: [source_name, dataset_name, accessed_on, source, licence_url]}

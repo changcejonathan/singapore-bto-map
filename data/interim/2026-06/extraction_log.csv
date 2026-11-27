@@ -1,0 +1,185 @@
+slot,part,project_name,item,value,source_file,source_ref
+project_roster,release_total,,lead paragraph,"6,952 flats across 7 projects",press_release.html,lead para
+project_roster,release_total,,check: lead paragraph project count = Table 1 rows,7 = 7,press_release.html,lead para
+subsidy_recovery,mop_sentence,,cross-check only (block 4),10-year Minimum Occupation Period (MOP),press_release.html,text
+supply_pricing,supply_table,,check: price ranges in supply table text = cells,28,annex_a.pdf,p1
+supply_pricing,supply_table,,default lease,"Unless otherwise stated, the indicative price range of the flats are based on 99-year leases",annex_a.pdf,annex note
+supply_pricing,supply_table,Sembawang Portico,section,Standard,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Sembawang Portico,name_markers,~,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Sembawang Brook,section,Standard,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Sembawang Brook,name_markers,~,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Woodgrove Acres,section,Standard,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Kebun Baru Ridge,section,Plus,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Kebun Baru Breeze,section,Plus,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Lakeview Cascadia,section,Prime,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Berlayar Rise,section,Prime,annex_a.pdf,p1 Table A(1)(a)
+supply_pricing,floor_finish_prices,Sembawang Portico,without floor finishes: 2-room Flexi (Type 1),140000-181000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Portico,without floor finishes: 2-room Flexi (Type 2),154000-222000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Portico,without floor finishes: 3-room,244000-338000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Portico,without floor finishes: 4-room,312000-429000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Portico,without floor finishes: 5-room,455000-570000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Portico,check: second price set covers the supply rows,"{'2-room Flexi': 2, '3-room': 1, '4-room': 1, '5-room': 1}",annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,without floor finishes: 2-room Flexi (Type 1),136000-183000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,without floor finishes: 2-room Flexi (Type 2),161000-215000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,without floor finishes: 3-room,250000-327000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,without floor finishes: 4-room,294000-420000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,without floor finishes: 5-room,411000-561000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,without floor finishes: 3Gen,456000-556000,annex_a.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Brook,check: second price set covers the supply rows,"{'2-room Flexi': 2, '3-room': 1, '4-room': 1, '5-room': 1, '3Gen': 1}",annex_a.pdf,p2 note 5
+supply_pricing,flexi_lease_table,,check: price ranges in lease table text = cells,34,annex_a.pdf,p5
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 15 2R Flexi (Type 1),49000-63000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 15 2R Flexi (Type 2),55000-77000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 20 2R Flexi (Type 1),59000-75000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 20 2R Flexi (Type 2),65000-92000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 25 2R Flexi (Type 1),66000-85000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 25 2R Flexi (Type 2),73000-104000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 30 2R Flexi (Type 1),73000-93000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 30 2R Flexi (Type 2),80000-114000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 35 2R Flexi (Type 1),78000-100000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 35 2R Flexi (Type 2),86000-122000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 40 2R Flexi (Type 1),83000-106000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 40 2R Flexi (Type 2),91000-130000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 45 2R Flexi (Type 1),86000-111000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 45 2R Flexi (Type 2),95000-136000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 99 2R Flexi (Type 1),142000-184000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,lease 99 2R Flexi (Type 2),157000-225000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 15 2R Flexi (Type 1),49000-65000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 15 2R Flexi (Type 2),57000-75000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 20 2R Flexi (Type 1),58000-77000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 20 2R Flexi (Type 2),68000-89000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 25 2R Flexi (Type 1),65000-87000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 25 2R Flexi (Type 2),77000-101000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 30 2R Flexi (Type 1),72000-95000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 30 2R Flexi (Type 2),84000-110000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 35 2R Flexi (Type 1),77000-102000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 35 2R Flexi (Type 2),90000-119000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 40 2R Flexi (Type 1),81000-108000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 40 2R Flexi (Type 2),95000-126000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 45 2R Flexi (Type 1),85000-113000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 45 2R Flexi (Type 2),100000-132000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 99 2R Flexi (Type 1),139000-187000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,lease 99 2R Flexi (Type 2),164000-218000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,name read from first-column strip,lease 15 row,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 15 2R Flexi (Type 1),46000-57000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 15 2R Flexi (Type 2),55000-71000,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,,check: price ranges in lease table text = cells,62,annex_a.pdf,p6
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 20 2R Flexi (Type 1),55000-68000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 20 2R Flexi (Type 2),66000-85000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 25 2R Flexi (Type 1),62000-77000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 25 2R Flexi (Type 2),75000-96000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 30 2R Flexi (Type 1),69000-85000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 30 2R Flexi (Type 2),82000-106000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 35 2R Flexi (Type 1),74000-92000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 35 2R Flexi (Type 2),89000-114000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 40 2R Flexi (Type 1),78000-97000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 40 2R Flexi (Type 2),94000-120000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 45 2R Flexi (Type 1),82000-102000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 45 2R Flexi (Type 2),98000-126000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 99 2R Flexi (Type 1),137000-170000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,lease 99 2R Flexi (Type 2),164000-211000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 15 2R Flexi (Type 1),64000-92000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 15 2R Flexi (Type 2),85000-116000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 20 2R Flexi (Type 1),77000-110000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 20 2R Flexi (Type 2),102000-140000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 25 2R Flexi (Type 1),87000-125000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 25 2R Flexi (Type 2),116000-159000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 30 2R Flexi (Type 1),96000-138000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 30 2R Flexi (Type 2),128000-175000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 35 2R Flexi (Type 1),103000-148000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 35 2R Flexi (Type 2),137000-188000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 40 2R Flexi (Type 1),109000-157000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 40 2R Flexi (Type 2),146000-199000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 45 2R Flexi (Type 1),114000-165000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 45 2R Flexi (Type 2),153000-209000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 99 2R Flexi (Type 1),191000-275000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,lease 99 2R Flexi (Type 2),255000-349000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 15 2R Flexi (Type 1),72000-96000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 15 2R Flexi (Type 2),86000-121000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 20 2R Flexi (Type 1),87000-115000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 20 2R Flexi (Type 2),103000-145000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 25 2R Flexi (Type 1),99000-131000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 25 2R Flexi (Type 2),117000-165000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 30 2R Flexi (Type 1),108000-144000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 30 2R Flexi (Type 2),129000-181000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 35 2R Flexi (Type 1),117000-155000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 35 2R Flexi (Type 2),139000-195000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 40 2R Flexi (Type 1),124000-164000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 40 2R Flexi (Type 2),147000-206000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 45 2R Flexi (Type 1),130000-172000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 45 2R Flexi (Type 2),154000-216000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 99 2R Flexi (Type 1),216000-287000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,lease 99 2R Flexi (Type 2),257000-361000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 15 2R Flexi (Type 1),83000-114000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 15 2R Flexi (Type 2),99000-136000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 20 2R Flexi (Type 1),99000-136000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 20 2R Flexi (Type 2),119000-163000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 25 2R Flexi (Type 1),113000-155000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 25 2R Flexi (Type 2),135000-185000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 30 2R Flexi (Type 1),124000-171000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 30 2R Flexi (Type 2),148000-203000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 35 2R Flexi (Type 1),133000-184000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 35 2R Flexi (Type 2),160000-219000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 40 2R Flexi (Type 1),141000-195000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 40 2R Flexi (Type 2),169000-232000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 45 2R Flexi (Type 1),148000-204000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 45 2R Flexi (Type 2),177000-243000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 99 2R Flexi (Type 1),247000-341000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,lease 99 2R Flexi (Type 2),296000-406000,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,check: leases in order,15 20 25 30 35 40 45 99,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Portico,check: 99-year rows = supply 2-room Flexi rows,"[(142000, 184000), (157000, 225000)]",annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,check: leases in order,15 20 25 30 35 40 45 99,annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Sembawang Brook,check: 99-year rows = supply 2-room Flexi rows,"[(139000, 187000), (164000, 218000)]",annex_a.pdf,p5 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,check: leases in order,15 20 25 30 35 40 45 99,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Woodgrove Acres,check: 99-year rows = supply 2-room Flexi rows,"[(137000, 170000), (164000, 211000)]",annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,check: leases in order,15 20 25 30 35 40 45 99,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Kebun Baru Breeze,check: 99-year rows = supply 2-room Flexi rows,"[(191000, 275000), (255000, 349000)]",annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,check: leases in order,15 20 25 30 35 40 45 99,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Lakeview Cascadia,check: 99-year rows = supply 2-room Flexi rows,"[(216000, 287000), (257000, 361000)]",annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,check: leases in order,15 20 25 30 35 40 45 99,annex_a.pdf,p6 Table A(1)(i)
+supply_pricing,flexi_lease_table,Berlayar Rise,check: 99-year rows = supply 2-room Flexi rows,"[(247000, 341000), (296000, 406000)]",annex_a.pdf,p6 Table A(1)(i)
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,8,annex_a.pdf,p3
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,8,annex_a.pdf,p3
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,4,annex_a.pdf,p3
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,4,annex_a.pdf,p4
+hdb_resale_comparables,comparables_table,Woodgrove Acres,check: page-break continuation,"first on p4, before the project's '#' note",annex_a.pdf,p4 Table A(1)(d)
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,3,annex_a.pdf,p4
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,3,annex_a.pdf,p4
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,3,annex_a.pdf,p4
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,5,annex_a.pdf,p5
+hdb_resale_comparables,comparables_table,Sembawang Portico,check: '-' rows agree with the '#' note,no '-' rows,annex_a.pdf,p3 Table A(1)(b)
+hdb_resale_comparables,comparables_table,Sembawang Brook,check: '-' rows agree with the '#' note,no '-' rows,annex_a.pdf,p3 Table A(1)(c)
+hdb_resale_comparables,comparables_table,Woodgrove Acres,check: '-' rows agree with the '#' note,no '-' rows,annex_a.pdf,p4 Table A(1)(d)
+hdb_resale_comparables,comparables_table,Kebun Baru Ridge,check: '-' rows agree with the '#' note,3-room,annex_a.pdf,p4 Table A(1)(e)
+hdb_resale_comparables,comparables_table,Kebun Baru Breeze,check: '-' rows agree with the '#' note,2-room,annex_a.pdf,p4 Table A(1)(f)
+hdb_resale_comparables,comparables_table,Lakeview Cascadia,check: '-' rows agree with the '#' note,2-room,annex_a.pdf,p4 Table A(1)(g)
+hdb_resale_comparables,comparables_table,Berlayar Rise,check: '-' rows agree with the '#' note,2-room,annex_a.pdf,p5 Table A(1)(h)
+income_ceilings,ceiling_table,,table,"Table B: Income Ceilings for Jun 2026 BTO Exercise (header ['Projects', '2-room Flexi Short Lease', '99-Year Lease', '3-room', '4-room', '5-room', '3Gen'])",annex_b.pdf,p1
+income_ceilings,ceiling_table,Lakeview Cascadia,check: class in row label = roster,Prime,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,Berlayar Rise,check: class in row label = roster,Prime,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,Kebun Baru Ridge,check: class in row label = roster,Plus,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,Kebun Baru Breeze,check: class in row label = roster,Plus,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,Sembawang Portico,check: class in row label = roster,Standard,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,Sembawang Brook,check: class in row label = roster,Standard,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,Woodgrove Acres,check: class in row label = roster,Standard,annex_b.pdf,p1 Table B
+income_ceilings,ceiling_table,,check: '$' figures in text = cells = records,28,annex_b.pdf,p1
+income_ceilings,extended_family_note,,check: note follows the BTO table,"For an extended family, the income ceiling is $21,000. The income ceiling for each family nucleus cannot exceed $14,000",annex_b.pdf,p1
+application_rates,final_statement,,check: final,as at 11:59pm on 24 June 2026 = sections' as_at,rates_2026-11-06T0151.html,line 21
+application_rates,rate_table,,header wider than data rows,"'Application Rate' header spans 5 columns, data rows hold 4 rates (HTML colspan); groups read from the sub-header",rates_2026-11-06T0151.html,table 1
+application_rates,rate_table,,check: 2-Room Flexi BTO Flats: rows read,"5 town rows, 1 MEDIAN row(s), 4 rate column(s)",rates_2026-11-06T0151.html,table 1
+application_rates,rate_table,,header wider than data rows,"'Application Rate' header spans 3 columns, data rows hold 2 rates (HTML colspan); groups read from the sub-header",rates_2026-11-06T0151.html,table 2
+application_rates,rate_table,,check: 3-Room and Bigger BTO Flats: rows read,"11 town rows, 1 MEDIAN row(s), 2 rate column(s)",rates_2026-11-06T0151.html,table 2
+application_rates,rate_table,,check: towns and projects in roster,every town cell's projects are in the roster with that town and class (separator '(?:▪|- )'),rates_2026-11-06T0151.html,
+application_rates,rate_table,,snapshot used,"as at 2026-06-24, final, 48 records",rates_2026-11-06T0151.html,
+,,,note,supply_pricing.white_flat_note: not found (labels),,
+,,,note,supply_pricing.cca_lease_table: not found (logged_only),,
+,,,note,income_ceilings.ceiling_table: admin_annex is annex_b.pdf (found by its first-page title),,
+,,,note,income_ceilings.extended_family_note: admin_annex is annex_b.pdf (found by its first-page title),,
+,,,note,rates_2026-11-06T0151.html: application_rates.provisional_statement: not found (labels),,
+,,,note,"('Sembawang', '3Gen'): Table 3 '-'; Annex A doesn't list this flat type",,
+,,,note,"('Woodlands', '4-room'): Table 3 prints '$650,000 -$750,000' (stray characters ignored)",,
+,,,note,"('Bishan', '4-room'): Table 3 prints '$840,000; - $950,000' (stray characters ignored)",,
+,,,note,"('Bukit Merah', '3-room'): Table 3 prints '$740,000 -$771,000' (stray characters ignored)",,
+,,,note,resale window 2025-06 to 2026-05 from data/raw/datagovsg/resale_prices_2017_onwards.csv; completeness 2026-05: 2126 sales; median of the 11 months before 2042; 104% (minimum 80%),,
+,,,note,"resale tiers: 85+ 17, 75+ 0, reference 2, none 3, blank 0",,
+,,,note,"REVIEW walk_to_mrt Sembawang Brook: start gap 130 m > 100 m (28 min, 2202 m to SEMBAWANG MRT STATION Exit C); figure unchanged",,
+,,,note,"REVIEW walk_to_mrt Berlayar Rise: start gap 156 m > 100 m (2 min, 195 m to TELOK BLANGAH MRT STATION Exit A); figure unchanged",,

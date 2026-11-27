@@ -1,0 +1,77 @@
+slot,rule,ok,detail
+income_ceilings,announcement dates agree,pass,income_ceilings_announcement_2026-11-06T0533.html: 24 August 2026; income_ceilings_announcement_annex_b_2026-11-06T0533.pdf: 24 August 2026
+income_ceilings,versions,pass,"INCOME_CEILINGS_2026-02: 2026-02, 2026-06; INCOME_CEILINGS_2026-08: 2026-11"
+income_ceilings,announcement Table A1 cross-check,pass,"INCOME_CEILINGS_2026-02: [""equals the 'Previous' row of income_ceilings_announcement_annex_a_2026-11-06T0533.pdf Table A1""]; INCOME_CEILINGS_2026-08: [""equals the 'Revised' row and note of income_ceilings_announcement_annex_a_2026-11-06T0533.pdf Table A1""]"
+financing_rules,source_ref filled,pass,8 rows
+financing_rules,required policy_id,pass,all filled
+financing_rules,required rule_id,pass,all filled
+financing_rules,allowed rule_id,pass,all allowed
+financing_rules,required value,pass,all filled
+financing_rules,required value_unit,pass,all filled
+financing_rules,allowed value_unit,pass,all allowed
+financing_rules,required quote,pass,all filled
+financing_rules,"unique_key ['policy_id', 'rule_id', 'flat_category']",pass,"8 rows, keys unique"
+financing_rules,quote_in_source quote,pass,8 quotes found in their sources
+financing_rules,range value 0 100000,pass,within 0..100000
+classification_rules,source_ref filled,pass,3 rows
+classification_rules,required policy_id,pass,all filled
+classification_rules,required classification,pass,all filled
+classification_rules,allowed classification,pass,all allowed
+classification_rules,required mop_years,pass,all filled
+classification_rules,required subsidy_recovery,pass,all filled
+classification_rules,allowed subsidy_recovery,pass,all allowed
+classification_rules,required whole_flat_rental,pass,all filled
+classification_rules,allowed whole_flat_rental,pass,all allowed
+classification_rules,required quote,pass,all filled
+classification_rules,"unique_key ['policy_id', 'classification']",pass,"3 rows, keys unique"
+classification_rules,positive_int mop_years,pass,all positive integers
+classification_rules,quote_in_source quote,pass,3 quotes found in their sources
+classification_rules,sequence classification,pass,"1 groups hold ['Standard', 'Plus', 'Prime']"
+grant_tiers,source_ref filled,pass,32 rows
+grant_tiers,required policy_id,pass,all filled
+grant_tiers,required scheme,pass,all filled
+grant_tiers,allowed scheme,pass,all allowed
+grant_tiers,required income_basis,pass,all filled
+grant_tiers,required band_seq,pass,all filled
+grant_tiers,required income_max_sgd,pass,all filled
+grant_tiers,required amount_sgd,pass,all filled
+grant_tiers,required quote,pass,all filled
+grant_tiers,"unique_key ['policy_id', 'scheme', 'band_seq']",pass,"32 rows, keys unique"
+grant_tiers,contiguous_bands income_min_sgd income_max_sgd,pass,2 band tables contiguous
+grant_tiers,positive_int amount_sgd,pass,all positive integers
+grant_tiers,quote_in_source quote,pass,32 quotes found in their sources
+allocation_quotas,source_ref filled,pass,55 rows
+allocation_quotas,required policy_id,pass,all filled
+allocation_quotas,required classification,pass,all filled
+allocation_quotas,allowed classification,pass,all allowed
+allocation_quotas,required flat_type_group,pass,all filled
+allocation_quotas,required applicant_group,pass,all filled
+allocation_quotas,allowed applicant_group,pass,all allowed
+allocation_quotas,required scheme,pass,all filled
+allocation_quotas,required quote,pass,all filled
+allocation_quotas,"unique_key ['policy_id', 'classification', 'flat_type_group', 'applicant_group', 'scheme']",pass,"55 rows, keys unique"
+allocation_quotas,sum_to share_pct,pass,7 groups each sum to 100
+allocation_quotas,quote_in_source quote,pass,55 quotes found in their sources
+policy_versions,rows,pass,4 rows
+policy_registry,table key ['policy_id'],pass,"6 rows, keys unique"
+income_ceilings,"table key ['policy_id', 'category']",pass,"13 rows, keys unique"
+financing_rules,"table key ['policy_id', 'rule_id', 'flat_category']",pass,"8 rows, keys unique"
+classification_rules,"table key ['policy_id', 'classification']",pass,"3 rows, keys unique"
+grant_tiers,"table key ['policy_id', 'scheme', 'band_seq']",pass,"32 rows, keys unique"
+allocation_quotas,"table key ['policy_id', 'classification', 'flat_type_group', 'applicant_group', 'scheme']",pass,"55 rows, keys unique"
+policy_mapping,rows,pass,15 rows
+policy_mapping,2026-02 income_ceilings,pass,annex_b_2026-11-06T0218.pdf: all 5 categories and the note equal INCOME_CEILINGS_2026-02
+policy_mapping,2026-02 financing_rules,pass,"every figure of FINANCING_RULES_2026-02 is printed in annex_b_2026-11-06T0218.pdf p3,4"
+policy_mapping,2026-02 classification_rules,pass,press_release_2026-11-06T0218.html: 10-year MOP for Plus and Prime = CLASSIFICATION_RULES_2024-10 (Standard isn't in the sentence)
+policy_mapping,2026-02 grant_tiers,pass,"GRANT_TIERS_2026-11: checked by reading (press_release_2026-11-06T0218.html para 7: FT families $4,000 -> $80,000, $7,000 -> $30,000, $9,000 -> $5,000 (EHG bands 6, 12, 16); FT singles $3,500 -> $15,000, $4,500 -> $2,500 (EHG (Singles) bands 12, 16); the two singles amounts are printed as 'about'. Corroborates 5 of 32 bands; the other 27 are not printed in any 2026-02 document), not by the pipeline"
+policy_mapping,2026-02 allocation_quotas,pass,"ALLOCATION_QUOTAS_2026-11: checked by reading (annex_b_2026-11-06T0218.pdf p3 footnote 2 (contemporaneous with launch): 'for 4-room and bigger BTO flats, at least 90% of the public flat supply is set aside for first-timer families, and up to 10% ... for second-timer families', equal to the Standard 4-room and bigger and Plus/Prime 3-room and bigger group totals; rates_2026-11-06T0218.html Important Notes, 'The public flat supply set aside for each household type': group totals equal ALLOCATION_QUOTAS_2026-11 (2-room Flexi non-seniors FT families 20%, FT singles 65%, ST families 15%; Standard 3-room 80/20, 4-room and bigger 90/10; Plus/Prime 3-room and bigger 90/10; seniors 40% or 100 units), read by hand; the page footer says 'Last updated 5 November 2026'. Not corroborated by any release document: the split by scheme (FPPS, FCS (Proximity), ASSIST, Others), taken from modes_of_sale_2026-11-06T0219.html), not by the pipeline"
+policy_mapping,2026-06 income_ceilings,pass,annex_b.pdf: all 6 categories and the note equal INCOME_CEILINGS_2026-02
+policy_mapping,2026-06 financing_rules,pass,"every figure of FINANCING_RULES_2026-02 is printed in annex_b.pdf p3,4"
+policy_mapping,2026-06 classification_rules,pass,press_release.html: 10-year MOP for Plus and Prime = CLASSIFICATION_RULES_2024-10 (Standard isn't in the sentence)
+policy_mapping,2026-06 grant_tiers,pass,"GRANT_TIERS_2026-11: checked by reading (press_release.html para 7: FT families $4,000 -> $80,000, $7,000 -> $30,000, $9,000 -> $5,000 (EHG bands 6, 12, 16); FT singles $3,500 -> $15,000, $4,500 -> $2,500 (EHG (Singles) bands 12, 16). Corroborates 5 of 32 bands; the other 27 are not printed in any 2026-06 document), not by the pipeline"
+policy_mapping,2026-06 allocation_quotas,pass,"ALLOCATION_QUOTAS_2026-11: checked by reading (annex_b.pdf p3 footnote 2 (contemporaneous with launch): 'for 4-room and bigger BTO flats, at least 90% of the public flat supply is set aside for first-timer families, and up to 10% ... for second-timer families', equal to the Standard 4-room and bigger and Plus/Prime 3-room and bigger group totals; rates_2026-11-06T0151.html Important Notes, 'The public flat supply set aside for each household type': group totals equal ALLOCATION_QUOTAS_2026-11 (2-room Flexi non-seniors FT families 20%, FT singles 65%, ST families 15%; Standard 3-room 80/20, 4-room and bigger 90/10; Plus/Prime 3-room and bigger 90/10; seniors 40% or 100 units), read by hand; the page footer says 'Last updated 5 November 2026'. Not corroborated by any release document: the split by scheme (FPPS, FCS (Proximity), ASSIST, Others), taken from modes_of_sale_2026-11-06T0219.html), not by the pipeline"
+policy_mapping,2026-11 income_ceilings,pass,annex_b_2026-11-06T0211.pdf: all 7 categories and the note equal INCOME_CEILINGS_2026-08
+policy_mapping,2026-11 financing_rules,pass,every figure of FINANCING_RULES_2026-02 is printed in annex_b_2026-11-06T0211.pdf p3
+policy_mapping,2026-11 classification_rules,pass,press_release_2026-11-06T0211.html: 10-year MOP for Plus and Prime = CLASSIFICATION_RULES_2024-10 (Standard isn't in the sentence)
+policy_mapping,2026-11 grant_tiers,pass,"GRANT_TIERS_2026-11: checked by reading (press_release_2026-11-06T0211.html para 8: FT families $4,000 -> $80,000, $7,000 -> $30,000, $9,000 -> $5,000 (EHG bands 6, 12, 16); FT singles $3,500 -> $15,000, $4,500 -> $2,500 (EHG (Singles) bands 12, 16). Corroborates 5 of 32 bands; the full table is grants_2026-11-06T0212.pdf p1 p2, captured during this release), not by the pipeline"
+policy_mapping,2026-11 allocation_quotas,pass,"ALLOCATION_QUOTAS_2026-11: checked by reading (annex_b_2026-11-06T0211.pdf p2 footnote 2 (contemporaneous with launch): 'for 4-room and bigger BTO flats, at least 90% of the public flat supply is set aside for first-timer families, and up to 10% ... for second-timer families', equal to the Standard 4-room and bigger and Plus/Prime 3-room and bigger group totals; rates_2026-11-06T0212.html Important Notes, 'The public flat supply set aside for each household type': group totals equal ALLOCATION_QUOTAS_2026-11 (2-room Flexi non-seniors FT families 20%, FT singles 65%, ST families 15%; Standard 3-room 80/20, 4-room and bigger 90/10; Plus/Prime 3-room and bigger 90/10; seniors 40% or 100 units), read by hand; the page footer says 'Last updated 5 November 2026'. Not corroborated by any release document: the split by scheme (FPPS, FCS (Proximity), ASSIST, Others), taken from modes_of_sale_2026-11-06T0219.html, captured during this release), not by the pipeline"

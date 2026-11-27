@@ -1,0 +1,7 @@
+name,stage,url,kind,repeat,notes
+resale_prices,dataset,https://data.gov.sg/datasets?query=HDB+Resale+Prices&resultId=d_8b84c4ee58e3cfc0ece0d773c8ca6abc,datagovsg,no,Resale flat prices from Jan 2017 onwards
+mrt_station_exits,dataset,https://data.gov.sg/datasets?query=MRT+exits&resultId=d_b39d3a0871985372d7e1637193335da5,datagovsg,no,
+planning_area_boundary_2019_nosea,dataset,https://data.gov.sg/datasets?query=planning+area+boundary&resultId=d_4765db0e87b9c86336792efe8a1f7a66,datagovsg,no,URA Master Plan 2019 planning area boundary (no sea)
+resale_prices_metadata,dataset,https://api-production.data.gov.sg/v2/public/api/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/metadata,datagovsg_metadata,no,Dataset name for the licence notice
+mrt_station_exits_metadata,dataset,https://api-production.data.gov.sg/v2/public/api/datasets/d_b39d3a0871985372d7e1637193335da5/metadata,datagovsg_metadata,no,Dataset name for the licence notice
+planning_area_boundary_2019_nosea_metadata,dataset,https://api-production.data.gov.sg/v2/public/api/datasets/d_4765db0e87b9c86336792efe8a1f7a66/metadata,datagovsg_metadata,no,Dataset name for the licence notice

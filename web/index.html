@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTO projects map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Every visible word comes from data/wording.json (config/panel_facts.csv); elements marked
+     data-w are filled from it on load. The page reads only the static JSON in data/ and, once
+     zoomed in past 3x and only after the visitor chooses "Show street map", OneMap's Grey tiles
+     (LEARNINGS_APPLIED.md Step 6). -->
+<header id="header">
+  <h1 data-w="page_title"></h1>
+  <p class="sub" data-w="page_intro"></p>
+  <div id="controls">
+    <fieldset id="toggle"><legend data-w="exercise_toggle"></legend><div id="toggle-options"></div></fieldset>
+    <div id="filter-box">
+      <label for="flat-filter" data-w="flat_filter"></label>
+      <select id="flat-filter"></select>
+      <a id="eligibility" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </div>
+</header>
+<main id="layout">
+  <div id="map-wrap">
+    <div id="map-box">
+      <svg id="map" role="img"></svg>
+      <button id="reset" type="button" hidden data-w="reset_view"></button>
+      <!-- Click-to-load street map: nothing contacts OneMap until the visitor presses the button
+           (user, 2026-11-26). The privacy line shows beside it before they do; on narrow
+           screens it shows below the map instead (#street-map-note-below). -->
+      <div id="street-map" hidden>
+        <button id="street-map-btn" type="button" aria-pressed="false"></button>
+        <p id="street-map-note" class="street-map-note" data-w="tiles_privacy"></p>
+      </div>
+      <!-- OneMap's attribution goes in #om-credit, verbatim from
+           onemap.gov.sg/docs/maps/resources/code-attr.txt (2026-10-29), inserted by app.js when the
+           first tile loads, so OneMap's logo isn't requested before any tile is. -->
+      <div id="om-credit" hidden><p id="om-privacy" data-w="tiles_privacy"></p></div>
+      <p id="tiles-off" hidden data-w="tiles_unavailable"></p>
+    </div>
+    <p id="street-map-note-below" class="street-map-note" hidden data-w="tiles_privacy"></p>
+    <p class="legend"><svg class="legend-swatch" viewBox="0 0 16 12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" class="area"/></svg><span data-w="planning_areas"></span></p>
+    <p class="attrib" data-w="page_attribution"></p>
+    <p class="attrib" data-w="hosting_privacy"></p>
+    <div id="credits"></div>
+  </div>
+  <aside id="side">
+    <section id="list-section" aria-labelledby="list-heading">
+      <h2 id="list-heading" data-w="project_list_heading"></h2>
+      <ul id="project-list"></ul>
+      <p class="legend-note" data-w="legend_classification"></p>
+    </section>
+    <section id="panel" hidden aria-labelledby="panel-title" tabindex="-1">
+      <button id="close" type="button">×</button>
+      <div id="panel-body"></div>
+    </section>
+  </aside>
+</main>
+<p id="error" role="alert" hidden></p>
+<script src="vendor/d3-7.9.0.min.js"></script>
+<script src="panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

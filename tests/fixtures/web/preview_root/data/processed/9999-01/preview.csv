@@ -1,0 +1,3 @@
+release,preview_seq,project_id,town,project_name,flat_types,approx_units,approx_location_note,captured_on,source_ref
+9999-01,1,9999-01_DUMMY-TOWN-A_1,Dummy Town A,Dummy Preview Alpha,2-room Flexi | 4-room | 5-room,"About 1,000",Dummy fixture: near a dummy road,9999-01-01,dummy fixture (block 6 smoke test)
+9999-01,2,9999-01_DUMMY-TOWN-B_1,Dummy Town B,,3-room | 4-room,About 500,,9999-01-01,dummy fixture (block 6 smoke test)

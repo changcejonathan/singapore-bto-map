@@ -1,0 +1,2 @@
+name,stage,url,kind,repeat,notes,publisher
+osm_copyright,reference,https://www.openstreetmap.org/copyright,html,no,"OpenStreetMap's copyright and licence page; the page's ""© OpenStreetMap contributors"" credit links here (settings.yaml web.links; user, 2026-11-12). Moved from policy_sources.csv (user, 2026-11-24).",OpenStreetMap Foundation

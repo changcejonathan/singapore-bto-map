@@ -1,0 +1,42 @@
+fixture,raw_file,raw_sha256,page
+2026-06/annex_a_p1.pdf,data/raw/hdb/2026-06/launch/annex_a.pdf,b3ef3fa4f22772106e4d9119f9749eeb3550e3f9a7f4f3b9de2234e2bb259faf,1
+2026-06/annex_a_p2.pdf,data/raw/hdb/2026-06/launch/annex_a.pdf,b3ef3fa4f22772106e4d9119f9749eeb3550e3f9a7f4f3b9de2234e2bb259faf,2
+2026-06/annex_a_p3.pdf,data/raw/hdb/2026-06/launch/annex_a.pdf,b3ef3fa4f22772106e4d9119f9749eeb3550e3f9a7f4f3b9de2234e2bb259faf,3
+2026-06/annex_a_p4.pdf,data/raw/hdb/2026-06/launch/annex_a.pdf,b3ef3fa4f22772106e4d9119f9749eeb3550e3f9a7f4f3b9de2234e2bb259faf,4
+2026-06/annex_a_p5.pdf,data/raw/hdb/2026-06/launch/annex_a.pdf,b3ef3fa4f22772106e4d9119f9749eeb3550e3f9a7f4f3b9de2234e2bb259faf,5
+2026-06/annex_a_p6.pdf,data/raw/hdb/2026-06/launch/annex_a.pdf,b3ef3fa4f22772106e4d9119f9749eeb3550e3f9a7f4f3b9de2234e2bb259faf,6
+2026-11/annex_a_p1.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,1
+2026-11/annex_a_p2.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,2
+2026-11/annex_a_p3.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,3
+2026-11/annex_a_p4.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,4
+2026-11/annex_a_p5.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,5
+2026-11/annex_a_p6.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,6
+2026-11/annex_a_p7.pdf,data/raw/hdb/2026-11/launch/annex_a_2026-11-06T0211.pdf,c491d96a56d6f20c39e372d94706443c745942dbc97e630413791de9b9d9d72b,7
+2026-02/annex_a_p1.pdf,data/raw/hdb/2026-02/launch/annex_a_2026-11-06T0212.pdf,ef355ee6f1811a42df96cb76829d6d84e4745509e3fedab1b127ad4780d1ed3d,1
+2026-02/annex_a_p2.pdf,data/raw/hdb/2026-02/launch/annex_a_2026-11-06T0212.pdf,ef355ee6f1811a42df96cb76829d6d84e4745509e3fedab1b127ad4780d1ed3d,2
+2026-02/annex_a_p3.pdf,data/raw/hdb/2026-02/launch/annex_a_2026-11-06T0212.pdf,ef355ee6f1811a42df96cb76829d6d84e4745509e3fedab1b127ad4780d1ed3d,3
+2026-02/annex_a_p4.pdf,data/raw/hdb/2026-02/launch/annex_a_2026-11-06T0212.pdf,ef355ee6f1811a42df96cb76829d6d84e4745509e3fedab1b127ad4780d1ed3d,4
+2026-02/annex_a_p5.pdf,data/raw/hdb/2026-02/launch/annex_a_2026-11-06T0212.pdf,ef355ee6f1811a42df96cb76829d6d84e4745509e3fedab1b127ad4780d1ed3d,5
+2026-02/annex_a_p6.pdf,data/raw/hdb/2026-02/launch/annex_a_2026-11-06T0212.pdf,ef355ee6f1811a42df96cb76829d6d84e4745509e3fedab1b127ad4780d1ed3d,6
+2026-02/annex_b_p1.pdf,data/raw/hdb/2026-02/launch/annex_b_2026-11-06T0218.pdf,194c2ab933cd5da4a70f4275a7024eb436221603e5c84bb3469c6045c68bdf18,1
+2026-02/annex_b_p2.pdf,data/raw/hdb/2026-02/launch/annex_b_2026-11-06T0218.pdf,194c2ab933cd5da4a70f4275a7024eb436221603e5c84bb3469c6045c68bdf18,2
+2026-02/annex_b_p3.pdf,data/raw/hdb/2026-02/launch/annex_b_2026-11-06T0218.pdf,194c2ab933cd5da4a70f4275a7024eb436221603e5c84bb3469c6045c68bdf18,3
+2026-02/annex_b_p4.pdf,data/raw/hdb/2026-02/launch/annex_b_2026-11-06T0218.pdf,194c2ab933cd5da4a70f4275a7024eb436221603e5c84bb3469c6045c68bdf18,4
+2026-06/annex_b_p1.pdf,data/raw/hdb/2026-06/launch/annex_b.pdf,e5c33e6e2eb87ba4f325bb829df889706db6989abb613a5946d8b8d343df8977,1
+2026-06/annex_b_p2.pdf,data/raw/hdb/2026-06/launch/annex_b.pdf,e5c33e6e2eb87ba4f325bb829df889706db6989abb613a5946d8b8d343df8977,2
+2026-06/annex_b_p3.pdf,data/raw/hdb/2026-06/launch/annex_b.pdf,e5c33e6e2eb87ba4f325bb829df889706db6989abb613a5946d8b8d343df8977,3
+2026-06/annex_b_p4.pdf,data/raw/hdb/2026-06/launch/annex_b.pdf,e5c33e6e2eb87ba4f325bb829df889706db6989abb613a5946d8b8d343df8977,4
+2026-11/annex_b_p1.pdf,data/raw/hdb/2026-11/launch/annex_b_2026-11-06T0211.pdf,dcd6533191ae44603be75990a476ffa1de61af91b38a66f1149d0226139d5880,1
+2026-11/annex_b_p2.pdf,data/raw/hdb/2026-11/launch/annex_b_2026-11-06T0211.pdf,dcd6533191ae44603be75990a476ffa1de61af91b38a66f1149d0226139d5880,2
+2026-11/annex_b_p3.pdf,data/raw/hdb/2026-11/launch/annex_b_2026-11-06T0211.pdf,dcd6533191ae44603be75990a476ffa1de61af91b38a66f1149d0226139d5880,3
+policy/income_ceilings_announcement_annex_a_p1.pdf,data/raw/hdb/policy/income_ceilings_announcement_annex_a_2026-11-06T0533.pdf,cbe2a587bd28aa2e4a0eb165dcb2d79cd23119fd303e6998bac078b87da6b59f,1
+policy/income_ceilings_announcement_annex_b_p1.pdf,data/raw/hdb/policy/income_ceilings_announcement_annex_b_2026-11-06T0533.pdf,58557bb51aa953e2325c91ea0d307444ccf5cbb85bb361ba13be3ad8a0d0cdd0,1
+2026-06/press_release_body.html,data/raw/hdb/2026-06/launch/press_release.html,9cdc21b70197720cbff08c560e391428196d23faec98d294e15abfcb3ef78838,article body
+2026-11/press_release_body.html,data/raw/hdb/2026-11/launch/press_release_2026-11-06T0211.html,ac08bee8249a975de51b2e1d09b2a6d64030d677bb191b37a4ababbc9073ba88,article body
+2026-02/press_release_body.html,data/raw/hdb/2026-02/launch/press_release_2026-11-06T0218.html,f794c49ee9d27a4673670ae2886ec6aa1bc32b40002a407c1f8988a5b01fcc8f,article body
+2026-02/rates_0212.html,data/raw/hdb/2026-02/rates/rates_2026-11-06T0212.html,61ba38410762e1e789d870bb237066da7464ec551039d45c264e5ac6faaa6a36,page without scripts and styles
+2026-02/rates_0218.html,data/raw/hdb/2026-02/rates/rates_2026-11-06T0218.html,3379504633e48cb1a5bc42bf14a90a7345cb0e8bf70ba3c1d7035f427bf06f44,page without scripts and styles
+2026-06/rates_0151.html,data/raw/hdb/2026-06/rates/rates_2026-11-06T0151.html,5a69cd92296e32cb6ab4d33eabee5d8a34dfdecc1c8c1859537348df709f122b,page without scripts and styles
+2026-11/rates_0212.html,data/raw/hdb/2026-11/rates/rates_2026-11-06T0212.html,410c08a0e2a7609b20269044bda5b0996f6a2b2b6197763260d4d9189aafb075,page without scripts and styles
+policy/income_ceilings_announcement_body.html,data/raw/hdb/policy/income_ceilings_announcement_2026-11-06T0533.html,43924d80a97af2dbaf6c09a0dc1abe62789f0b9bef0f474ef02f2c2ab4451f91,article body
+policy/classification_excerpt.html,data/raw/hdb/policy/hdb_flat_classification_2026-10-29.html,064abe6819b7d4ecbded8da2c62d9ee35731869bb4d114ece8218f9477bb5d53,excerpt: Sale Conditions table; applicability paragraph

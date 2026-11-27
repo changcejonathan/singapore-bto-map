@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+# The proof of concept stays in the private archive: `git archive` (the public export) leaves
+# it out. Its expected values are in tests/golden/poc_expected/.
+poc_pipeline/** export-ignore

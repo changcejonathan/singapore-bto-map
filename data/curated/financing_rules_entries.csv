@@ -1,0 +1,9 @@
+policy_id,rule_id,flat_category,value,value_unit,quote,source_ref
+FINANCING_RULES_2026-02,option_fee,Community Care Apartment or 2-room Flexi flat,500,sgd,An option fee of $500 is payable to book a Community Care Apartment or 2-room Flexi flat,annex_b_2026-11-06T0218.pdf p3
+FINANCING_RULES_2026-02,option_fee,3-room flat,1000,sgd,"$1,000 to book a 3-room flat",annex_b_2026-11-06T0218.pdf p3
+FINANCING_RULES_2026-02,option_fee,"4-room, 5-room, 3Gen or Executive flats",2000,sgd,"$2,000 to book a 4-room, 5-room, 3Gen or | Executive flats",annex_b_2026-11-06T0218.pdf p3 p4
+FINANCING_RULES_2026-02,downpayment_hdb_loan,,10,percent,Buyers who are taking a housing loan from HDB or FI must pay | 10% or 20% of the flat price respectively as the downpayment,annex_b_2026-11-06T0218.pdf p4
+FINANCING_RULES_2026-02,downpayment_fi_loan,,20,percent,Buyers who are taking a housing loan from HDB or FI must pay | 10% or 20% of the flat price respectively as the downpayment,annex_b_2026-11-06T0218.pdf p4
+FINANCING_RULES_2026-02,downpayment_deferred_income,,2.5,percent,"young couples who are eligible for deferred income assessment, can pay a lower downpayment of 2.5% of the flat price",annex_b_2026-11-06T0218.pdf p4
+FINANCING_RULES_2026-02,ltv_hdb_loan,,75,percent,the Loan-to-Value (LTV) limit for HDB housing loans has been lowered from 80% to 75%,annex_b_2026-11-06T0218.pdf p4
+FINANCING_RULES_2026-02,ltv_fi_loan,,75,percent,The LTV limit for loans granted by financial institutions remains unchanged at 75%,annex_b_2026-11-06T0218.pdf p4

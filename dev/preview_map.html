@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Release preview (dev)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px sans-serif; }
+  #bar { padding: 6px; border-bottom: 1px solid #ccc; }
+  #wrap { display: flex; height: calc(100% - 36px); }
+  #map { flex: 1; }
+  #panel { width: 420px; overflow: auto; padding: 6px; border-left: 1px solid #ccc; }
+  #panel td { vertical-align: top; padding: 1px 4px; border-bottom: 1px solid #eee; }
+  #panel td:first-child { white-space: nowrap; color: #555; }
+  #panel td:last-child { word-break: break-all; }
+  .blank { color: #b00; }
+</style>
+</head>
+<body>
+<!-- Dev tool, not the front end. Serve from the repo root: python -m http.server 8000
+     then open http://localhost:8000/dev/preview_map.html -->
+<div id="bar">Release: <span id="toggle"></span> <span id="status"></span></div>
+<div id="wrap"><div id="map"></div><div id="panel">Click a project.</div></div>
+<script>
+const DATA = '../web/data/';
+const map = L.map('map');
+L.tileLayer('https://www.onemap.gov.sg/maps/tiles/Grey/{z}/{x}/{y}.png', { minZoom: 11, maxZoom: 19,
+  attribution: '<a href="https://www.onemap.gov.sg/">OneMap</a> &copy; Singapore Land Authority | Outlines &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+map.setView([1.35, 103.82], 11);
+const layer = L.layerGroup().addTo(map);
+const releases = {};
+
+// Every field as path = value; nested objects and arrays of objects are expanded,
+// arrays of plain values (e.g. outline coordinates) are shown as JSON.
+function flatten(obj, prefix, out) {
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v !== null && typeof v === 'object' && !Array.isArray(v)) flatten(v, key, out);
+    else if (Array.isArray(v) && v.length && v.every(x => x !== null && typeof x === 'object' && !Array.isArray(x)))
+      v.forEach((x, i) => flatten(x, `${key}[${i}]`, out));
+    else out.push([key, v]);
+  }
+  return out;
+}
+
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+
+function show(p) {
+  const rows = flatten(p, '', []).map(([k, v]) => {
+    const val = v === null ? '<span class="blank">blank</span>'
+      : esc(typeof v === 'object' ? JSON.stringify(v) : v);
+    return `<tr><td>${esc(k)}</td><td>${val}</td></tr>`;
+  });
+  document.getElementById('panel').innerHTML = `<table>${rows.join('')}</table>`;
+}
+
+function draw(id) {
+  layer.clearLayers();
+  document.getElementById('panel').textContent = 'Click a project.';
+  const d = releases[id];
+  for (const p of d.projects) {
+    const name = (p.projects && p.projects.project_name) || p.project_id;
+    const outline = p.site_outlines && p.site_outlines.outline;
+    if (outline) L.geoJSON(outline, { style: () => ({ color: '#c33', weight: 2, fillOpacity: .15 }) })
+      .on('click', () => show(p)).bindTooltip(name).addTo(layer);
+    const loc = p.site_locations;
+    if (loc && loc.lat != null && loc.lon != null)
+      L.circleMarker([loc.lat, loc.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#c33', fillOpacity: 1 })
+        .on('click', () => show(p)).bindTooltip(name).addTo(layer);
+  }
+  document.getElementById('status').textContent = `${d.projects.length} projects`;
+}
+
+(async () => {
+  const index = await (await fetch(DATA + 'releases.json')).json();
+  const all = [];
+  for (const r of index.releases) {
+    releases[r.release] = await (await fetch(`${DATA}${r.release}.json`)).json();
+    for (const p of releases[r.release].projects)
+      if (p.site_locations && p.site_locations.lat != null) all.push([p.site_locations.lat, p.site_locations.lon]);
+  }
+  // One fixed extent covering every release, so toggling does not move the map.
+  if (all.length) map.fitBounds(all, { padding: [40, 40] });
+  const toggle = document.getElementById('toggle');
+  index.releases.forEach((r, i) => {
+    const lab = document.createElement('label');
+    lab.innerHTML = `<input type="radio" name="rel" value="${esc(r.release)}"${i ? '' : ' checked'}> ${esc(r.label)} (${esc(r.state)}) `;
+    lab.querySelector('input').onchange = () => draw(r.release);
+    toggle.appendChild(lab);
+  });
+  draw(index.releases[0].release);
+})().catch(e => { document.getElementById('status').textContent = 'Load failed: ' + e + ' (serve over http, not file://)'; });
+</script>
+</body>
+</html>

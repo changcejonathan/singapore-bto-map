@@ -1,0 +1,9 @@
+name,stage,url,kind,repeat,notes
+classification,policy,https://www.mynicehome.gov.sg/hdb-how-to/buy-your-flat/what-are-standard-prime-and-plus-hdb-flats/,html,no,"HDB's Standard, Plus and Prime page on mynicehome.gov.sg; the saved page's canonical URL is https://www.mynicehome.gov.sg/get-started/hdb-flat-types-classification-guide/"
+grants,policy,https://www.hdb.gov.sg/-/media/buying-a-flat/flat-grant-and-loan-eligibility/couples-and-families/enhanced-cpf-housing-grant/EHG-amount-Couples-and-Families-Aug-2024.pdf,pdf,no,EHG table for couples and families
+grants_guide,policy,https://www.mynicehome.gov.sg/get-started/hdb-grants-guide/,html,no,
+modes_of_sale,policy,https://www.hdb.gov.sg/buying-a-flat/bto-sbf-and-open-booking-of-flats/process-for-buying-a-new-flat/modes-of-sales,js_page,no,Allocation quotas
+income_ceilings_announcement,policy,https://www.hdb.gov.sg/hdb-pulse/news/2026/increase-in-income-ceilings-and-greater-support-for-families-with-children,html,no,"HDB press release, 22 August 2026: revised income ceilings (source for the 2026-11 transition rule)"
+income_ceilings_announcement_annex_a,policy,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/increase-in-income-ceilings-and-greater-support-for-families-with-children/Annex-A.pdf,pdf,no,Annex A of the 22 August 2026 release: revised income ceilings for citizen families and singles
+income_ceilings_announcement_annex_b,policy,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/increase-in-income-ceilings-and-greater-support-for-families-with-children/Annex-B.pdf,pdf,no,Annex B of the 22 August 2026 release: how the revised ceilings apply to existing HFE letter holders
+eligibility,policy,https://www.hdb.gov.sg/buying-a-flat/flat-grant-and-loan-eligibility,js_page,no,"HDB's ""Flat, Grant, and Loan Eligibility"" section; the page's eligibility link points here (settings.yaml web.eligibility_link; user, 2026-11-07)"

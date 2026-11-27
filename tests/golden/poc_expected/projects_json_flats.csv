@@ -1,0 +1,29 @@
+project_id,town,project_name,classification,flat_type,units,floor_area_sqm,price_min,price_max
+2026-06_SEMBAWANG_1,Sembawang,Sembawang Portico,Standard,2-room Flexi,50,40,142000,184000
+2026-06_SEMBAWANG_1,Sembawang,Sembawang Portico,Standard,2-room Flexi,150,48,157000,225000
+2026-06_SEMBAWANG_1,Sembawang,Sembawang Portico,Standard,3-room,100,69,250000,344000
+2026-06_SEMBAWANG_1,Sembawang,Sembawang Portico,Standard,4-room,300,93,320000,437000
+2026-06_SEMBAWANG_1,Sembawang,Sembawang Portico,Standard,5-room,275,113,465000,579000
+2026-06_SEMBAWANG_2,Sembawang,Sembawang Brook,Standard,2-room Flexi,58,40,139000,187000
+2026-06_SEMBAWANG_2,Sembawang,Sembawang Brook,Standard,2-room Flexi,203,48,164000,218000
+2026-06_SEMBAWANG_2,Sembawang,Sembawang Brook,Standard,3-room,87,69,257000,333000
+2026-06_SEMBAWANG_2,Sembawang,Sembawang Brook,Standard,4-room,464,93,302000,428000
+2026-06_SEMBAWANG_2,Sembawang,Sembawang Brook,Standard,5-room,319,113,420000,571000
+2026-06_SEMBAWANG_2,Sembawang,Sembawang Brook,Standard,3Gen,29,120,468000,567000
+2026-06_WOODLANDS_1,Woodlands,Woodgrove Acres,Standard,2-room Flexi,31,40,137000,170000
+2026-06_WOODLANDS_1,Woodlands,Woodgrove Acres,Standard,2-room Flexi,126,48,164000,211000
+2026-06_WOODLANDS_1,Woodlands,Woodgrove Acres,Standard,3-room,80,69,260000,325000
+2026-06_WOODLANDS_1,Woodlands,Woodgrove Acres,Standard,4-room,162,93,353000,437000
+2026-06_WOODLANDS_1,Woodlands,Woodgrove Acres,Standard,5-room,257,113,472000,582000
+2026-06_ANG-MO-KIO_1,Ang Mo Kio,Kebun Baru Ridge,Plus,3-room,95,66,380000,492000
+2026-06_ANG-MO-KIO_1,Ang Mo Kio,Kebun Baru Ridge,Plus,4-room,390,89,543000,693000
+2026-06_ANG-MO-KIO_2,Ang Mo Kio,Kebun Baru Breeze,Plus,2-room Flexi,261,38,191000,275000
+2026-06_ANG-MO-KIO_2,Ang Mo Kio,Kebun Baru Breeze,Plus,2-room Flexi,116,48,255000,349000
+2026-06_ANG-MO-KIO_2,Ang Mo Kio,Kebun Baru Breeze,Plus,4-room,202,90,547000,746000
+2026-06_BISHAN_1,Bishan,Lakeview Cascadia,Prime,2-room Flexi,118,40,216000,287000
+2026-06_BISHAN_1,Bishan,Lakeview Cascadia,Prime,2-room Flexi,358,49,257000,361000
+2026-06_BISHAN_1,Bishan,Lakeview Cascadia,Prime,4-room,745,90,534000,742000
+2026-06_BUKIT-MERAH_1,Bukit Merah,Berlayar Rise,Prime,2-room Flexi,172,40,247000,341000
+2026-06_BUKIT-MERAH_1,Bukit Merah,Berlayar Rise,Prime,2-room Flexi,644,48,296000,406000
+2026-06_BUKIT-MERAH_1,Bukit Merah,Berlayar Rise,Prime,3-room,172,67,435000,591000
+2026-06_BUKIT-MERAH_1,Bukit Merah,Berlayar Rise,Prime,4-room,988,90,592000,810000

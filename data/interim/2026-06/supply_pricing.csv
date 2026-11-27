@@ -1,0 +1,29 @@
+release,project_name,flat_type,flat_type_printed,flat_variant,lease_years,units,floor_area_sqm,floor_area_min_sqm,floor_area_max_sqm,internal_floor_area_sqm,internal_floor_area_min_sqm,internal_floor_area_max_sqm,price_min,price_max,est_wait_months,white_option,white_price_reduction_sgd,source_file,source_ref,extractor_version
+2026-06,Sembawang Portico,2-room Flexi,2-room Flexi,,99,50,40,40,40,38,38,38,142000,184000,31,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Portico,2-room Flexi,2-room Flexi,,99,150,48,48,48,46,46,46,157000,225000,31,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Portico,3-room,3-room,,99,100,69,69,69,66,66,66,250000,344000,31,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Portico,4-room,4-room,,99,300,93,93,93,90,90,90,320000,437000,31,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Portico,5-room,5-room,,99,275,113,113,113,110,110,110,465000,579000,31,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Brook,2-room Flexi,2-room Flexi,,99,58,40,40,40,38,38,38,139000,187000,33,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Brook,2-room Flexi,2-room Flexi,,99,203,48,48,48,46,46,46,164000,218000,33,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Brook,3-room,3-room,,99,87,69,69,69,66,66,66,257000,333000,33,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Brook,4-room,4-room,,99,464,93,93,93,90,90,90,302000,428000,33,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Brook,5-room,5-room,,99,319,113,113,113,110,110,110,420000,571000,33,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Sembawang Brook,3Gen,3Gen,,99,29,120,120,120,115,115,115,468000,567000,33,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Woodgrove Acres,2-room Flexi,2-room Flexi,,99,31,40,40,40,38,38,38,137000,170000,42,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Woodgrove Acres,2-room Flexi,2-room Flexi,,99,126,48,48,48,46,46,46,164000,211000,42,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Woodgrove Acres,3-room,3-room,,99,80,69,69,69,66,66,66,260000,325000,42,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Woodgrove Acres,4-room,4-room,,99,162,93,93,93,90,90,90,353000,437000,42,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Woodgrove Acres,5-room,5-room,,99,257,113,113,113,110,110,110,472000,582000,42,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Kebun Baru Ridge,3-room,3-room,,99,95,66,66,66,63,63,63,380000,492000,37,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Kebun Baru Ridge,4-room,4-room,,99,390,89,89,89,86,86,86,543000,693000,37,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Kebun Baru Breeze,2-room Flexi,2-room Flexi,,99,261,38,38,38,36,36,36,191000,275000,52,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Kebun Baru Breeze,2-room Flexi,2-room Flexi,,99,116,48,48,48,46,46,46,255000,349000,52,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Kebun Baru Breeze,4-room,4-room,,99,202,90,90,90,86,86,86,547000,746000,52,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Lakeview Cascadia,2-room Flexi,2-room Flexi,,99,118,40,40,40,38,38,38,216000,287000,51,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Lakeview Cascadia,2-room Flexi,2-room Flexi,,99,358,49,49,49,46,46,46,257000,361000,51,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Lakeview Cascadia,4-room,4-room,,99,745,90,90,90,86,86,86,534000,742000,51,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Berlayar Rise,2-room Flexi,2-room Flexi,,99,172,40,40,40,38,38,38,247000,341000,49/54,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Berlayar Rise,2-room Flexi,2-room Flexi,,99,644,48,48,48,46,46,46,296000,406000,49/54,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Berlayar Rise,3-room,3-room,,99,172,67,67,67,64,64,64,435000,591000,49/54,false,,annex_a.pdf,p1 Table A(1)(a),1
+2026-06,Berlayar Rise,4-room,4-room,,99,988,90,90,90,86,86,86,592000,810000,49/54,false,,annex_a.pdf,p1 Table A(1)(a),1

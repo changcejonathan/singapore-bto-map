@@ -1,0 +1,18 @@
+project_id,flat_type,resale_town,resale_flat_type,tier,window_start,window_end,n,median,q1,q3,min,max,comparable_k,comparable_min,comparable_max,ref_n,ref_median,ref_median_lease_years,blank_reason,note,source_ref
+2026-02_SEMBAWANG_1,2-room Flexi,SEMBAWANG,2 ROOM,85+,2025-02,2026-01,127,375000,360944,389444,323000,445000,,,,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_SEMBAWANG_1,4-room,SEMBAWANG,4 ROOM,85+,2025-02,2026-01,350,655000,624250,693972,540000,889000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_SEMBAWANG_1,5-room,SEMBAWANG,5 ROOM,85+,2025-02,2026-01,130,800000,768000,824750,685000,885000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_SEMBAWANG_2,2-room Flexi,SEMBAWANG,2 ROOM,85+,2025-02,2026-01,127,375000,360944,389444,323000,445000,,,,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_SEMBAWANG_2,3-room,SEMBAWANG,3 ROOM,85+,2025-02,2026-01,118,520000,500000,550000,460000,673000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_SEMBAWANG_2,4-room,SEMBAWANG,4 ROOM,85+,2025-02,2026-01,350,655000,624250,693972,540000,889000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_SEMBAWANG_2,5-room,SEMBAWANG,5 ROOM,85+,2025-02,2026-01,130,800000,768000,824750,685000,885000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TAMPINES_1,3-room,TAMPINES,3 ROOM,85+,2025-02,2026-01,95,608000,565000,626500,511000,698000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TAMPINES_1,4-room,TAMPINES,4 ROOM,85+,2025-02,2026-01,307,770000,747444,790888,678000,925000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TAMPINES_2,2-room Flexi,TAMPINES,2 ROOM,none,2025-02,2026-01,,,,,,,12,363000,465000,,,,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TAMPINES_2,4-room,TAMPINES,4 ROOM,85+,2025-02,2026-01,307,770000,747444,790888,678000,925000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TOA-PAYOH_1,2-room Flexi,TOA PAYOH,2 ROOM,reference,2025-02,2026-01,,,,,,,0,,,24,298500,43,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TOA-PAYOH_1,3-room,TOA PAYOH,3 ROOM,85+,2025-02,2026-01,75,801000,768000,830000,600000,930000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_TOA-PAYOH_1,4-room,TOA PAYOH,4 ROOM,85+,2025-02,2026-01,212,1090000,1041500,1150000,828888,1336000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_BUKIT-MERAH_1,2-room Flexi,BUKIT MERAH,2 ROOM,reference,2025-02,2026-01,,,,,,,3,518888,550000,26,296944,47,,"All 2-room resale flats, not only Flexi",data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_BUKIT-MERAH_1,3-room,BUKIT MERAH,3 ROOM,85+,2025-02,2026-01,80,755000,706000,792250,550000,910000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv
+2026-02_BUKIT-MERAH_1,4-room,BUKIT MERAH,4 ROOM,85+,2025-02,2026-01,136,1001388,968750,1085750,795000,1360000,,,,,,,,,data/raw/datagovsg/resale_prices_2026-11-07T0307.csv

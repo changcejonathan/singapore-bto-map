@@ -1,0 +1,13 @@
+name,stage,url,kind,repeat,notes
+preview,preview,,manual,no,"Flat Portal preview, saved by hand (Queue-it waiting room blocks scripts)"
+press_release,launch,https://www.hdb.gov.sg/hdb-pulse/news/2026/hdb-launches-7964-flats-across-seven-projects-in-nov-2026-bto-sales-exercise,html,no,Inferred from the annex folder - confirm
+annex_a,launch,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/hdb-launches-7964-flats-across-seven-projects-in-nov-2026-bto-sales-exercise/Annex-A---Nov-2026-BTO---Final.pdf,pdf,no,
+annex_b,launch,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/hdb-launches-7964-flats-across-seven-projects-in-nov-2026-bto-sales-exercise/Annex-B---Nov-2026-BTO---Final.pdf,pdf,no,
+rates,rates,https://services-homes.hdb.gov.sg/sales/application-rate/BTO/202611,js_page,yes,Follows the 202602 and 202606 pattern - confirm
+site_plan_bayshore_oasis,launch,,manual,no,Saved by hand from the Flat Portal
+site_plan_bayshore_sails,launch,,manual,no,Saved by hand from the Flat Portal
+site_plan_chencharu_acres,launch,,manual,no,Saved by hand from the Flat Portal
+site_plan_merpati_meadow,launch,,manual,no,Saved by hand from the Flat Portal
+site_plan_plantation_dew,launch,,manual,no,Saved by hand from the Flat Portal
+site_plan_sembawang_anchor,launch,,manual,no,Saved by hand from the Flat Portal
+site_plan_toa_payoh_hillside,launch,,manual,no,Saved by hand from the Flat Portal

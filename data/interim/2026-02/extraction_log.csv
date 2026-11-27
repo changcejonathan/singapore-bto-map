@@ -1,0 +1,165 @@
+slot,part,project_name,item,value,source_file,source_ref
+project_roster,release_total,,lead paragraph,"4,692 BTO flats offered across six projects",press_release_2026-11-06T0218.html,lead para
+project_roster,classification_table,Redhill Peaks,name_markers,1,press_release_2026-11-06T0218.html,Table 1
+project_roster,release_total,,check: lead paragraph project count = Table 1 rows,six = 6,press_release_2026-11-06T0218.html,lead para
+subsidy_recovery,mop_sentence,,cross-check only (block 4),10-year Minimum Occupation Period (MOP),press_release_2026-11-06T0218.html,text
+supply_pricing,supply_table,,check: price ranges in supply table text = cells,22,annex_a_2026-11-06T0212.pdf,p1
+supply_pricing,supply_table,,default lease,"Unless otherwise stated, the indicative price range of the flats are based on 99-year leases",annex_a_2026-11-06T0212.pdf,annex note
+supply_pricing,supply_table,Sembawang Voyage,section,Standard,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Sembawang Deck,section,Standard,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Sembawang Deck,name_markers,~,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Tampines Bliss,section,Standard,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Tampines Bliss,name_markers,~,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Tampines Nova,section,Plus,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Tampines Nova,name_markers,~,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Kim Keat Crest,section,Plus,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,supply_table,Redhill Peaks,section,Prime,annex_a_2026-11-06T0212.pdf,p1 Table A(1)(a)
+supply_pricing,floor_finish_prices,Sembawang Deck,without floor finishes: 2-room Flexi (Type 1),154000-187000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Deck,without floor finishes: 2-room Flexi (Type 2),172000-234000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Deck,without floor finishes: 3-room,255000-337000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Deck,without floor finishes: 4-room,330000-418000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Deck,without floor finishes: 5-room,469000-576000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Sembawang Deck,check: second price set covers the supply rows,"{'2-room Flexi': 2, '3-room': 1, '4-room': 1, '5-room': 1}",annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Bliss,without floor finishes: 3-room,357000-438000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Bliss,without floor finishes: 4-room,473000-592000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Bliss,check: second price set covers the supply rows,"{'3-room': 1, '4-room': 1}",annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Nova,without floor finishes: 2-room Flexi (Type 1),194000-232000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Nova,without floor finishes: 2-room Flexi (Type 2),211000-289000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Nova,without floor finishes: 4-room,451000-593000,annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,floor_finish_prices,Tampines Nova,check: second price set covers the supply rows,"{'2-room Flexi': 2, '4-room': 1}",annex_a_2026-11-06T0212.pdf,p2 note 5
+supply_pricing,flexi_lease_table,,check: price ranges in lease table text = cells,58,annex_a_2026-11-06T0212.pdf,p5
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 15 2R Flexi (Type 1),50000-63000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 15 2R Flexi (Type 2),59000-76000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 20 2R Flexi (Type 1),60000-75000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 20 2R Flexi (Type 2),70000-91000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 25 2R Flexi (Type 1),68000-85000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 25 2R Flexi (Type 2),80000-104000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 30 2R Flexi (Type 1),75000-94000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 30 2R Flexi (Type 2),88000-114000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 35 2R Flexi (Type 1),81000-101000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 35 2R Flexi (Type 2),94000-123000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 40 2R Flexi (Type 1),86000-107000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 40 2R Flexi (Type 2),100000-130000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 45 2R Flexi (Type 1),90000-112000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 45 2R Flexi (Type 2),105000-137000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 99 2R Flexi (Type 1),150000-187000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,lease 99 2R Flexi (Type 2),175000-228000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 15 2R Flexi (Type 1),55000-66000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 15 2R Flexi (Type 2),61000-81000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 20 2R Flexi (Type 1),65000-78000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 20 2R Flexi (Type 2),72000-97000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 25 2R Flexi (Type 1),74000-89000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 25 2R Flexi (Type 2),81000-110000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 30 2R Flexi (Type 1),81000-97000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 30 2R Flexi (Type 2),89000-120000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 35 2R Flexi (Type 1),87000-104000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 35 2R Flexi (Type 2),96000-129000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 40 2R Flexi (Type 1),92000-110000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 40 2R Flexi (Type 2),101000-137000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 45 2R Flexi (Type 1),96000-115000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 45 2R Flexi (Type 2),106000-143000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 99 2R Flexi (Type 1),158000-190000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,lease 99 2R Flexi (Type 2),175000-237000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 15 2R Flexi (Type 1),68000-81000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 15 2R Flexi (Type 2),74000-100000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 20 2R Flexi (Type 1),81000-96000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 20 2R Flexi (Type 2),88000-119000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 25 2R Flexi (Type 1),92000-109000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 25 2R Flexi (Type 2),99000-135000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 30 2R Flexi (Type 1),101000-119000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 30 2R Flexi (Type 2),109000-148000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 35 2R Flexi (Type 1),108000-128000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 35 2R Flexi (Type 2),117000-159000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 40 2R Flexi (Type 1),114000-136000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 40 2R Flexi (Type 2),124000-168000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 45 2R Flexi (Type 1),120000-142000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 45 2R Flexi (Type 2),129000-176000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 99 2R Flexi (Type 1),197000-235000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,lease 99 2R Flexi (Type 2),214000-292000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 15 2R Flexi (Type 1),68000-85000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 15 2R Flexi (Type 2),77000-102000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 20 2R Flexi (Type 1),81000-102000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 20 2R Flexi (Type 2),92000-122000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 25 2R Flexi (Type 1),93000-115000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 25 2R Flexi (Type 2),104000-139000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 30 2R Flexi (Type 1),102000-127000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 30 2R Flexi (Type 2),115000-152000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 35 2R Flexi (Type 1),110000-136000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 35 2R Flexi (Type 2),123000-164000,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,,check: price ranges in lease table text = cells,22,annex_a_2026-11-06T0212.pdf,p6
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 40 2R Flexi (Type 1),116000-145000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 40 2R Flexi (Type 2),131000-174000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 45 2R Flexi (Type 1),122000-152000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 45 2R Flexi (Type 2),137000-182000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 99 2R Flexi (Type 1),203000-253000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,lease 99 2R Flexi (Type 2),229000-304000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 15 2R Flexi (Type 1),72000-99000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 15 2R Flexi (Type 2),86000-125000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 20 2R Flexi (Type 1),86000-118000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 20 2R Flexi (Type 2),103000-150000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 25 2R Flexi (Type 1),98000-135000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 25 2R Flexi (Type 2),117000-170000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 30 2R Flexi (Type 1),108000-148000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 30 2R Flexi (Type 2),129000-187000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 35 2R Flexi (Type 1),116000-159000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 35 2R Flexi (Type 2),139000-201000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 40 2R Flexi (Type 1),123000-169000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 40 2R Flexi (Type 2),147000-213000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 45 2R Flexi (Type 1),129000-177000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 45 2R Flexi (Type 2),154000-223000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 99 2R Flexi (Type 1),215000-295000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,lease 99 2R Flexi (Type 2),257000-373000,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,check: leases in order,15 20 25 30 35 40 45 99,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Voyage,check: 99-year rows = supply 2-room Flexi rows,"[(150000, 187000), (175000, 228000)]",annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,check: leases in order,15 20 25 30 35 40 45 99,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Sembawang Deck,check: 99-year rows = supply 2-room Flexi rows,"[(158000, 190000), (175000, 237000)]",annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,check: leases in order,15 20 25 30 35 40 45 99,annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Tampines Nova,check: 99-year rows = supply 2-room Flexi rows,"[(197000, 235000), (214000, 292000)]",annex_a_2026-11-06T0212.pdf,p5 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,check: leases in order,15 20 25 30 35 40 45 99,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Kim Keat Crest,check: 99-year rows = supply 2-room Flexi rows,"[(203000, 253000), (229000, 304000)]",annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,check: leases in order,15 20 25 30 35 40 45 99,annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+supply_pricing,flexi_lease_table,Redhill Peaks,check: 99-year rows = supply 2-room Flexi rows,"[(215000, 295000), (257000, 373000)]",annex_a_2026-11-06T0212.pdf,p6 Table A(1)(h)
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,6,annex_a_2026-11-06T0212.pdf,p3
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,8,annex_a_2026-11-06T0212.pdf,p3
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,4,annex_a_2026-11-06T0212.pdf,p3
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,4,annex_a_2026-11-06T0212.pdf,p4
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,5,annex_a_2026-11-06T0212.pdf,p4
+hdb_resale_comparables,comparables_table,,check: price ranges in comparables table text = cells,5,annex_a_2026-11-06T0212.pdf,p4
+hdb_resale_comparables,comparables_table,Sembawang Voyage,check: '-' rows agree with the '#' note,no '-' rows,annex_a_2026-11-06T0212.pdf,p3 Table A(1)(b)
+hdb_resale_comparables,comparables_table,Sembawang Deck,check: '-' rows agree with the '#' note,no '-' rows,annex_a_2026-11-06T0212.pdf,p3 Table A(1)(c)
+hdb_resale_comparables,comparables_table,Tampines Bliss,check: '-' rows agree with the '#' note,no '-' rows,annex_a_2026-11-06T0212.pdf,p3 Table A(1)(d)
+hdb_resale_comparables,comparables_table,Tampines Nova,check: '-' rows agree with the '#' note,no '-' rows,annex_a_2026-11-06T0212.pdf,p4 Table A(1)(e)
+hdb_resale_comparables,comparables_table,Kim Keat Crest,check: '-' rows agree with the '#' note,2-room,annex_a_2026-11-06T0212.pdf,p4 Table A(1)(f)
+hdb_resale_comparables,comparables_table,Redhill Peaks,check: '-' rows agree with the '#' note,2-room,annex_a_2026-11-06T0212.pdf,p4 Table A(1)(g)
+income_ceilings,ceiling_table,,table,"Table B(1): Income Ceilings for Feb 2026 BTO Exercise (header ['Project', '2-room Flexi Short Lease', '99-Year Lease', '3-room', '4-room', '5-room', '3Gen'])",annex_b_2026-11-06T0218.pdf,p2
+income_ceilings,ceiling_table,Redhill Peaks,check: class in row label = roster,Prime,annex_b_2026-11-06T0218.pdf,p2 Table B(1)
+income_ceilings,ceiling_table,Kim Keat Crest,check: class in row label = roster,Plus,annex_b_2026-11-06T0218.pdf,p2 Table B(1)
+income_ceilings,ceiling_table,Tampines Nova,check: class in row label = roster,Plus,annex_b_2026-11-06T0218.pdf,p2 Table B(1)
+income_ceilings,ceiling_table,Sembawang Deck,check: class in row label = roster,Standard,annex_b_2026-11-06T0218.pdf,p2 Table B(1)
+income_ceilings,ceiling_table,Sembawang Voyage,check: class in row label = roster,Standard,annex_b_2026-11-06T0218.pdf,p2 Table B(1)
+income_ceilings,ceiling_table,Tampines Bliss,check: class in row label = roster,Standard,annex_b_2026-11-06T0218.pdf,p2 Table B(1)
+income_ceilings,ceiling_table,,check: '$' figures in text = cells = records,22,annex_b_2026-11-06T0218.pdf,p2
+income_ceilings,extended_family_note,,check: note follows the BTO table,"For an extended family, the income ceiling is $21,000. The income ceiling for each family nucleus cannot exceed $14,000",annex_b_2026-11-06T0218.pdf,p2
+income_ceilings,extended_family_note,,"printed again elsewhere, not used",2 copies in the annex,annex_b_2026-11-06T0218.pdf,"p2, p2"
+application_rates,rate_table,,final snapshot confirms,same figures as the cited rates_2026-11-06T0212.html (as at 2026-02-11); not cited,rates_2026-11-06T0218.html,
+application_rates,rate_table,,final snapshot confirms,same figures as the cited rates_2026-11-06T0212.html (as at 2026-02-11); not cited,rates_2026-11-08T0029.html,
+application_rates,final_statement,,check: final,as at 11:59pm on 11 February 2026 = sections' as_at,rates_2026-11-06T0212.html,line 19
+application_rates,rate_table,,header wider than data rows,"'Application Rate' header spans 5 columns, data rows hold 4 rates (HTML colspan); groups read from the sub-header",rates_2026-11-06T0212.html,table 1
+application_rates,rate_table,,check: 2-Room Flexi BTO Flats: rows read,"4 town rows, 1 MEDIAN row(s), 4 rate column(s)",rates_2026-11-06T0212.html,table 1
+application_rates,rate_table,,header wider than data rows,"'Application Rate' header spans 3 columns, data rows hold 2 rates (HTML colspan); groups read from the sub-header",rates_2026-11-06T0212.html,table 2
+application_rates,rate_table,,check: 3-Room and Bigger BTO Flats: rows read,"9 town rows, 1 MEDIAN row(s), 2 rate column(s)",rates_2026-11-06T0212.html,table 2
+application_rates,rate_table,,check: towns and projects in roster,every town cell's projects are in the roster with that town and class (separator '(?:▪|- )'),rates_2026-11-06T0212.html,
+application_rates,rate_table,,snapshot used,"as at 2026-02-11, final, 40 records",rates_2026-11-06T0212.html,
+,,,note,supply_pricing.white_flat_note: not found (labels),,
+,,,note,supply_pricing.cca_lease_table: not found (logged_only),,
+,,,note,income_ceilings.ceiling_table: admin_annex is annex_b_2026-11-06T0218.pdf (found by its first-page title),,
+,,,note,income_ceilings.extended_family_note: admin_annex is annex_b_2026-11-06T0218.pdf (found by its first-page title),,
+,,,note,rates_2026-11-06T0212.html: application_rates.provisional_statement: not found (labels),,
+,,,note,rates_2026-11-06T0218.html: application_rates.provisional_statement: not found (labels),,
+,,,note,rates_2026-11-08T0029.html: application_rates.provisional_statement: not found (labels),,
+,,,note,"Table 3 Toa Payoh 4-room: Project cell '' names no project; checked against ['Kim Keat Crest'], the town's projects offering it",,
+,,,note,resale window 2025-02 to 2026-01 from data/raw/datagovsg/resale_prices_2026-11-07T0307.csv; completeness 2026-01: 2338 sales; median of the 11 months before 2174; 108% (minimum 80%),,
+,,,note,"resale tiers: 85+ 14, 75+ 0, reference 2, none 1, blank 0",,
+,,,note,"REVIEW walk_to_mrt Sembawang Voyage: start gap 101 m > 100 m (21 min, 1654 m to SEMBAWANG MRT STATION Exit C); figure unchanged",,
+,,,note,"REVIEW walk_to_mrt Sembawang Deck: start gap 110 m > 100 m (17 min, 1356 m to SEMBAWANG MRT STATION Exit D); figure unchanged",,
+,,,note,"REVIEW walk_to_mrt Kim Keat Crest: start gap 101 m > 100 m (20 min, 1633 m to POTONG PASIR MRT STATION Exit A); figure unchanged",,

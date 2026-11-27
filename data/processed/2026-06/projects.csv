@@ -1,0 +1,8 @@
+project_id,release,town,project_name,classification,subsidy_recovery_status,subsidy_recovery_pct,name_markers,source_ref
+2026-06_SEMBAWANG_1,2026-06,Sembawang,Sembawang Portico,Standard,none,,,press_release.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-06_SEMBAWANG_2,2026-06,Sembawang,Sembawang Brook,Standard,none,,,press_release.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-06_WOODLANDS_1,2026-06,Woodlands,Woodgrove Acres,Standard,none,,,press_release.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-06_ANG-MO-KIO_1,2026-06,Ang Mo Kio,Kebun Baru Ridge,Plus,per_project,8,,press_release.html Table 1; press_release.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-06_ANG-MO-KIO_2,2026-06,Ang Mo Kio,Kebun Baru Breeze,Plus,per_project,8,,press_release.html Table 1; press_release.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-06_BISHAN_1,2026-06,Bishan,Lakeview Cascadia,Prime,per_project,10,,press_release.html Table 1; press_release.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-06_BUKIT-MERAH_1,2026-06,Bukit Merah,Berlayar Rise,Prime,per_project,14,,press_release.html Table 1; press_release.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10

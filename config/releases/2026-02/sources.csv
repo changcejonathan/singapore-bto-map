@@ -1,0 +1,12 @@
+name,stage,url,kind,repeat,notes
+preview,preview,,manual,no,"Flat Portal preview, saved by hand (Queue-it waiting room blocks scripts)"
+press_release,launch,https://www.hdb.gov.sg/hdb-pulse/news/2026/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises,html,no,
+annex_a,launch,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises/Annex-A.pdf,pdf,no,
+annex_b,launch,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises/Annex-B.pdf,pdf,no,Same folder as Annex A - confirm
+rates,rates,https://services-homes.hdb.gov.sg/sales/application-rate/BTO/202602,js_page,yes,Final rates
+brochure_sembawang_voyage,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/sembawang_voyage.pdf,pdf,no,Used only for its site plan page. Pattern-based URL
+brochure_sembawang_deck,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/sembawang_deck.pdf,pdf,no,Used only for its site plan page. Pattern-based URL
+brochure_tampines_bliss,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/tampines_bliss.pdf,pdf,no,Used only for its site plan page. Pattern-based URL
+brochure_tampines_nova,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/tampines_nova.pdf,pdf,no,Used only for its site plan page. Pattern-based URL
+brochure_kim_keat_crest,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/kim_keat_crest.pdf,pdf,no,Used only for its site plan page. URL confirmed by me
+brochure_redhill_peaks,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/redhill_peaks.pdf,pdf,no,Used only for its site plan page. Pattern-based URL

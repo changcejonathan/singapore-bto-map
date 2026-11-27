@@ -1,0 +1,11 @@
+state,slot,status,detail
+closed,project_roster,filled,7 rows extracted
+closed,supply_pricing,filled,28 rows extracted
+closed,hdb_resale_comparables,filled,21 rows extracted
+closed,subsidy_recovery,filled,4 rows extracted
+closed,site_plan,filled,all 7 projects keyed
+closed,site_location,filled,all 7 projects located and confirmed
+closed,income_ceilings,filled,INCOME_CEILINGS_2026-02 (confirmed mapping)
+closed,financing_rules,filled,FINANCING_RULES_2026-02 (confirmed mapping)
+closed,classification_rules,filled,CLASSIFICATION_RULES_2024-10 (confirmed mapping)
+closed,application_rates,filled,final rates as at 2026-06-24

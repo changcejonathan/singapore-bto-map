@@ -1,0 +1,12 @@
+name,stage,url,kind,repeat,notes
+press_release,launch,https://www.hdb.gov.sg/hdb-pulse/news/2026/hdb-launches-6952-flats-across-7-projects-in-june-2026-bto-sales-exercise,html,no,
+annex_a,launch,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-A.pdf,pdf,no,
+annex_b,launch,https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf,pdf,no,
+brochure_berlayar_rise,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/berlayar_rise.pdf,pdf,no,Used only for its site plan page
+brochure_kebun_baru_breeze,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/kebun_baru_breeze.pdf,pdf,no,Used only for its site plan page
+brochure_kebun_baru_ridge,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/kebun_baru_ridge.pdf,pdf,no,Used only for its site plan page
+brochure_lakeview_cascadia,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/lakeview_cascadia.pdf,pdf,no,Used only for its site plan page
+brochure_sembawang_brook,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/sembawang_brook.pdf,pdf,no,Used only for its site plan page
+brochure_sembawang_portico,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/sembawang_portico.pdf,pdf,no,Used only for its site plan page
+brochure_woodgrove_acres,launch,https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/woodgrove_acres.pdf,pdf,no,Used only for its site plan page
+rates,rates,https://services-homes.hdb.gov.sg/sales/application-rate/BTO/202606,js_page,yes,Application rate page

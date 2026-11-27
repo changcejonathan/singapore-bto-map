@@ -1,0 +1,21 @@
+project_name,check,ok,detail,distance_m
+Sembawang Portico,site point inside outline,pass,"1.458658,103.813682 in way/1530255103",
+Sembawang Brook,site point inside outline,pass,"1.459889,103.813029 in way/1530255101",
+Woodgrove Acres,site point inside outline,pass,"1.427694,103.782802 in way/1335101565",
+Kebun Baru Ridge,site point inside outline,pass,"1.37638,103.835567 in way/292420396",
+Kebun Baru Breeze,site point inside outline,pass,"1.368258,103.832367 in way/1266719054",
+Lakeview Cascadia,site point inside outline,pass,"1.349047,103.83612 in way/1528464453",
+Berlayar Rise,site point inside outline,pass,"1.269304,103.809111 in way/1423013740",
+Sembawang Portico,bounding road Admiralty Lane,pass,13.0 m from the outline edge (limit 50 m; 9 OSM ways),13.0
+Sembawang Portico,bounding road Sembawang Drive,pass,6.8 m from the outline edge (limit 50 m; 23 OSM ways),6.8
+Sembawang Portico,bounding road Admiralty Walk,pass,8.6 m from the outline edge (limit 50 m; 2 OSM ways),8.6
+Sembawang Brook,bounding road Admiralty Lane,pass,10.7 m from the outline edge (limit 50 m; 10 OSM ways),10.7
+Sembawang Brook,bounding road Sembawang Drive,pass,5.2 m from the outline edge (limit 50 m; 24 OSM ways),5.2
+Woodgrove Acres,bounding road Woodgrove Avenue,pass,14.1 m from the outline edge (limit 50 m; 20 OSM ways),14.1
+Woodgrove Acres,bounding road Woodgrove Close,pass,8.9 m from the outline edge (limit 50 m; 1 OSM ways),8.9
+Kebun Baru Ridge,bounding road Ang Mo Kio Avenue 2,pass,8.9 m from the outline edge (limit 50 m; 36 OSM ways),8.9
+Kebun Baru Breeze,bounding road Ang Mo Kio Avenue 1,pass,13.2 m from the outline edge (limit 50 m; 21 OSM ways),13.2
+Kebun Baru Breeze,bounding road Ang Mo Kio Rise,pass,11.1 m from the outline edge (limit 50 m; 3 OSM ways),11.1
+Lakeview Cascadia,bounding road Upper Thomson Road,pass,3.3 m from the outline edge (limit 50 m; 63 OSM ways),3.3
+Berlayar Rise,bounding road Berlayar Street,pass,10.2 m from the outline edge (limit 50 m; 2 OSM ways),10.2
+Berlayar Rise,bounding road Berlayar Drive,pass,9.8 m from the outline edge (limit 50 m; 1 OSM ways),9.8

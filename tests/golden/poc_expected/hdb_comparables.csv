@@ -1,0 +1,23 @@
+project_name,flat_type,has_hdb_row,hdb_min,hdb_max,hdb_area
+Sembawang Portico,2-room Flexi,True,322000,390000,47 sqm
+Sembawang Portico,3-room,True,500000,528888,69 sqm
+Sembawang Portico,4-room,True,600000,680000,93 sqm
+Sembawang Portico,5-room,True,685000,820000,113 sqm - 116 sqm
+Sembawang Brook,2-room Flexi,True,322000,390000,47 sqm
+Sembawang Brook,3-room,True,500000,528888,69 sqm
+Sembawang Brook,4-room,True,600000,680000,93 sqm
+Sembawang Brook,5-room,True,685000,820000,113 sqm - 116 sqm
+Sembawang Brook,3Gen,False,,,
+Woodgrove Acres,2-room Flexi,True,365000,423000,47 sqm
+Woodgrove Acres,3-room,True,510000,556000,68 sqm
+Woodgrove Acres,4-room,True,650000,750000,93 sqm
+Woodgrove Acres,5-room,True,777000,815188,113 sqm
+Kebun Baru Ridge,3-room,True,,,
+Kebun Baru Ridge,4-room,True,830000,1080000,92 sqm - 93 sqm
+Kebun Baru Breeze,2-room Flexi,True,,,
+Kebun Baru Breeze,4-room,True,830000,1080000,92 sqm - 93 sqm
+Lakeview Cascadia,2-room Flexi,True,,,
+Lakeview Cascadia,4-room,True,840000,950000,102 sqm
+Berlayar Rise,2-room Flexi,True,,,
+Berlayar Rise,3-room,True,740000,771000,68 sqm
+Berlayar Rise,4-room,True,938888,1068000,93 sqm

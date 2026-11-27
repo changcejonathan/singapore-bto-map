@@ -1,0 +1,200 @@
+slot,rule,ok,detail
+project_roster,required release,pass,all filled
+project_roster,required project_name,pass,all filled
+project_roster,required town,pass,all filled
+project_roster,required classification,pass,all filled
+project_roster,allowed classification,pass,all allowed
+project_roster,"unique_key ['release', 'project_name']",pass,"6 rows, keys unique"
+project_roster,"covers ['release', 'project_name'] supply_pricing",pass,same 6 keys as supply_pricing
+project_roster,sum_equals release_total_units supply_pricing,pass,"('2026-02',): 4692"
+subsidy_recovery,required release,pass,all filled
+subsidy_recovery,required project_name,pass,all filled
+subsidy_recovery,required classification,pass,all filled
+subsidy_recovery,allowed classification,pass,all allowed
+subsidy_recovery,required subsidy_recovery_pct,pass,all filled
+subsidy_recovery,"unique_key ['release', 'project_name']",pass,"3 rows, keys unique"
+subsidy_recovery,range subsidy_recovery_pct 1 100,pass,within 1..100
+subsidy_recovery,"covers ['release', 'project_name'] project_roster",pass,same 3 keys as project_roster
+supply_pricing,required release,pass,all filled
+supply_pricing,required project_name,pass,all filled
+supply_pricing,required flat_type,pass,all filled
+supply_pricing,allowed flat_type,pass,all allowed
+supply_pricing,required flat_type_printed,pass,all filled
+supply_pricing,allowed flat_variant,pass,all allowed
+supply_pricing,required lease_years,pass,all filled
+supply_pricing,required units,pass,all filled
+supply_pricing,required floor_area_sqm,pass,all filled
+supply_pricing,required floor_area_min_sqm,pass,all filled
+supply_pricing,required floor_area_max_sqm,pass,all filled
+supply_pricing,required internal_floor_area_sqm,pass,all filled
+supply_pricing,required internal_floor_area_min_sqm,pass,all filled
+supply_pricing,required internal_floor_area_max_sqm,pass,all filled
+supply_pricing,required price_min,pass,all filled
+supply_pricing,required price_max,pass,all filled
+supply_pricing,required est_wait_months,pass,all filled
+supply_pricing,required white_option,pass,all filled
+supply_pricing,"unique_key ['release', 'project_name', 'flat_type', 'flat_variant', 'floor_area_sqm']",pass,"22 rows, keys unique"
+supply_pricing,positive_int units,pass,all positive integers
+supply_pricing,positive_int lease_years,pass,all positive integers
+supply_pricing,min_le_max price_min price_max,pass,price_min <= price_max
+supply_pricing,min_le_max floor_area_min_sqm floor_area_max_sqm,pass,floor_area_min_sqm <= floor_area_max_sqm
+supply_pricing,min_le_max internal_floor_area_min_sqm internal_floor_area_max_sqm,pass,internal_floor_area_min_sqm <= internal_floor_area_max_sqm
+supply_pricing,pattern est_wait_months,pass,all match '\\d+( ?/ ?\\d+)?'
+supply_pricing,required_if white_price_reduction_sgd,pass,filled wherever white_option=true
+supply_pricing,sequence,pass,enforced in the extractor (flexi_lease_table)
+hdb_resale_comparables,required release,pass,all filled
+hdb_resale_comparables,required project_name,pass,all filled
+hdb_resale_comparables,required flat_type,pass,all filled
+hdb_resale_comparables,allowed flat_type,pass,all allowed
+hdb_resale_comparables,required no_comparables,pass,all filled
+hdb_resale_comparables,required comparable_lease_note,pass,all filled
+hdb_resale_comparables,"unique_key ['release', 'project_name', 'flat_type']",pass,"17 rows, keys unique"
+hdb_resale_comparables,min_le_max resale_price_min resale_price_max,pass,resale_price_min <= resale_price_max
+hdb_resale_comparables,required_if resale_price_min,pass,filled wherever no_comparables=false
+hdb_resale_comparables,plain_text comparable_lease_note,pass,"no forbidden text, all within 400 chars"
+hdb_resale_comparables,"covers ['release', 'project_name'] project_roster",pass,same 6 keys as project_roster
+hdb_resale_comparables,"matches ['resale_price_min', 'resale_price_max']",pass,all 17 Annex A project x flat type rows agree
+income_ceilings,required release,pass,all filled
+income_ceilings,required project_name,pass,all filled
+income_ceilings,required category,pass,all filled
+income_ceilings,allowed category,pass,all allowed
+income_ceilings,required ceiling_sgd,pass,all filled
+income_ceilings,required extended_family_ceiling_sgd,pass,all filled
+income_ceilings,required family_nucleus_ceiling_sgd,pass,all filled
+income_ceilings,"unique_key ['release', 'project_name', 'category']",pass,"22 rows, keys unique"
+income_ceilings,positive_int ceiling_sgd,pass,all positive integers
+income_ceilings,consistent_within ceiling_sgd,pass,one value per group in 5 groups
+income_ceilings,"covers ['release', 'project_name'] project_roster",pass,same 6 keys as project_roster
+application_rates,required release,pass,all filled
+application_rates,required as_at,pass,all filled
+application_rates,required final,pass,all filled
+application_rates,required section,pass,all filled
+application_rates,allowed section,pass,all allowed
+application_rates,allowed applicant_group,pass,all allowed
+application_rates,required rate,pass,all filled
+application_rates,required is_median,pass,all filled
+application_rates,"unique_key ['release', 'as_at', 'section', 'town', 'flat_type_printed', 'applicant_group']",pass,"40 rows, keys unique"
+application_rates,required_unless applicant_group,pass,filled wherever section isn't Community Care Apartments
+application_rates,range rate 0 10000,pass,within 0..10000
+application_rates,positive_int units,pass,all positive integers
+application_rates,units_match_supply supply_pricing,pass,13 rows over 1 as_at date(s) equal supply_pricing; every supply project x flat type in exactly one row
+supply_pricing,Annex A sections = Table 1 classification,pass,6 projects agree
+subsidy_recovery,Table 2 classification = Table 1,pass,3 projects agree
+project_roster,lead paragraph project count = Table 1 rows,pass,six = 6 (press_release_2026-11-06T0218.html lead para)
+supply_pricing,price ranges in supply table text = cells,pass,22 (annex_a_2026-11-06T0212.pdf p1)
+supply_pricing,second price set covers the supply rows,pass,"Sembawang Deck: {'2-room Flexi': 2, '3-room': 1, '4-room': 1, '5-room': 1} (annex_a_2026-11-06T0212.pdf p2 note 5)"
+supply_pricing,second price set covers the supply rows,pass,"Tampines Bliss: {'3-room': 1, '4-room': 1} (annex_a_2026-11-06T0212.pdf p2 note 5)"
+supply_pricing,second price set covers the supply rows,pass,"Tampines Nova: {'2-room Flexi': 2, '4-room': 1} (annex_a_2026-11-06T0212.pdf p2 note 5)"
+supply_pricing,price ranges in lease table text = cells,pass,58 (annex_a_2026-11-06T0212.pdf p5)
+supply_pricing,price ranges in lease table text = cells,pass,22 (annex_a_2026-11-06T0212.pdf p6)
+supply_pricing,leases in order,pass,Sembawang Voyage: 15 20 25 30 35 40 45 99 (annex_a_2026-11-06T0212.pdf p5 Table A(1)(h))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Sembawang Voyage: [(150000, 187000), (175000, 228000)] (annex_a_2026-11-06T0212.pdf p5 Table A(1)(h))"
+supply_pricing,leases in order,pass,Sembawang Deck: 15 20 25 30 35 40 45 99 (annex_a_2026-11-06T0212.pdf p5 Table A(1)(h))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Sembawang Deck: [(158000, 190000), (175000, 237000)] (annex_a_2026-11-06T0212.pdf p5 Table A(1)(h))"
+supply_pricing,leases in order,pass,Tampines Nova: 15 20 25 30 35 40 45 99 (annex_a_2026-11-06T0212.pdf p5 Table A(1)(h))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Tampines Nova: [(197000, 235000), (214000, 292000)] (annex_a_2026-11-06T0212.pdf p5 Table A(1)(h))"
+supply_pricing,leases in order,pass,Kim Keat Crest: 15 20 25 30 35 40 45 99 (annex_a_2026-11-06T0212.pdf p6 Table A(1)(h))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Kim Keat Crest: [(203000, 253000), (229000, 304000)] (annex_a_2026-11-06T0212.pdf p6 Table A(1)(h))"
+supply_pricing,leases in order,pass,Redhill Peaks: 15 20 25 30 35 40 45 99 (annex_a_2026-11-06T0212.pdf p6 Table A(1)(h))
+supply_pricing,99-year rows = supply 2-room Flexi rows,pass,"Redhill Peaks: [(215000, 295000), (257000, 373000)] (annex_a_2026-11-06T0212.pdf p6 Table A(1)(h))"
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,6 (annex_a_2026-11-06T0212.pdf p3)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,8 (annex_a_2026-11-06T0212.pdf p3)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,4 (annex_a_2026-11-06T0212.pdf p3)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,4 (annex_a_2026-11-06T0212.pdf p4)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,5 (annex_a_2026-11-06T0212.pdf p4)
+hdb_resale_comparables,price ranges in comparables table text = cells,pass,5 (annex_a_2026-11-06T0212.pdf p4)
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Sembawang Voyage: no '-' rows (annex_a_2026-11-06T0212.pdf p3 Table A(1)(b))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Sembawang Deck: no '-' rows (annex_a_2026-11-06T0212.pdf p3 Table A(1)(c))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Tampines Bliss: no '-' rows (annex_a_2026-11-06T0212.pdf p3 Table A(1)(d))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Tampines Nova: no '-' rows (annex_a_2026-11-06T0212.pdf p4 Table A(1)(e))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Kim Keat Crest: 2-room (annex_a_2026-11-06T0212.pdf p4 Table A(1)(f))
+hdb_resale_comparables,'-' rows agree with the '#' note,pass,Redhill Peaks: 2-room (annex_a_2026-11-06T0212.pdf p4 Table A(1)(g))
+income_ceilings,class in row label = roster,pass,Redhill Peaks: Prime (annex_b_2026-11-06T0218.pdf p2 Table B(1))
+income_ceilings,class in row label = roster,pass,Kim Keat Crest: Plus (annex_b_2026-11-06T0218.pdf p2 Table B(1))
+income_ceilings,class in row label = roster,pass,Tampines Nova: Plus (annex_b_2026-11-06T0218.pdf p2 Table B(1))
+income_ceilings,class in row label = roster,pass,Sembawang Deck: Standard (annex_b_2026-11-06T0218.pdf p2 Table B(1))
+income_ceilings,class in row label = roster,pass,Sembawang Voyage: Standard (annex_b_2026-11-06T0218.pdf p2 Table B(1))
+income_ceilings,class in row label = roster,pass,Tampines Bliss: Standard (annex_b_2026-11-06T0218.pdf p2 Table B(1))
+income_ceilings,'$' figures in text = cells = records,pass,22 (annex_b_2026-11-06T0218.pdf p2)
+income_ceilings,note follows the BTO table,pass,"For an extended family, the income ceiling is $21,000. The income ceiling for each family nucleus cannot exceed $14,000 (annex_b_2026-11-06T0218.pdf p2)"
+application_rates,final,pass,as at 11:59pm on 11 February 2026 = sections' as_at (rates_2026-11-06T0212.html line 19)
+application_rates,2-Room Flexi BTO Flats: rows read,pass,"4 town rows, 1 MEDIAN row(s), 4 rate column(s) (rates_2026-11-06T0212.html table 1)"
+application_rates,3-Room and Bigger BTO Flats: rows read,pass,"9 town rows, 1 MEDIAN row(s), 2 rate column(s) (rates_2026-11-06T0212.html table 2)"
+application_rates,towns and projects in roster,pass,every town cell's projects are in the roster with that town and class (separator '(?:▪|- )') (rates_2026-11-06T0212.html )
+site_plan,required release,pass,all filled
+site_plan,required project_name,pass,all filled
+site_plan,required block,pass,all filled
+site_plan,required storeys,pass,all filled
+site_plan,required tenure,pass,all filled
+site_plan,allowed tenure,pass,all allowed
+site_plan,allowed flat_variant,pass,all allowed
+site_plan,required units,pass,all filled
+site_plan,"unique_key ['release', 'project_name', 'block', 'tenure', 'flat_type', 'flat_variant']",pass,"57 rows, keys unique"
+site_plan,"references ['release', 'project_name'] project_roster",pass,every key is in project_roster
+site_plan,required_if flat_type,pass,filled wherever tenure=home_ownership
+site_plan,positive_int units,pass,all positive integers
+site_plan,pattern storeys,pass,all match '^\\d+(/\\d+)?$'
+site_plan,sums_match units supply_pricing,pass,17 groups equal supply_pricing both ways (total 4692)
+application_rates,final as_at = status.csv closed date,pass,final rates as at 2026-02-11; closed 2026-02-11
+projects,subsidy_recovery_status agrees with press release Table 2,pass,"{'Plus': 'per_project', 'Prime': 'per_project', 'Standard': 'none'} for 6 projects; per_project exactly where Table 2 prints a percentage"
+required_slots,missing_slots.csv,pass,none listed
+releases,table key ['release'],pass,"1 rows, keys unique"
+projects,table key ['project_id'],pass,"6 rows, keys unique"
+flat_types,"table key ['project_id', 'flat_type', 'flat_variant', 'floor_area_sqm']",pass,"22 rows, keys unique"
+hdb_resale_comparables,"table key ['project_id', 'flat_type']",pass,"17 rows, keys unique"
+application_rates,"table key ['release', 'as_at', 'section', 'town', 'flat_type_printed', 'applicant_group']",pass,"40 rows, keys unique"
+resale_levels,window complete and every pair built,pass,17 project x flat type rows
+site_location,Sembawang Voyage: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1442749627: 1.459684,103.816261"
+site_location,Sembawang Deck: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1442749629: 1.458392,103.818628"
+site_location,Tampines Bliss: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/75534899: 1.348947,103.951694"
+site_location,Tampines Nova: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/1249411673: 1.356286,103.940969"
+site_location,Kim Keat Crest: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/659067834: 1.333187,103.860771"
+site_location,Redhill Peaks: point follows rule v3,pass,"v3: area-weighted centre of OSM outline way/174078894: 1.285805,103.816755"
+site_location,required release,pass,all filled
+site_location,required project_name,pass,all filled
+site_location,required lat,pass,all filled
+site_location,required lon,pass,all filled
+site_location,required location_method,pass,all filled
+site_location,allowed location_method,pass,all allowed
+site_location,required outline,pass,all filled
+site_location,required outline_method,pass,all filled
+site_location,allowed outline_method,pass,all allowed
+site_location,required confirmed_by,pass,left to the required-slot check (all filled)
+site_location,required confirmed_on,pass,left to the required-slot check (all filled)
+site_location,"unique_key ['release', 'project_name']",pass,"6 rows, keys unique"
+site_location,"references ['release', 'project_name'] project_roster",pass,every key is in project_roster
+site_location,range lat 1.15 1.48,pass,within 1.15..1.48
+site_location,range lon 103.6 104.1,pass,within 103.6..104.1
+site_location,point_in_polygon,pass,6 points inside
+site_location,Sembawang Voyage: bounding road Admiralty Street,pass,12.7 m from the outline edge (limit 50 m; 17 OSM ways)
+site_location,Sembawang Voyage: bounding road Admiralty Lane,pass,22.6 m from the outline edge (limit 50 m; 13 OSM ways)
+site_location,Sembawang Voyage: bounding road Sembawang Drive,pass,20.6 m from the outline edge (limit 50 m; 25 OSM ways)
+site_location,Sembawang Deck: bounding road Admiralty Street,pass,10.7 m from the outline edge (limit 50 m; 12 OSM ways)
+site_location,Sembawang Deck: bounding road Admiralty Lane,pass,24.7 m from the outline edge (limit 50 m; 12 OSM ways)
+site_location,Tampines Bliss: bounding road Tampines Avenue 2,pass,13.4 m from the outline edge (limit 50 m; 28 OSM ways)
+site_location,Tampines Bliss: bounding road Tampines Street 22,pass,7.9 m from the outline edge (limit 50 m; 9 OSM ways)
+site_location,Tampines Nova: bounding road Tampines Central 8,pass,9.8 m from the outline edge (limit 50 m; 11 OSM ways)
+site_location,Tampines Nova: bounding road Tampines Concourse,pass,7.3 m from the outline edge (limit 50 m; 39 OSM ways)
+site_location,Tampines Nova: bounding road Tampines Avenue 5,pass,11.4 m from the outline edge (limit 50 m; 26 OSM ways)
+site_location,Kim Keat Crest: bounding road Kim Keat Avenue,pass,8.6 m from the outline edge (limit 50 m; 23 OSM ways)
+site_location,Redhill Peaks: bounding road Redhill Close,pass,0.0 m from the outline edge (limit 50 m; 27 OSM ways)
+site_location,Redhill Peaks: bounding road Jalan Bukit Merah,pass,15.4 m from the outline edge (limit 50 m; 36 OSM ways)
+walk_to_mrt,Sembawang Voyage: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Sembawang Deck: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Tampines Bliss: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Tampines Nova: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Kim Keat Crest: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,Redhill Peaks: no unbridged crossing of an expressway or water,pass,none
+walk_to_mrt,every located project routed,pass,6 walks from the site_point
+site_outlines,table key ['project_id'],pass,"6 rows, keys unique"
+walk_to_mrt,table key ['project_id'],pass,"6 rows, keys unique"
+resale_levels,"table key ['project_id', 'flat_type']",pass,"17 rows, keys unique"
+frozen,tables/application_rates,pass,rebuild equals the frozen file
+frozen,tables/flat_types,pass,rebuild equals the frozen file
+frozen,tables/hdb_resale_comparables,pass,rebuild equals the frozen file
+frozen,tables/projects,pass,rebuild equals the frozen file
+frozen,tables/releases,pass,rebuild equals the frozen file
+frozen,derived/resale_levels,pass,rebuild equals the frozen file
+frozen,derived/site_outlines,pass,rebuild equals the frozen file
+frozen,derived/walk_to_mrt,pass,rebuild equals the frozen file
+frozen,inputs.csv,pass,every input read is pinned

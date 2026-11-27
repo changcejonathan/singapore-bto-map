@@ -1,0 +1,4 @@
+policy_id,classification,mop_years,subsidy_recovery,whole_flat_rental,quote,source_ref
+CLASSIFICATION_RULES_2024-10,Standard,5,none,allowed_after_mop,Standard | This includes: | 5-year MOP | Renting out of whole flat allowed after MOP | No subsidy recovery upon resale of flat,hdb_flat_classification_2026-10-29.html Sale Conditions table
+CLASSIFICATION_RULES_2024-10,Plus,10,per_project,not_allowed,Tighter | This includes: | 10-year MOP | No rental of whole flat | Subsidy recovery upon resale of flat (less than Prime),hdb_flat_classification_2026-10-29.html Sale Conditions table
+CLASSIFICATION_RULES_2024-10,Prime,10,per_project,not_allowed,Tightest | This includes: | 10-year MOP | No rental of whole flat | Subsidy recovery upon resale of flat,hdb_flat_classification_2026-10-29.html Sale Conditions table

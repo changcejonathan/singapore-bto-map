@@ -1,0 +1,8 @@
+project_id,release,town,project_name,classification,subsidy_recovery_status,subsidy_recovery_pct,name_markers,source_ref
+2026-11_SEMBAWANG_1,2026-11,Sembawang,Sembawang Anchor,Standard,none,,,press_release_2026-11-06T0211.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-11_TENGAH_1,2026-11,Tengah,Plantation Dew,Standard,none,,,press_release_2026-11-06T0211.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-11_YISHUN_1,2026-11,Yishun,Chencharu Acres,Standard,none,,,press_release_2026-11-06T0211.html Table 1; classification_rules CLASSIFICATION_RULES_2024-10
+2026-11_BEDOK_1,2026-11,Bedok,Bayshore Sails,Plus,per_project,9,,press_release_2026-11-06T0211.html Table 1; press_release_2026-11-06T0211.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-11_BEDOK_2,2026-11,Bedok,Bayshore Oasis,Plus,per_project,9,,press_release_2026-11-06T0211.html Table 1; press_release_2026-11-06T0211.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-11_GEYLANG_1,2026-11,Geylang,Merpati Meadow,Plus,per_project,8,,press_release_2026-11-06T0211.html Table 1; press_release_2026-11-06T0211.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10
+2026-11_TOA-PAYOH_1,2026-11,Toa Payoh,Toa Payoh Hillside,Prime,per_project,11,,press_release_2026-11-06T0211.html Table 1; press_release_2026-11-06T0211.html Table 2; classification_rules CLASSIFICATION_RULES_2024-10

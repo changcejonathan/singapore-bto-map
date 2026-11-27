@@ -1,0 +1,53 @@
+# Builds the site from the tracked tables and deploys web/ to GitHub Pages (user, 2026-11-27).
+# web/data/ is gitignored: it is generated here by build-site, never committed. The smoke test
+# runs with OneMap blocked (--no-live-tiles), so CI never contacts OneMap. --publish refuses
+# to build while any config/panel_facts.csv row is unapproved.
+name: Build and deploy the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash -el {0}   # a login shell, so the micromamba env is active (CONDA_PREFIX)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+      - name: Lint
+        run: ruff check .
+      - name: Tests (no network)
+        run: pytest -q
+      - name: Build the site, smoke test with OneMap blocked
+        run: python -m pipeline build-site --publish --no-live-tiles
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    # Pages can't publish from a private repository on a free plan: deploy only once public.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
