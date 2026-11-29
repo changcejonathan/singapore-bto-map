@@ -259,3 +259,7 @@ history (which holds OneMap-derived values from before the OSM pivot).
 5. Check a fresh clone: create the env, `pytest`, `build-site --publish --no-live-tiles`.
 6. GitHub Actions (`.github/workflows/pages.yml`) then tests, builds `web/data/` and deploys
    `web/` to GitHub Pages. `--publish` fails the deploy while any wording row is unapproved.
+   The `live-smoke` job then waits for the deployed site to serve that build and runs the
+   smoke test against it with OneMap blocked; if it fails, the live site has a problem the
+   local checks missed. A re-run replays the original event; to deploy by hand, use "Run
+   workflow" (`gh workflow run pages.yml`).

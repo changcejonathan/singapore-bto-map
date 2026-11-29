@@ -4,6 +4,7 @@
   --hairline: #e1e0d9; --land: #eeede8; --land-edge: #c9c8c0; --focus: #03528e;
   --standard: #03528e; --plus: #7e3638; --prime: #8f1cc9; --halo: #fcfcfb;
   --bar: #c9c8c0; --bar-mid: #52514e; --match: #fff4d6;
+  --action: #03528e; --action-ink: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -11,6 +12,7 @@
     --hairline: #2c2c2a; --land: #232322; --land-edge: #3a3a37; --focus: #8fb4e0;
     --standard: #4075aa; --plus: #cf3f4c; --prime: #bc48fe; --halo: #1a1a19;
     --bar: #3a3a37; --bar-mid: #c3c2b7; --match: #3a3220;
+    --action: #8fb4e0; --action-ink: #0b0b0b;
   }
 }
 :root[data-theme="dark"] {
@@ -18,6 +20,7 @@
   --hairline: #2c2c2a; --land: #232322; --land-edge: #3a3a37; --focus: #8fb4e0;
   --standard: #4075aa; --plus: #cf3f4c; --prime: #bc48fe; --halo: #1a1a19;
   --bar: #3a3a37; --bar-mid: #c3c2b7; --match: #3a3220;
+  --action: #8fb4e0; --action-ink: #0b0b0b;
 }
 
 * { box-sizing: border-box; }
@@ -77,9 +80,17 @@ a { color: inherit; }
   border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 #street-map { position: absolute; top: 8px; right: 8px; max-width: min(260px, calc(100% - 140px));
   display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-#street-map-btn { padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 6px;
-  background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
-#street-map-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+/* Filled, with a map icon, so it reads as the map's main action (user, 2026-11-29). Once pressed
+   ("Hide street map") it turns outlined: the tiles are the thing to look at then. */
+#street-map-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px;
+  border: 1px solid var(--action); border-radius: 8px; background: var(--action); color: var(--action-ink);
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 3px 10px rgba(0, 0, 0, .18); }
+#street-map-btn:hover { filter: brightness(1.12); }
+#street-map-btn[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--ink-2); }
+#street-map-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#street-map-btn .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 #street-map-note { margin: 0; padding: 4px 6px; font-size: 11px; line-height: 1.4; text-align: right;
   background: var(--surface); color: var(--ink-2); border: 1px solid var(--hairline); border-radius: 6px; }
 #street-map-note-below { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); }

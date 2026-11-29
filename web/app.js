@@ -1,8 +1,9 @@
 // The BTO map: the whole island over URA planning areas at a fixed extent; an exercise toggle;
 // a project list (the main way in) and labelled markers; selecting a project zooms to its site
-// outline, walking route and MRT exit. Once zoomed in past 3x a "Show street map" button offers
-// OneMap's Grey tiles; nothing contacts OneMap until the visitor presses it (user, 2026-11-26),
-// and the choice lasts only while the page is open (nothing is stored).
+// outline, walking route and MRT exit. Once a project is selected, or the map is zoomed in past
+// 3x, a "Show street map" button offers OneMap's Grey tiles; nothing contacts OneMap until the
+// visitor presses it (user, 2026-11-26), and the choice lasts only while the page is open
+// (nothing is stored). On phones, closing the panel keeps the zoomed map (user, 2026-11-29).
 // Ported from the PoC's integrated page (poc_pipeline/web/integrated.js). Reads only the static
 // JSON in data/; the only live requests are OneMap tiles and, once a tile has loaded, OneMap's
 // logo (LEARNINGS_APPLIED.md Step 6: unmodified Grey tiles, OneMap's attribution verbatim, no
@@ -64,18 +65,22 @@ function start(meta, areaRows, exitRows) {
   const markG = world.append('g');
 
   // ---------------------------------------------------------------- tiles (Step 6)
-  // tilesShown: zoomed in far enough for tiles; optIn: the visitor pressed "Show street map".
-  let fails = 0, tilesOff = false, tilesLoaded = false, tilesShown = false, attrIn = false, optIn = false;
+  // tilesShown: zoomed in far enough for tiles; optIn: the visitor pressed "Show street map";
+  // siteOn: a project's site and route are drawn. The button shows as soon as a project is
+  // selected, before the zoom gets past 3x (user, 2026-11-29); tiles still draw only past 3x.
+  let fails = 0, tilesOff = false, tilesLoaded = false, tilesShown = false, attrIn = false, optIn = false, siteOn = false;
   function tileState() {
     const ok = optIn && tilesShown && !tilesOff && tilesLoaded;
+    const offered = (tilesShown || siteOn) && !tilesOff;
     svg.classed('tiled', ok);
     d3.select('#om-credit').attr('hidden', ok ? null : true);
     d3.select('#tiles-off').attr('hidden', optIn && tilesShown && tilesOff ? null : true);
-    d3.select('#street-map').attr('hidden', tilesShown && !tilesOff ? null : true);
-    d3.select('#street-map-btn').attr('aria-pressed', optIn).text(say(optIn ? 'tiles_hide' : 'tiles_show'));
+    d3.select('#street-map').attr('hidden', offered ? null : true);
+    d3.select('#street-map-btn').attr('aria-pressed', optIn);
+    d3.select('#street-map-label').text(say(optIn ? 'tiles_hide' : 'tiles_show'));
     // The privacy line, beside the button (wide screens) or below the map (narrow: style.css).
     d3.select('#street-map-note').attr('hidden', optIn ? true : null);
-    d3.select('#street-map-note-below').attr('hidden', tilesShown && !tilesOff && !optIn ? null : true);
+    d3.select('#street-map-note-below').attr('hidden', offered && !optIn ? null : true);
   }
   d3.select('#street-map-btn').on('click', () => {
     optIn = !optIn;
@@ -143,7 +148,8 @@ function start(meta, areaRows, exitRows) {
       d3.select('#reset').attr('hidden', k > 1.01 ? null : true); });
   svg.call(zoom);
   const home = () => svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity);
-  d3.select('#reset').on('click', home);
+  // "Whole island" also clears a route left on the map after closing the panel on a phone.
+  d3.select('#reset').on('click', () => { if (!selected) clearRoute(); home(); });
 
   // ---------------------------------------------------------------- releases and toggle
   const releases = meta.releases;
@@ -169,6 +175,7 @@ function start(meta, areaRows, exitRows) {
 
   function showRelease(r, then) {
     closePanel(false);
+    clearRoute();
     current = r;
     d3.selectAll('input[name=exercise]').property('checked', d => d.release === r);
     load(r).then(d => {
@@ -253,6 +260,8 @@ function start(meta, areaRows, exitRows) {
   function select(i) {
     selected = i;
     routeG.selectAll('*').remove();
+    siteOn = !i.preview;
+    tileState();
     if (i.preview) {
       d3.select('#panel-body').html(previewPanelHtml(i.row));
     } else {
@@ -287,18 +296,32 @@ function start(meta, areaRows, exitRows) {
     applyFilter(); restyle();
     document.getElementById('panel').focus({ preventScroll: true });
   }
+  function clearRoute() {
+    routeG.selectAll('*').remove();
+    markG.selectAll('g.mark').classed('selected', false);
+    siteOn = false;
+    tileState();
+  }
+  // Phones: the panel is a full-screen sheet over the map, so closing it keeps the map zoomed
+  // into the project, with its route and the street-map button in view; "Whole island" goes
+  // back (user, 2026-11-29). Wider screens show the map beside the panel and zoom home.
+  const narrow = window.matchMedia('(max-width: 760px)');
   function closePanel(zoomHome = true) {
     if (!selected) return;
     const was = selected;
     selected = null;
-    routeG.selectAll('*').remove();
-    markG.selectAll('g.mark').classed('selected', false);
     panel.attr('hidden', true); list.attr('hidden', null);
     document.body.classList.remove('panel-open');
     history.replaceState(null, '', location.pathname + location.search);
+    const b = document.querySelector(`#project-list button[data-id="${CSS.escape(was.id)}"]`);
+    if (zoomHome && narrow.matches && !was.preview) {
+      if (b) b.focus({ preventScroll: true });
+      document.getElementById('map-box').scrollIntoView({ block: 'start' });
+      return;
+    }
+    clearRoute();
     if (zoomHome) {
       home();
-      const b = document.querySelector(`#project-list button[data-id="${CSS.escape(was.id)}"]`);
       if (b) b.focus();
     } else {
       svg.call(zoom.transform, d3.zoomIdentity);

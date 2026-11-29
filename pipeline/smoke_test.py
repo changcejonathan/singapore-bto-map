@@ -13,7 +13,8 @@ Serves web/ over HTTP and drives the installed Chrome headlessly with Playwright
      every entry badged preliminary, panel opens.
   7. Live OneMap tiles, click-to-load: no OneMap request on the island view, nor once zoomed
      into a project before "Show street map" is pressed (the button and the privacy line shown,
-     the attribution not); after pressing it tiles load; no tile request carries a cookie,
+     the attribution not); the button shows as soon as a project is selected from the list,
+     before the zoom, filled and with a map icon, on the map; after pressing it tiles load; no tile request carries a cookie,
      Authorization header or token; OneMap's attribution (inserted on the first tile load) and
      the privacy line are shown, the "unavailable" line isn't; the retry cap never trips; "Hide
      street map" removes the tiles and the attribution, and no tile request starts after it. A
@@ -23,13 +24,19 @@ Serves web/ over HTTP and drives the installed Chrome headlessly with Playwright
      the "unavailable" line shown and the attribution and button not; the cap trips on the third
      consecutive failure and no tile request starts after it.
   9. 390 px (a true mobile viewport, PoC LEARNINGS): no horizontal scroll on the island view or
-     with a panel open; the panel and its close button fit the screen; zoomed into a project,
-     the street-map button fits the map and the privacy line sits below the map.
+     with a panel open; the panel and its close button fit the screen; closing the panel keeps
+     the map zoomed into the project with its route, the street-map button is in view on the
+     map (not under anything) and the privacy line sits below the map; "Whole island" clears
+     the route and hides the button.
 
 Check 7's live part needs network access to OneMap. Run alone (python -m pipeline smoke) its
 failures fail the test; inside build-site they're warnings, so a OneMap outage can't block a
 data build (user, 2026-11-07). With --no-live-tiles (CI, user 2026-11-27) every page blocks
 OneMap's host and the live part is skipped, so the test never contacts OneMap.
+
+With --base-url (the post-deploy check in CI, user 2026-11-29) the checks run against the
+deployed site instead of a local server, after wait_for_deploy has found every file of the local
+web/ build served there byte for byte. CI runs it with --no-live-tiles too.
 """
 import functools
 import http.server
@@ -76,6 +83,46 @@ def is_onemap(url):
     return urlparse(url).hostname == TILE_HOST
 
 
+def deployed_files(web):
+    """Every file the deployed site should serve: web/ as build-site leaves it."""
+    return sorted(p.relative_to(web).as_posix() for p in web.rglob("*") if p.is_file())
+
+
+def wait_for_deploy(root, base_url, timeout=600, interval=20, say=print, fetch=None):
+    """Polls the deployed site until every file in the local web/ build is served there byte for
+    byte (GitHub Pages' CDN can serve the previous deploy for up to max-age=600 s), so the
+    smoke test then checks this build. Returns False, naming the files that differ, on timeout."""
+    import time
+    import urllib.request
+
+    def get(url):
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "singapore-bto-map smoke test"}),
+                                    timeout=30) as r:
+            return r.read()
+    fetch = fetch or get
+    web = root / "web"
+    names = deployed_files(web)
+    base = base_url.rstrip("/")
+    deadline = time.monotonic() + timeout
+    while True:
+        differ = []
+        for name in names:
+            try:
+                same = fetch(f"{base}/{name}") == (web / name).read_bytes()
+            except OSError:
+                same = False
+            if not same:
+                differ.append(name)
+        if not differ:
+            say(f"  deploy matches the local build: {len(names)} files at {base}")
+            return True
+        if time.monotonic() >= deadline:
+            say(f"  FAIL  deploy still differs from the local build after {timeout} s: {', '.join(differ[:10])}")
+            return False
+        say(f"  waiting for the deploy: {len(differ)} of {len(names)} files differ")
+        time.sleep(interval)
+
+
 @functools.cache
 def _wording(web):
     return json.loads((web / "data" / "wording.json").read_text(encoding="utf-8"))
@@ -94,9 +141,11 @@ def preview_fixture(root):
     return doc, entry
 
 
-def run(root, say=print, live_tiles_fail=True, live_tiles=True):
+def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
     """live_tiles=False (--no-live-tiles, CI): every page blocks OneMap's host, so nothing
-    reaches OneMap, and check 7's live-tile part is skipped."""
+    reaches OneMap, and check 7's live-tile part is skipped. base_url (--base-url): test the
+    deployed site there instead of serving web/; the expected values still come from the local
+    web/data/, which wait_for_deploy has checked equals the deployed copy."""
     from playwright.sync_api import sync_playwright
 
     web = root / "web"
@@ -120,7 +169,11 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True):
     def warn(ok, what):
         say(("  PASS  " if ok else "  WARN  ") + what)
 
-    server, base = serve(web)
+    if base_url:
+        server, base = None, base_url.rstrip("/")
+        say(f"  testing the deployed site at {base}")
+    else:
+        server, base = serve(web)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
 
@@ -298,12 +351,20 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True):
             page.wait_for_selector("#street-map:not([hidden])")
             page.locator("#street-map-btn").click()
 
-        # 7. Click-to-load, then live tiles (skipped with --no-live-tiles).
+        # 7. Click-to-load, then live tiles (skipped with --no-live-tiles). The button shows as
+        # soon as a project is selected from the list, before the zoom has run (user, 2026-11-29).
         sel = docs[launched[0]]["projects"][0]
-        page, errors, onemap = open_page(f"{base}/index.html#{sel['project_id']}", block_tiles=not live_tiles)
-        page.wait_for_selector("#street-map:not([hidden])")
+        page, errors, onemap = open_page(f"{base}/index.html", block_tiles=not live_tiles)
+        page.locator(f"#project-list button[data-id='{sel['project_id']}']").click()
+        check(page.locator("#street-map").is_visible(),
+              "street map: button shown as soon as a project is selected, before the zoom")
         page.wait_for_timeout(1500)
         btn = page.locator("#street-map-btn")
+        sm, mp = page.locator("#street-map").bounding_box(), page.locator("#map").bounding_box()
+        check(sm["x"] >= mp["x"] and sm["x"] + sm["width"] <= mp["x"] + mp["width"] and sm["y"] >= mp["y"]
+              and btn.locator("svg.icon").count() == 1 and btn.evaluate(
+                  "b => getComputedStyle(b).backgroundColor !== getComputedStyle(document.body).backgroundColor"),
+              f"street map: filled button with a map icon, on the map ({sm['width']:.0f} x {sm['height']:.0f} px)")
         check(not onemap, f"street map: no OneMap request when zoomed in before the button is pressed ({len(onemap)})")
         check(btn.is_visible() and btn.text_content() == say_wording(web, "tiles_show")
               and btn.get_attribute("aria-pressed") == "false",
@@ -407,21 +468,36 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True):
         page.locator("#panel").evaluate("e => e.scrollTo(0, e.scrollHeight)")
         close = page.locator("#close").bounding_box()
         check(close["y"] >= 0 and close["y"] < 844, "390 px: close button stays on screen when scrolled")
-        page.wait_for_selector("#street-map:not([hidden])")
+        # The panel covers the map on a phone; closing it keeps the zoomed map, the route and the
+        # street-map button in view (user, 2026-11-29).
+        page.locator("#close").click()
+        page.wait_for_timeout(800)
         sm, mp = page.locator("#street-map").bounding_box(), page.locator("#map").bounding_box()
-        check(sm["x"] >= mp["x"] and sm["x"] + sm["width"] <= mp["x"] + mp["width"]
+        on_top = page.evaluate("""() => { const r = document.getElementById('street-map-btn').getBoundingClientRect();
+            const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return !!e && e.closest('#street-map-btn') !== null; }""")
+        check(page.locator("#panel").is_hidden() and page.locator("#reset").is_visible()
+              and page.locator("path.route").count() == 1,
+              "390 px: closing the panel keeps the map zoomed into the project, route drawn")
+        check(sm is not None and on_top and mp["y"] >= -1 and mp["y"] + mp["height"] <= 845   # 1 px: sub-pixel scroll
+              and sm["x"] >= mp["x"] and sm["x"] + sm["width"] <= mp["x"] + mp["width"]
               and sm["y"] + sm["height"] <= mp["y"] + mp["height"],
-              f"390 px: street-map button fits the map ({sm['width']:.0f} x {sm['height']:.0f} px "
-              f"in {mp['width']:.0f} x {mp['height']:.0f})")
+              f"390 px: street-map button in view on the map ({sm['width']:.0f} x {sm['height']:.0f} px "
+              f"in {mp['width']:.0f} x {mp['height']:.0f})" if sm else "390 px: street-map button in view on the map")
         below = page.locator("#street-map-note-below")
         nb = below.bounding_box() if below.is_visible() else None
         check(page.locator("#street-map-note").is_hidden() and nb is not None
               and nb["y"] >= mp["y"] + mp["height"] and nb["x"] >= 0 and nb["x"] + nb["width"] <= 390,
               "390 px: privacy line below the map, not on it")
+        page.locator("#reset").click()
+        page.wait_for_timeout(1000)
+        check(page.locator("path.route").count() == 0 and page.locator("#street-map").is_hidden(),
+              "390 px: \"Whole island\" clears the route and hides the street-map button")
         check(not errors, f"390 px: no console errors {errors or ''}")
         page.context.close()
         browser.close()
-    server.shutdown()
+    if server:
+        server.shutdown()
 
     say(f"  smoke test: {len(failures)} failed, {len(warnings)} warnings" if failures or warnings
         else "  smoke test: all checks passed")

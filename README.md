@@ -55,8 +55,8 @@ python -m pipeline build-site --no-smoke     # writes web/data/
 python -m http.server 8000 --directory web
 ```
 
-Open <http://localhost:8000/>. At close zoom a "Show street map" button loads OneMap street
-tiles live; nothing contacts OneMap until it is pressed, and everything else works offline.
+Open <http://localhost:8000/>. Once a project is selected, a "Show street map" button on the map
+loads OneMap street tiles live; nothing contacts OneMap until it is pressed, and everything else works offline.
 
 Rebuilding the tables themselves (`python -m pipeline run <release>`) needs the raw
 snapshots in `data/raw/`, which aren't distributed (see [DATA-NOTICE.md](DATA-NOTICE.md)).
@@ -71,8 +71,10 @@ ruff check .                             # lint
 
 The site is deployed by `.github/workflows/pages.yml`: on each push to `main` it runs the
 tests, builds `web/data/` with `build-site --publish --no-live-tiles` (the smoke test with
-OneMap blocked, so CI never contacts OneMap) and publishes `web/` to GitHub Pages.
-`web/data/` is never committed.
+OneMap blocked, so CI never contacts OneMap) and publishes `web/` to GitHub Pages. A
+post-deploy job then waits until the live site serves that build and runs the smoke test
+against it (`smoke --no-live-tiles --base-url <site URL>`), so problems that only show on
+Pages are caught. `web/data/` is never committed.
 
 ## Folder map
 

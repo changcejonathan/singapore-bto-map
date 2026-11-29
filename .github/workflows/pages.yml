@@ -1,7 +1,8 @@
 # Builds the site from the tracked tables and deploys web/ to GitHub Pages (user, 2026-11-27).
 # web/data/ is gitignored: it is generated here by build-site, never committed. The smoke test
-# runs with OneMap blocked (--no-live-tiles), so CI never contacts OneMap. --publish refuses
-# to build while any config/panel_facts.csv row is unapproved.
+# runs with OneMap blocked (--no-live-tiles), before the deploy and again against the deployed
+# site, so CI never contacts OneMap. --publish refuses to build while any config/panel_facts.csv
+# row is unapproved.
 name: Build and deploy the site
 
 on:
@@ -48,6 +49,29 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Post-deploy check (user, 2026-11-29): rebuilds web/data/ (deterministic from the tracked
+  # tables), waits until the deployed site serves that build byte for byte (Pages' CDN caches for
+  # up to 600 s), then runs the smoke test against the live URL, catching Pages-only problems
+  # (the subpath, headers). OneMap stays blocked (--no-live-tiles): CI never contacts OneMap.
+  live-smoke:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+      - name: Build the expected site data
+        run: python -m pipeline build-site --publish --no-smoke
+      - name: Smoke test against the deployed site, OneMap blocked
+        run: python -m pipeline smoke --no-live-tiles --base-url "${{ needs.deploy.outputs.page_url }}"

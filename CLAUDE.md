@@ -85,7 +85,7 @@ dev/                         review aids, not part of the site (preview_map.html
                              writeup_numbers.py, resale_gaps.py, public_audit.py)
 docs/                        runbook, schema, slot_survey, LEARNINGS, writeup
 .github/workflows/pages.yml  tests, build-site --publish --no-live-tiles, deploy web/ to
-                             GitHub Pages
+                             GitHub Pages, then the smoke test against the live site
 poc_pipeline/                archived proof of concept, reference only; private archive
                              only (export-ignore: never in the public repository)
 ```
@@ -130,7 +130,7 @@ poc_pipeline/                archived proof of concept, reference only; private 
 | `compare-poc [2026-06]` | June against the PoC, and resale medians against HDB's comparables |
 | `freeze <id>` | Freezes a closed release whose run exits 0 |
 | `build-site [--no-smoke] [--publish] [--no-live-tiles]` | Site JSON for the toggle releases, then the smoke test |
-| `smoke [--no-live-tiles]` | The browser smoke test alone |
+| `smoke [--no-live-tiles] [--base-url URL [--wait S]]` | The browser smoke test alone; with `--base-url`, against the deployed site once it serves the local build |
 
 ## Release states and gates
 
@@ -226,11 +226,15 @@ build because its Terms of Use (clause 3) bar storing or publishing its data.
   walks read. Dataset names come from the latest `datagovsg_metadata` snapshot.
 - The smoke test (`pipeline/smoke_test.py`) serves `web/` and drives headless Chrome: every
   panel of every release, the fixed extent across the toggle, hash links, keyboard use, the
-  flat-type filter, a dummy preview, live OneMap tiles (no request before "Show street map"
-  is pressed, no cookies or tokens, attribution shown, "Hide street map" stops requests),
-  tiles blocked, and a 390 px viewport. Inside `build-site` live-tile failures are
-  warnings; run alone they fail. `--no-live-tiles` blocks OneMap on every page and skips
-  the live part, so nothing contacts OneMap (CI). Run it inside the activated env
+  flat-type filter, a dummy preview, live OneMap tiles (the filled "Show street map" button
+  shown as soon as a project is selected, no request before it is pressed, no cookies or
+  tokens, attribution shown, "Hide street map" stops requests), tiles blocked, and a 390 px
+  viewport (closing the panel keeps the zoomed map and the button in view). Inside
+  `build-site` live-tile failures are warnings; run alone they fail. `--no-live-tiles`
+  blocks OneMap on every page and skips the live part, so nothing contacts OneMap (CI).
+  `--base-url` runs it against the deployed site, after waiting (up to `--wait`, default
+  600 s, Pages' max-age) until every file of the local `web/` build is served there byte for
+  byte; CI's post-deploy job uses it with `--no-live-tiles`. Run it inside the activated env
   (Playwright needs `CONDA_PREFIX`).
 - Public repository: a single-commit export of `main` (`git archive`; `poc_pipeline/` is
   export-ignored), which `python dev/public_audit.py <export>` must pass with zero hits

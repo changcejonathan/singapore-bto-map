@@ -50,7 +50,7 @@ This project is independent and is not endorsed by HDB.
 
 ## OneMap: street map tiles
 
-At close zoom the page offers a "Show street map" button. Only when a visitor presses it does
+Once a project is selected, or at close zoom, the page offers a "Show street map" button. Only when a visitor presses it does
 the page load street map tiles live from OneMap (Singapore Land Authority), shown with
 OneMap's logo and attribution; until then nothing contacts OneMap. The choice lasts only while
 the page is open; the page stores nothing. No OneMap data is stored or published.

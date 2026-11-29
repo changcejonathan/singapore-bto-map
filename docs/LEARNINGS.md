@@ -1199,6 +1199,21 @@ comparison." The note pattern needed literal spaces,
     search point and route point, a OneMap walk figure, a path, an email, fake secrets and
     an extra HTML file) is caught by every check. Limit: a OneMap point rounded to 4
     decimals or fewer isn't detected.
+- **The "Show street map" button was easy to miss (user, 2026-11-29).** On the live site the
+  user missed the button and read the map as broken: a live probe found no fault (every
+  request 200, no CSP or referrer policy from Pages, all paths relative; only the browser's
+  own `/favicon.ico` request 404s, outside the subpath). The button was small, outlined and
+  appeared only once the zoom passed 3x. On a phone it was never in view: the panel is a
+  full-screen sheet over the map, and closing it zoomed back to the island, hiding the button.
+  Changes, as the user specified:
+  - the button is filled, larger, with a map icon, and shows as soon as a project is
+    selected; once pressed it turns outlined;
+  - on phones (760 px or less), closing the panel keeps the map zoomed into the project with
+    its route and the button in view, scrolled into view; "Whole island" clears the route;
+  - `<link rel="icon" href="data:,">` stops the favicon request;
+  - a post-deploy CI job (`live-smoke`) runs the smoke test against the deployed URL with
+    OneMap blocked, after waiting until the site serves the build (Pages caches for
+    max-age=600 s). No new wording.
 
 ## Workarounds
 

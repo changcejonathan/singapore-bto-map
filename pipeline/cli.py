@@ -109,7 +109,10 @@ def cmd_compare_poc(args, root):
 
 def cmd_smoke(args, root):
     from pipeline import smoke_test
-    return smoke_test.run(root, live_tiles=not args.no_live_tiles)
+    if args.base_url:
+        if not smoke_test.wait_for_deploy(root, args.base_url, timeout=args.wait):
+            return 1
+    return smoke_test.run(root, live_tiles=not args.no_live_tiles, base_url=args.base_url)
 
 
 def cmd_freeze(args, root):
@@ -211,6 +214,13 @@ def main(argv=None, root=ROOT):
     p = sub.add_parser("smoke", help="browser smoke test of web/ (live-tile failures fail here; "
                        "inside build-site they are warnings)")
     p.add_argument("--no-live-tiles", action="store_true", help=NO_LIVE_TILES_HELP)
+    p.add_argument("--base-url", metavar="URL",
+                   help="test the deployed site at URL instead of serving web/ locally: first wait "
+                   "until every file there equals the local web/ build, then run the checks "
+                   "(post-deploy check, user 2026-11-29)")
+    p.add_argument("--wait", type=int, default=600, metavar="SECONDS",
+                   help="with --base-url, how long to wait for the deploy to match (default 600: "
+                   "GitHub Pages serves with max-age=600)")
     p.set_defaults(func=cmd_smoke)
     args = parser.parse_args(argv)
     if args.command == "fetch" and args.reason and not args.refetch:
