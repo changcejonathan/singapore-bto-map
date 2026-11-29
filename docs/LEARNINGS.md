@@ -1178,6 +1178,11 @@ comparison." The note pattern needed literal spaces,
   - GitHub Pages can't publish from a private repository on a free plan, so the deploy job
     runs only once the repository is public (`if: !github.event.repository.private`); the
     build job, with the tests and smoke test, runs either way.
+  - The first CI run passed but warned that checkout@v4, upload-artifact@v4 (inside
+    upload-pages-artifact@v3) and setup-micromamba@v2 target Node.js 20, which GitHub has
+    deprecated. The workflow now uses checkout@v7, setup-micromamba@v3,
+    upload-pages-artifact@v5 and deploy-pages@v5, all on Node 24 with the same inputs
+    (user, 2026-11-29).
   - `dev/public_audit.py`'s first run gave 50 hits, all by chance:
     - 28 coordinates: 7-decimal OSM values ending in 0 equal 6-decimal OneMap route points,
       and 4-decimal planning-area pairs.
