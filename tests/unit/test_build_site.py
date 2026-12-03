@@ -53,6 +53,73 @@ def test_every_registered_fact_is_in_the_output(site):
     assert any("OpenStreetMap" in a for a in releases["attribution"])
 
 
+def _numeric_fields(d, types):
+    """[(table, field, value)] for every field in a release JSON whose column is declared int
+    or decimal, wherever build_site places that table."""
+    out = []
+    for p in d["projects"]:
+        for t, rec in p.items():
+            for r in (rec if isinstance(rec, list) else [rec] if isinstance(rec, dict) else []):
+                out += [(t, f, v) for f, v in r.items() if types.get((t, f)) in catalogue.NUMERIC_TYPES]
+    for t in ("application_rates", "rate_pools"):
+        for r in d.get(t, []):
+            out += [(t, f, v) for f, v in r.items() if types.get((t, f)) in catalogue.NUMERIC_TYPES]
+    for t, ref in d["reference"].items():
+        for r in ref["rows"]:
+            out += [(t, f, v) for f, v in r.items() if types.get((t, f)) in catalogue.NUMERIC_TYPES]
+    return out
+
+
+def test_numbers_are_converted_by_their_declared_column_type(site):
+    """Panel gap G1 (2026-11-29): comparable_k reached the page as the text "0", because a value
+    was converted by the display format of the last fact naming its field."""
+    assert build(site) == 0
+    d = doc(site)
+    beta = d["projects"][1]["resale_levels"][0]
+    assert beta["comparable_k"] == 0 and isinstance(beta["comparable_k"], int)
+    assert d["projects"][0]["walk_to_mrt"]["walk_minutes"] == 5
+    assert d["projects"][0]["flat_types"][0]["white_price_reduction_sgd"] == 10000
+    assert d["reference"]["grant_tiers"]["rows"][0]["band_seq"] == 1
+    types = catalogue.column_types(catalogue.load(site))
+    fields = _numeric_fields(d, types)
+    assert {("resale_levels", "comparable_k"), ("walk_to_mrt", "walk_metres")} <= {
+        (t, f) for t, f, _ in fields}
+    bad = [(t, f, v) for t, f, v in fields
+           if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)))]
+    assert bad == []
+    assert d["projects"][0]["flat_types"][0]["est_wait_months"] == "49/54"   # text stays text
+
+
+def test_value_in_an_int_column_that_is_not_a_whole_number_stops_the_build(site):
+    path = site / "data/processed/derived" / R / "walk_to_mrt.csv"
+    head, rows = read_csv(path)
+    write_csv(path, head, [{**r, "walk_minutes": "5.5"} for r in rows])
+    with pytest.raises(build_site.BuildError, match=r"walk_to_mrt.walk_minutes: '5.5' is declared int"):
+        build(site)
+
+
+def test_numeric_fact_on_a_column_with_no_numeric_type_stops_the_build(site):
+    path = site / "config" / "panel_facts.csv"
+    head, rows = read_csv(path)
+    write_csv(path, head, [{**r, "format": "int"} if r["fact_id"] == "project_name" else r
+                           for r in rows])
+    with pytest.raises(build_site.BuildError,
+                       match=r"numeric format.*project_name: projects.project_name \("):
+        build(site)
+
+
+def test_column_types_are_declared_once():
+    cat = catalogue.load(REPO)
+    types = catalogue.column_types(cat)
+    assert types[("resale_levels", "comparable_k")] == "int"           # the table's own types
+    assert types[("hdb_resale_comparables", "comparable_remaining_lease_years")] == "int"  # slot
+    tables = {"resale_levels": {**cat.tables["resale_levels"], "types": {"flat_type": "int"}}}
+    slot_types, _ = catalogue._slot_field_types(cat.slots)
+    problems = catalogue._check_table_types("resale_levels", tables["resale_levels"],
+                                            {"int", "text"}, slot_types)
+    assert any("declare a type once" in p for p in problems)
+
+
 @pytest.mark.parametrize("drop", ["walk_to_mrt.walk_minutes", "flat_types.price_max",
                                   "resale_levels.median", "releases.rates_status",
                                   "reference.grant_tiers", "application_rates.rate"])
@@ -229,6 +296,123 @@ def test_median_rows_are_never_written_and_pools_name_projects(site):
     assert d["rate_pools"][0]["flat_types"] == ["4-room"]          # the units_match_supply pool
 
 
+# ---------------------------------------------------------------- panel gap G3: one rates date
+
+def _add_rates_snapshot(root, as_at, final):
+    """Another rates snapshot in the processed and interim tables, copying the fixture's rows."""
+    proc = root / "data/processed" / R / "application_rates.csv"
+    head, rows = read_csv(proc)
+    write_csv(proc, head, rows + [{**r, "as_at": as_at, "final": final}
+                                  for r in rows if r["as_at"] == f"{R}-12"])
+    inter = root / "data/interim" / R / "application_rates.csv"
+    head, rows = read_csv(inter)
+    write_csv(inter, head, rows + [{**r, "as_at": as_at} for r in rows if r["as_at"] == f"{R}-12"])
+
+
+def _set(root, rel, **values):
+    path = root / rel
+    head, rows = read_csv(path)
+    write_csv(path, head, [{**r, **values} for r in rows])
+
+
+def _launched(root):
+    write_status(root / "config" / "releases" / R / "status.csv",
+                 [("launched", f"{R}-05", "press_release", "")])
+    _set(root, f"data/processed/{R}/releases.csv", state="launched", rates_status="provisional")
+    _set(root, f"data/processed/{R}/application_rates.csv", final="false")
+
+
+def test_closed_release_writes_only_its_final_rates(site):
+    _add_rates_snapshot(site, f"{R}-08", "false")                    # an earlier provisional
+    assert build(site) == 0
+    d = doc(site)
+    assert {r["as_at"] for r in d["application_rates"]} == {f"{R}-12"}
+    assert all(r["final"] is True for r in d["application_rates"])
+    assert {r["as_at"] for r in d["rate_pools"]} == {f"{R}-12"}
+    assert len(d["application_rates"]) == 2
+    # the processed table keeps both snapshots
+    rows = read_csv(site / "data/processed" / R / "application_rates.csv")[1]
+    assert {r["as_at"] for r in rows} == {f"{R}-08", f"{R}-12"}
+
+
+def test_launched_release_writes_only_its_newest_rates(site):
+    _launched(site)
+    _add_rates_snapshot(site, f"{R}-08", "false")
+    assert build(site) == 0
+    d = doc(site)
+    assert {r["as_at"] for r in d["application_rates"]} == {f"{R}-12"}
+    assert all(r["final"] is False for r in d["application_rates"])
+
+
+def test_launched_release_with_no_rates_yet_builds(site):
+    _launched(site)
+    path = site / "data/processed" / R / "application_rates.csv"
+    write_csv(path, read_csv(path)[0], [])
+    assert build(site) == 0
+    assert doc(site)["application_rates"] == [] and doc(site)["rate_pools"] == []
+
+
+def test_launched_release_whose_newest_rates_are_final_stops_the_build(site):
+    _launched(site)
+    _set(site, f"data/processed/{R}/application_rates.csv", final="true")
+    with pytest.raises(build_site.BuildError, match="launched, but a rates row is final"):
+        build(site)
+
+
+def test_closed_release_with_no_final_rates_stops_the_build(site):
+    _set(site, f"data/processed/{R}/application_rates.csv", final="false")
+    with pytest.raises(build_site.BuildError, match="closed, but no final application rates"):
+        build(site)
+
+
+def test_rates_logged_unpublished_stop_the_build(site):
+    _set(site, f"data/processed/{R}/releases.csv", rates_status="unpublished")
+    with pytest.raises(build_site.BuildError, match="logged as unpublished.*no rule for this case"):
+        build(site)
+
+
+def test_rates_check():
+    one = {"as_at": "2099-01-12", "final": True}
+    pool = {"as_at": "2099-01-12"}
+    assert build_site.rates_gaps({"application_rates": [one], "rate_pools": [pool]}, "closed") == []
+    two = {"application_rates": [one, {**one, "as_at": "2099-01-08"}], "rate_pools": [pool]}
+    assert any("2 as-at dates" in g for g in build_site.rates_gaps(two, "closed"))
+    assert build_site.rates_gaps({"application_rates": [{**one, "final": False}],
+                                  "rate_pools": [pool]}, "closed") == [
+        "closed, but not every rates row is final"]
+    assert build_site.rates_gaps({"application_rates": [], "rate_pools": []}, "launched") == []
+    assert build_site.rates_gaps({"application_rates": [], "rate_pools": []}, "closed") != []
+
+
+# ---------------------------------------------------------------- panel gap G2: stated reasons
+
+def test_resale_row_with_a_reason_and_no_figures_builds(site):
+    assert build(site) == 0
+    beta = doc(site)["projects"][1]["resale_levels"][0]
+    assert beta["blank_reason"] == "No resale flats in Beta" and beta["comparable_k"] == 0
+
+
+@pytest.mark.parametrize("values, problem", [
+    ({"tier": "reference", "ref_n": "4", "ref_median": "500000", "ref_median_lease_years": "80"},
+     "tier 'reference', expected none"),
+    ({"comparable_k": "2", "comparable_min": "500000", "comparable_max": "520000"},
+     "comparable_k 2, expected 0"),
+    ({"median": "600000"}, "figures ['median'] would be hidden")])
+def test_resale_reason_can_never_hide_figures(site, values, problem):
+    path = site / "data/processed/derived" / R / "resale_levels.csv"
+    head, rows = read_csv(path)
+    write_csv(path, head, [{**r, **values} if r["blank_reason"] else r for r in rows])
+    with pytest.raises(build_site.BuildError, match=re.escape(problem)):
+        build(site)
+
+
+def test_resale_reason_check_allows_a_cca_row():
+    # CCA rows have no resale flat type: tier and comparable_k blank, the reason stated
+    cca = {"flat_type": "Community Care Apartment", "tier": None, "comparable_k": None,
+           "blank_reason": "CCAs have no resale market"}
+    assert build_site.resale_reason_gaps({"projects": [{"project_id": "x", "resale_levels": [cca]}]}) == []
+
+
 def test_rate_pool_with_a_project_not_in_the_roster_fails(site):
     write_csv(site / "data/interim" / R / "application_rates.csv",
               ["as_at", "section", "town", "flat_type_printed", "project_names", "is_median"],
@@ -274,8 +458,7 @@ def test_wording_covers_every_fact_and_ui_text(site):
     wording = site_file(site, "wording.json")
     facts = catalogue.load(site).panel_facts
     assert set(wording) == {f["fact_id"] for f in facts}
-    assert wording["subsidy_recovery"]["wording"] == {"per_project": "{pct}% subsidy recovery",
-                                                      "none": "No subsidy recovery"}
+    assert wording["subsidy_recovery"]["wording"] == {"per_project": "{pct}%", "none": "None"}
     assert wording["project_name"] == {"label": "Project", "wording": None}
     assert wording["tiles_unavailable"]["wording"] == "Street map unavailable right now."
 

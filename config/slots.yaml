@@ -521,11 +521,16 @@ tables:
   # derived tables. source_ref names the snapshot each row was computed from (resale CSV,
   # MRT exits file, OSM snapshot), so a frozen release rebuilds from the same inputs
   # (block 5, user 2026-11-06).
-  resale_levels:    {group: derived, key: [project_id, flat_type], columns: [project_id, flat_type, resale_town, resale_flat_type, tier, window_start, window_end, n, median, q1, q3, min, max, comparable_k, comparable_min, comparable_max, ref_n, ref_median, ref_median_lease_years, blank_reason, note, source_ref]}
+  # types: the column types of computed figures no slot schema declares (a column a slot
+  # declares takes the slot's type; declare each once). build_site converts the site data by
+  # these types, never by a panel fact's display format (panel gap G1, 2026-11-29).
+  resale_levels:    {group: derived, key: [project_id, flat_type], columns: [project_id, flat_type, resale_town, resale_flat_type, tier, window_start, window_end, n, median, q1, q3, min, max, comparable_k, comparable_min, comparable_max, ref_n, ref_median, ref_median_lease_years, blank_reason, note, source_ref],
+                     types: {n: int, median: int, q1: int, q3: int, min: int, max: int, comparable_k: int, comparable_min: int, comparable_max: int, ref_n: int, ref_median: int, ref_median_lease_years: int}}
   # start_point_basis: osm_outline_centroid_v3 | osm_outline_inside_point_v3 (rule v3) |
   # manual (how the site point was found); start_gap_m: the straight line from the start to
   # the walking network.
-  walk_to_mrt:      {group: derived, key: [project_id], columns: [project_id, station_name, exit_code, walk_minutes, walk_metres, start_point, start_point_basis, start_gap_m, route_source, source_ref]}
+  walk_to_mrt:      {group: derived, key: [project_id], columns: [project_id, station_name, exit_code, walk_minutes, walk_metres, start_point, start_point_basis, start_gap_m, route_source, source_ref],
+                     types: {walk_minutes: int, walk_metres: int, start_gap_m: int}}
   site_outlines:    {group: derived, key: [project_id], columns: [project_id, outline, outline_method, osm_id, source_ref]}
   # site tables (block 6): built by build-site for the page only, never written as CSVs.
   # walk_routes: walk_to_mrt's route from data/interim/<release>/walk_to_mrt_detail.csv, split

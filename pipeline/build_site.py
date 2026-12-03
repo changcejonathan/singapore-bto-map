@@ -35,6 +35,13 @@ straight start leg, its route over the OSM walking network and its straight end 
 unless the route starts at the site point and ends at the stated exit; rate_pools resolves run's checked project_names
 to project_ids and maps the row's printed flat type through the units_match_supply pools.
 MEDIAN rate rows are never written (plan, Decisions > Front end).
+
+Rates (site_rates, user 2026-11-29): only the rows the panel shows are written, a closed
+release's final rows or a launched release's newest as-at date; earlier snapshots stay in the
+processed and frozen tables. rates_gaps checks the result (one as-at date; closed: every row
+final; launched: none); rates logged as unpublished stop the build. Numbers are converted by
+their column's declared type (catalogue.column_types), never by a fact's display format;
+resale_reason_gaps checks no resale row with a blank_reason carries figures.
 """
 import json
 import re
@@ -82,13 +89,41 @@ def facts_for(facts, st):
     return out
 
 
-def formats(facts):
-    """{(table, field): format}."""
-    return {(f["source_table"], fld): f["format"] for f in facts
-            for fld in catalogue._split(f["source_field"])}
+class Formats(dict):
+    """{(table, field): display format} from panel_facts.csv, carrying the declared column
+    types (catalogue.column_types) that values are converted by."""
+    types = {}
 
 
-def value(v, fmt):
+def formats(facts, cat=None):
+    """{(table, field): format}, with `.types` the declared column types (panel gap G1,
+    2026-11-29: a number is converted by its column's declared type in slots.yaml, never by
+    the display format of whichever fact names the field last)."""
+    out = Formats({(f["source_table"], fld): f["format"] for f in facts
+                   for fld in catalogue._split(f["source_field"])})
+    out.types = catalogue.column_types(cat) if cat is not None else {}
+    return out
+
+
+def format_type_gaps(facts, types):
+    """['fact_id: table.field (type)', ...] for each fact of one field whose display format is
+    numeric but whose column is not declared int or decimal: the page would get text where it
+    formats a number. (A fact of several fields may mix a label field with figures, e.g.
+    walk_map_label or grant_tiers, so only single-field facts are held to this.)"""
+    gaps = []
+    for f in facts:
+        fields = catalogue._split(f["source_field"])
+        if f["format"] in NUMERIC and len(fields) == 1:
+            t = types.get((f["source_table"], fields[0]))
+            if t not in catalogue.NUMERIC_TYPES:
+                gaps.append(f"{f['fact_id']}: {f['source_table']}.{fields[0]} ({t or 'no type'})")
+    return gaps
+
+
+def value(v, fmt, typ=None, where=""):
+    """A site value: blank -> null; true/false -> bool; a polygon or line fact's JSON parsed;
+    an int or decimal column converted by its declared type, failing on a value that isn't
+    one; anything else text, as stored."""
     if v is None or v == "":
         return None
     if not isinstance(v, str):
@@ -97,16 +132,21 @@ def value(v, fmt):
         return v == "true"
     if fmt in ("polygon", "line") and v[:1] in "{[":   # a fact's name field stays text
         return json.loads(v)
-    if fmt in NUMERIC:
-        if INT.fullmatch(v):
-            return int(v)
-        if DEC.fullmatch(v):
-            return float(v)
+    if typ == "int":
+        if not INT.fullmatch(v):
+            raise BuildError(f"{where}: {v!r} is declared int in slots.yaml but isn't a whole number")
+        return int(v)
+    if typ == "decimal":
+        if not (INT.fullmatch(v) or DEC.fullmatch(v)):
+            raise BuildError(f"{where}: {v!r} is declared decimal in slots.yaml but isn't a number")
+        return float(v) if DEC.fullmatch(v) else int(v)
     return v
 
 
 def pick(row, table, fields, keys, fmts):
-    return {f: value(row.get(f, ""), fmts.get((table, f))) for f in keys + fields}
+    types = getattr(fmts, "types", {})
+    return {f: value(row.get(f, ""), fmts.get((table, f)), types.get((table, f)), f"{table}.{f}")
+            for f in keys + fields}
 
 
 def toggle_releases(root, settings):
@@ -229,6 +269,73 @@ def rate_pool_rows(root, release, rates, names, pools):
     return out
 
 
+def site_rates(release, st, rates_status, rows):
+    """The application_rates rows the panel shows (panel gap G3, user 2026-11-29): a closed
+    release's final rows, a launched release's newest as-at date. Earlier snapshots stay in the
+    processed and frozen tables; they leave the site data only. MEDIAN rows are never written.
+    Rates logged as unpublished stop the build: no release has had them, so how the page shows
+    that case is decided when it first happens."""
+    if rates_status == "unpublished":
+        raise BuildError(f"{release}: application rates are logged as unpublished "
+                         f"(missing_slots.csv). The site build has no rule for this case yet: "
+                         f"decide how the panel shows it before building")
+    rows = [r for r in rows if r["is_median"] != "true"]
+    if not rows:
+        return []
+    if st == "closed":
+        final = [r for r in rows if r["final"] == "true"]
+        if not final:
+            raise BuildError(f"{release}: closed, but no final application rates were read "
+                             f"(rates_status {rates_status or 'blank'})")
+        return final
+    newest = max(r["as_at"] for r in rows)
+    return [r for r in rows if r["as_at"] == newest]
+
+
+def rates_gaps(doc, st):
+    """Problems with the rates in a release's site data: it must hold exactly one as-at date
+    (a launched release may have none yet: rates aren't required at launched); closed means
+    every row is final, launched means no row is."""
+    rows = doc.get("application_rates") or []
+    dates = sorted({r["as_at"] for r in rows})
+    problems = []
+    if len(dates) != 1 and not (st == "launched" and not dates):
+        problems.append(f"{len(dates)} as-at dates for rates, expected 1: {dates}")
+    if st == "closed" and any(r.get("final") is not True for r in rows):
+        problems.append("closed, but not every rates row is final")
+    if st == "launched" and any(r.get("final") is True for r in rows):
+        problems.append("launched, but a rates row is final")
+    pool_dates = sorted({r["as_at"] for r in doc.get("rate_pools") or []})
+    if pool_dates != dates:
+        problems.append(f"rate_pools as-at dates {pool_dates} differ from the rates' {dates}")
+    return problems
+
+
+RESALE_FIGURES = ("n", "median", "q1", "q3", "min", "max", "comparable_min", "comparable_max",
+                  "ref_n", "ref_median", "ref_median_lease_years")
+
+
+def resale_reason_gaps(doc):
+    """['project_id flat_type: ...'] for each resale_levels row with a blank_reason that also
+    carries figures (panel gap G2, user 2026-11-29): the panel shows only the reason, so a
+    reason must never hide figures. Tier none with comparable_k 0, or (CCA rows, which have no
+    resale flat type) tier and comparable_k blank; every level figure blank."""
+    gaps = []
+    for p in doc.get("projects", []):
+        for r in p.get("resale_levels") or []:
+            if r.get("blank_reason") in (None, ""):
+                continue
+            where = f"{p['project_id']} {r.get('flat_type')}"
+            if r.get("tier") not in ("none", None):
+                gaps.append(f"{where}: tier {r.get('tier')!r}, expected none")
+            if r.get("comparable_k") not in (0, None):
+                gaps.append(f"{where}: comparable_k {r.get('comparable_k')!r}, expected 0")
+            shown = [f for f in RESALE_FIGURES if r.get(f) is not None]
+            if shown:
+                gaps.append(f"{where}: figures {shown} would be hidden by the reason")
+    return gaps
+
+
 def rate_pools_config(cat):
     for rule in cat.slots["application_rates"]["validation"]:
         if rule.get("rule") == "units_match_supply":
@@ -299,7 +406,7 @@ def check_income_ceiling_basis(registry_row):
 
 def preview_json(root, release, cat):
     want = facts_for(cat.panel_facts, "preview")
-    fmts = formats(cat.panel_facts)
+    fmts = formats(cat.panel_facts, cat)
     rows = _table(root, release, "preview", "release")
     keys = [k for k in cat.tables["preview"]["key"] if k != "release"]
     return {"release": release,
@@ -313,7 +420,7 @@ def release_json(root, release, st, cat, inputs):
     if st == "preview":
         return preview_json(root, release, cat)
     want = facts_for(cat.panel_facts, st)
-    fmts = formats(cat.panel_facts)
+    fmts = formats(cat.panel_facts, cat)
     tables = cat.tables
     keys = lambda t, drop=("project_id", "release"): [k for k in tables[t]["key"] if k not in drop]
 
@@ -363,11 +470,12 @@ def release_json(root, release, st, cat, inputs):
            "releases": pick(releases[0], "releases", want.get("releases", []), ["release"], fmts),
            "projects": out_projects}
     path = root / "data" / "processed" / release / "application_rates.csv"
-    rates = read_csv(path)[1] if path.exists() else []
+    rates = site_rates(release, st, releases[0]["rates_status"],
+                       read_csv(path)[1] if path.exists() else [])
     if "application_rates" in want:
         out["application_rates"] = [pick(r, "application_rates", want["application_rates"],
                                          keys("application_rates", ("release",)), fmts)
-                                    for r in rates if r["is_median"] != "true"]
+                                    for r in rates]
     if "dataset_credits" in want:
         out["dataset_credits"] = [pick(r, "dataset_credits", want["dataset_credits"], [], fmts)
                                   for r in dataset_credit_rows(root, release, cat.settings,
@@ -506,7 +614,7 @@ def wording_json(facts):
 
 def site_docs_for(root, cat, settings, inputs):
     """The site-wide tables, picked to their registered fields."""
-    fmts = formats(cat.panel_facts)
+    fmts = formats(cat.panel_facts, cat)
     fields = {}
     for f in cat.panel_facts:
         if f["source_table"] in SITE_WIDE:
@@ -536,6 +644,10 @@ def build(root, say=print, smoke=True, publish=False, live_tiles=True):
     if publish and unapproved:
         raise BuildError(f"--publish: {len(unapproved)} panel_facts rows not approved; nothing "
                          f"written: {', '.join(unapproved)}")
+    gaps = format_type_gaps(cat.panel_facts, catalogue.column_types(cat))
+    if gaps:
+        raise BuildError(f"panel facts with a numeric format whose column slots.yaml doesn't "
+                         f"declare int or decimal: {gaps}")
     settings = load_settings(root)
     built, skipped, docs = [], [], {}
     toggle = toggle_releases(root, settings)
@@ -562,6 +674,14 @@ def build(root, say=print, smoke=True, publish=False, live_tiles=True):
         if gaps:
             raise BuildError(f"{release}: data values with no wording row in panel_facts.csv: "
                              f"{gaps}")
+        if st != "preview":
+            gaps = rates_gaps(doc, st)
+            if gaps:
+                raise BuildError(f"{release}: application rates in the site data: {gaps}")
+            gaps = resale_reason_gaps(doc)
+            if gaps:
+                raise BuildError(f"{release}: resale rows with a blank_reason that carry "
+                                 f"figures: {gaps}")
         docs[release] = doc
         # the toggle's own fields (label from launch date, run's releases table), not panel facts
         label = _table(root, release, "releases", "release")[0]["label"]
