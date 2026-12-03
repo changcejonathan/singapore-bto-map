@@ -694,5 +694,6 @@ def test_stage_walks_over_the_osm_network(v3_repo, monkeypatch):
         assert r["start_leg"]["coordinates"] == route[:2]
         assert r["network_route"]["coordinates"] == route[1:-1]
         assert r["end_leg"]["coordinates"][-1] == exits_[(w["station_name"], w["exit_code"])]
-        assert (w["walk_minutes"], w["walk_metres"]) == (str(rows[pid]["walk_minutes"]),
-                                                         str(rows[pid]["walk_metres"]))
+        # numbers, by walk_to_mrt's declared column types (panel gap G1, 2026-11-29)
+        assert (w["walk_minutes"], w["walk_metres"]) == (int(rows[pid]["walk_minutes"]),
+                                                         int(rows[pid]["walk_metres"]))

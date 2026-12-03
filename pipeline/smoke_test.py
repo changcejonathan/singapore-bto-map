@@ -3,7 +3,10 @@
 Serves web/ over HTTP and drives the installed Chrome headlessly with Playwright. Checks:
   1. Every release in data/releases.json: no console errors; one marker, one outline and one list
      entry per project; a panel opens for every project, names it, and shows no empty-looking
-     value ("null", "undefined", "NaN", an empty cell).
+     value ("null", "undefined", "NaN", an empty cell); each resale card with a stated reason
+     shows the reason and not "Too few recent sales" (panel gap G2), and each with tier
+     reference or none and k >= 1 shows the comparable-sales sentence (G1); each rates line
+     reads the state's label (Final when closed) and the release's one as-at date (G3).
   2. The toggle: switching releases leaves the map's extent unchanged.
   3. A #<project_id> hash opens that project's panel in its release.
   4. Keyboard: arrow keys move through the list, Enter opens a panel with focus in it, Escape
@@ -11,6 +14,9 @@ Serves web/ over HTTP and drives the installed Chrome headlessly with Playwright
   5. The flat-type filter hides list entries that don't offer the type.
   6. The dummy preview (tests/fixtures/web/preview_root, never in web/data): listed, no markers,
      every entry badged preliminary, panel opens.
+  6b. The dummy launched release (the newest launched or closed release's data under ID
+     9998-01, its rates marked provisional; never in web/data): every panel opens and its rates
+     line reads Provisional with the one as-at date.
   7. Live OneMap tiles, click-to-load: no OneMap request on the island view, nor once zoomed
      into a project before "Show street map" is pressed (the button and the privacy line shown,
      the attribution not); the button shows as soon as a project is selected from the list,
@@ -133,6 +139,68 @@ def say_wording(web, fact_id):
     return _wording(web)[fact_id]["wording"]
 
 
+def say_label(web, fact_id):
+    return _wording(web)[fact_id]["label"]
+
+
+def _fill(text, **values):
+    return re.sub(r"\{([a-z_][a-z0-9_]*)\}", lambda m: str(values[m.group(1)]), text)
+
+
+def _money(v):
+    return f"${v:,}"
+
+
+def day_name(ymd):
+    """The page's dayName: '11 Nov 2026'."""
+    from datetime import date
+    d = date.fromisoformat(ymd[:10])
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
+def resale_expectations(web, row):
+    """(text the resale card must show, text it must not) for one resale_levels row: a stated
+    reason alone (panel gap G2), or the comparable-sales sentence where k >= 1 (G1)."""
+    too_few = say_wording(web, "resale_too_few").split("{")[0]
+    if row.get("blank_reason"):
+        return [row["blank_reason"]], [too_few]
+    k = row.get("comparable_k")
+    if row.get("tier") in ("reference", "none") and isinstance(k, int) and k >= 1:
+        w = say_wording(web, "resale_comparable_sales")
+        if k == 1:
+            return [_fill(w["one"], min=_money(row["comparable_min"]))], []
+        return [_fill(w["many"], k=f"{k:,}", min=_money(row["comparable_min"]),
+                      max=_money(row["comparable_max"]))], []
+    return [], []
+
+
+def rates_line(web, doc, state):
+    """The rates line the panel must show: the state's badge and the one as-at date (G3)."""
+    dates = sorted({r["as_at"] for r in doc.get("application_rates") or []})
+    badge = say_label(web, "rates_final_label" if state == "closed" else "rates_provisional_label")
+    if len(dates) != 1:
+        return None
+    return f"{badge} {say_label(web, 'application_rate_as_at')}: {day_name(dates[0])}"
+
+
+DUMMY_LAUNCHED = "9998-01"
+
+
+def launched_fixture(doc, launch_date):
+    """A dummy launched release for the smoke test only (never written to web/data): a closed
+    release's site data under another release ID, its rates marked provisional, so the panel's
+    Provisional label is exercised before a real launched release exists. It keeps the source
+    release's launch date, which the panel's "Applications opened" line shows."""
+    release = doc["release"]
+    d = json.loads(json.dumps(doc).replace(f'"{release}_', f'"{DUMMY_LAUNCHED}_'))
+    d["release"] = DUMMY_LAUNCHED
+    d["releases"] = {**d["releases"], "release": DUMMY_LAUNCHED, "rates_status": "provisional"}
+    d["application_rates"] = [{**r, "final": False} for r in d.get("application_rates") or []]
+    entry = {"release": DUMMY_LAUNCHED, "label": "Dummy launched release (test fixture)",
+             "state": "launched", "launch_date": launch_date}
+    return d, entry
+
+
 def preview_fixture(root):
     from pipeline import build_site, catalogue
     doc = build_site.preview_json(root / PREVIEW_ROOT, PREVIEW_RELEASE, catalogue.load(root))
@@ -154,6 +222,10 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
             for r in meta["releases"]}
     launched = [r["release"] for r in meta["releases"] if r["state"] != "preview"]
     preview_doc, preview_entry = preview_fixture(root)
+    states = {r["release"]: r["state"] for r in meta["releases"]}
+    launch_dates = {r["release"]: r.get("launch_date") or "" for r in meta["releases"]}
+    dummy_doc, dummy_entry = (launched_fixture(docs[launched[0]], launch_dates[launched[0]])
+                              if launched else (None, None))
     failures, warnings = [], []
 
     def check(ok, what, live=False):
@@ -177,7 +249,7 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
 
-        def open_page(url, block_tiles=False, with_preview=False, mobile=False):
+        def open_page(url, block_tiles=False, with_preview=False, mobile=False, with_launched=False):
             if mobile:
                 context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True,
                                               has_touch=True, device_scale_factor=2)
@@ -191,6 +263,12 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
                     status=200, content_type="application/json", body=body))
                 context.route(f"**/data/{PREVIEW_RELEASE}.json", lambda route: route.fulfill(
                     status=200, content_type="application/json", body=json.dumps(preview_doc)))
+            if with_launched:
+                body = json.dumps({**meta, "releases": meta["releases"] + [dummy_entry]})
+                context.route("**/data/releases.json", lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=body))
+                context.route(f"**/data/{DUMMY_LAUNCHED}.json", lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=json.dumps(dummy_doc)))
             context.add_init_script(TILE_LOG)
             page = context.new_page()
             errors, onemap = [], []
@@ -206,7 +284,46 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
             page.locator(f"input[name=exercise][value='{release}']").check()
             page.wait_for_function(
                 "n => document.querySelectorAll('#project-list li').length === n",
-                arg=len(docs[release]["projects"]) if release in docs else len(preview_doc["preview"]))
+                arg=len(docs[release]["projects"]) if release in docs
+                else len(dummy_doc["projects"]) if release == DUMMY_LAUNCHED
+                else len(preview_doc["preview"]))
+
+        def norm(s):
+            return " ".join((s or "").split())
+
+        def resale_bad(page, p):
+            """Resale pairs, one per flat type's block: a stated reason alone (G2); the
+            comparable-sales sentence where k >= 1 (G1)."""
+            pairs = page.locator("#panel-body .resale-pair")
+            rows = p.get("resale_levels") or []
+            if pairs.count() != len(rows):
+                return [f"{p['project_id']}: {pairs.count()} resale pairs for {len(rows)} rows"], 0
+            bad, checked = [], 0
+            for r in rows:
+                want, never = resale_expectations(web, r)
+                if not want and not never:
+                    continue
+                checked += 1
+                pair = page.locator(f"#panel-body .resale-pair[data-flat='{r['flat_type']}']")
+                if pair.count() != 1:
+                    bad.append(f"{p['project_id']} {r['flat_type']}: {pair.count()} resale pairs")
+                    continue
+                text = norm(pair.text_content())
+                bad += [f"{p['project_id']} {r['flat_type']}: no {w!r}" for w in want if norm(w) not in text]
+                bad += [f"{p['project_id']} {r['flat_type']}: shows {w!r}" for w in never if norm(w) in text]
+            return bad, checked
+
+        def rates_bad(page, doc, p, state):
+            """The rates line: the state's label and the one as-at date (G3). Each flat type's
+            block with rates carries it (flat type first, 2026-12-03), so every copy must read
+            the same, one per type a rate pool covers."""
+            got = [norm(t) for t in page.locator(
+                "#panel-body p:has(.badge.final), #panel-body p:has(.badge.provisional)").all_text_contents()]
+            pools = [r for r in doc.get("rate_pools") or [] if p["project_id"] in r["project_ids"]]
+            types = {f["flat_type"] for f in p["flat_types"]} | {r["flat_type"] for r in p.get("resale_levels") or []}
+            covered = {t for r in pools for t in r["flat_types"]} & types
+            want = [rates_line(web, doc, state)] * len(covered)
+            return [] if got == want else [f"{p['project_id']}: {got} (expected {want})"]
 
         def panel_ok(page, name):
             page.wait_for_selector("#panel:not([hidden])")
@@ -243,18 +360,28 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
             big = page.evaluate("""() => [...document.querySelectorAll('path.outline')]
                 .filter(p => { const b = p.getBBox(); return b.width > 60 || b.height > 60; }).length""")
             check(big == 0, f"{release}: every outline drawn at site size ({big} too large)")
+            resale_problems, resale_checked, rate_problems = [], 0, []
             for p in projects:
                 pid, name = p["project_id"], p["projects"]["project_name"]
                 page.locator(f"#project-list button[data-id='{pid}']").click()
                 ok, text = panel_ok(page, name)
                 bad = EMPTY.findall(text)
                 check(ok, f"{release}: panel for {name}{' ' + str(bad) if bad else ''}")
+                b, n_checked = resale_bad(page, p)
+                resale_problems += b
+                resale_checked += n_checked
+                rate_problems += rates_bad(page, docs[release], p, states[release])
                 walk = page.locator("text.walk-label")
                 minutes = p["walk_to_mrt"]["walk_minutes"]
                 check(walk.count() == 1 and f" {minutes} min" in f" {walk.text_content()}",
                       f"{release}: walk time on the map for {name} ({walk.text_content() if walk.count() else 'none'})")
                 page.keyboard.press("Escape")
                 page.wait_for_selector("#panel[hidden]", state="attached")
+            check(not resale_problems, f"{release}: resale cards show a stated reason alone and the "
+                                       f"comparable sales where k >= 1 ({resale_checked} rows) {resale_problems or ''}")
+            line = rates_line(web, docs[release], states[release])
+            check(not rate_problems and (line is not None or states[release] == "launched"),
+                  f"{release}: every panel's rates line reads \"{line}\" {rate_problems or ''}")
         check(not errors, f"releases: no console errors {errors or ''}")
 
         # 3. Hash opens a project in a non-default release.
@@ -309,6 +436,44 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
         page.keyboard.press("Escape")
         page.wait_for_selector("#panel[hidden]", state="attached")
 
+        # 4c. Previous / Next in list order, Back returns to the previous project, the exercise
+        # sheet holds the policy tables, and the exercise table lists every Annex A row
+        # (redesign 2026-12-03).
+        projects = docs[launched[0]]["projects"]
+        ids = [p["project_id"] for p in projects]
+        page.locator(f"#project-list button[data-id='{ids[0]}']").click()
+        page.wait_for_selector("#panel:not([hidden])")
+        first_prev_off = page.locator("#prev").is_disabled()
+        page.locator("#next").click()
+        page.wait_for_function("id => location.hash === '#' + id", arg=ids[1])
+        moved = projects[1]["projects"]["project_name"] in page.locator("#panel-body").inner_text()
+        page.go_back()
+        page.wait_for_function("id => location.hash === '#' + id", arg=ids[0])
+        back = projects[0]["projects"]["project_name"] in page.locator("#panel-body").inner_text()
+        check(first_prev_off and moved and back,
+              "previous / next: first project has no previous, Next opens the second, Back returns")
+        page.locator("#panel-body [data-open-sheet]").click()
+        page.wait_for_selector("#sheet:not([hidden])")
+        sheet_tables = page.locator("#sheet-body table").count()
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#sheet[hidden]", state="attached")
+        check(sheet_tables > 0 and page.locator("#panel").is_visible(),
+              f"exercise sheet: {sheet_tables} policy tables; Escape returns to the project")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#panel[hidden]", state="attached")
+        page.locator("#view-switch button[data-view='table']").click()
+        want_rows = sum(len(p["flat_types"]) for p in projects)
+        got_rows = page.locator("#table-view tbody tr[data-flat]").count()
+        empty = page.locator("#table-view td:empty, #table-view th:empty").count()
+        page.locator(f"#table-view .table-project[data-id='{ids[-1]}']").click()
+        page.wait_for_selector("#panel:not([hidden])")
+        opened = projects[-1]["projects"]["project_name"] in page.locator("#panel-body").inner_text()
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#panel[hidden]", state="attached")
+        page.locator("#view-switch button[data-view='list']").click()
+        check(got_rows == want_rows and empty == 0 and opened,
+              f"exercise table: {got_rows} rows for {want_rows} Annex A rows, no empty cells, a project opens from it")
+
         # 5. Filter.
         # The least-offered flat type, so the filter has something to hide.
         projects = docs[launched[0]]["projects"]
@@ -346,6 +511,25 @@ def run(root, say=print, live_tiles_fail=True, live_tiles=True, base_url=None):
             page.keyboard.press("Escape")
         check(not errors, f"preview: no console errors {errors or ''}")
         page.context.close()
+
+        # 6b. Dummy launched release (a closed release's data, rates provisional; never in
+        # web/data): every panel's rates line reads Provisional with the one as-at date (G3).
+        if dummy_doc is not None:
+            page, errors, _ = open_page(f"{base}/index.html", with_launched=True)
+            choose(page, DUMMY_LAUNCHED)
+            problems = []
+            for p in dummy_doc["projects"]:
+                page.locator(f"#project-list button[data-id='{p['project_id']}']").click()
+                ok, text = panel_ok(page, p["projects"]["project_name"])
+                if not ok:
+                    problems.append(f"{p['project_id']}: panel")
+                problems += rates_bad(page, dummy_doc, p, "launched")
+                page.keyboard.press("Escape")
+                page.wait_for_selector("#panel[hidden]", state="attached")
+            check(not problems, f"dummy launched: every panel's rates line reads "
+                                f"\"{rates_line(web, dummy_doc, 'launched')}\" {problems or ''}")
+            check(not errors, f"dummy launched: no console errors {errors or ''}")
+            page.context.close()
 
         def show_street_map(page):
             page.wait_for_selector("#street-map:not([hidden])")

@@ -7,29 +7,70 @@
 <!-- No favicon: an empty icon stops the browser requesting /favicon.ico, which is outside the
      Pages subpath and 404s (user, 2026-11-29). -->
 <link rel="icon" href="data:,">
+<link rel="preload" href="vendor/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <!-- Every visible word comes from data/wording.json (config/panel_facts.csv); elements marked
      data-w are filled from it on load. The page reads only the static JSON in data/ and, once
      zoomed in past 3x and only after the visitor chooses "Show street map", OneMap's Grey tiles
-     (LEARNINGS_APPLIED.md Step 6). -->
+     (LEARNINGS_APPLIED.md Step 6). Fonts are bundled in vendor/fonts (SIL OFL). -->
+<a class="skip" href="#side" data-w="skip_to_list"></a>
 <header id="header">
-  <h1 data-w="page_title"></h1>
-  <p class="sub" data-w="page_intro"></p>
+  <div class="masthead">
+    <h1 data-w="page_title"></h1>
+    <p class="sub" data-w="page_intro"></p>
+  </div>
   <div id="controls">
     <fieldset id="toggle"><legend data-w="exercise_toggle"></legend><div id="toggle-options"></div></fieldset>
     <div id="filter-box">
       <label for="flat-filter" data-w="flat_filter"></label>
-      <select id="flat-filter"></select>
+      <span class="filter-field"><span id="filter-tile" class="tile" hidden></span><select id="flat-filter"></select></span>
+    </div>
+    <div id="header-links">
       <a id="eligibility" target="_blank" rel="noopener noreferrer"></a>
+      <button id="sheet-open" type="button" class="link-button on-deck" data-w="exercise_reference_link" hidden></button>
     </div>
   </div>
 </header>
 <main id="layout">
+  <!-- The side column comes first in the source so the keyboard reaches the project list
+       before the map (critique F19); CSS places the map first on screen. -->
+  <aside id="side">
+    <section id="list-section" aria-labelledby="list-heading">
+      <div class="side-head">
+        <h2 id="list-heading" data-w="project_list_heading"></h2>
+        <div id="view-switch" class="segmented" role="group">
+          <button type="button" data-view="list" aria-pressed="true" data-w="view_list"></button>
+          <button type="button" data-view="table" aria-pressed="false" data-w="view_table"></button>
+        </div>
+      </div>
+      <p id="list-count" class="count" aria-live="polite"></p>
+      <ul id="project-list"></ul>
+      <div id="table-view" hidden></div>
+      <p class="legend-note" data-w="legend_classification"></p>
+    </section>
+    <section id="panel" hidden aria-labelledby="panel-title" tabindex="-1">
+      <div id="panel-bar">
+        <button id="prev" type="button" class="icon-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button id="next" type="button" class="icon-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+        <span id="panel-bar-name" aria-hidden="true"></span>
+        <button id="close" type="button" class="icon-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="panel-body"></div>
+    </section>
+    <section id="sheet" hidden aria-labelledby="sheet-title" tabindex="-1">
+      <div id="sheet-bar">
+        <h2 id="sheet-title" data-w="exercise_reference_link"></h2>
+        <button id="sheet-close" type="button" class="icon-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="sheet-body"></div>
+    </section>
+  </aside>
   <div id="map-wrap">
     <div id="map-box">
-      <svg id="map" role="img"></svg>
+      <svg id="map" role="group"></svg>
       <button id="reset" type="button" hidden data-w="reset_view"></button>
       <!-- Click-to-load street map: nothing contacts OneMap until the visitor presses the button
            (user, 2026-11-26). The privacy line shows beside it before they do; on narrow
@@ -48,21 +89,13 @@
     </div>
     <p id="street-map-note-below" class="street-map-note" hidden data-w="tiles_privacy"></p>
     <p class="legend"><svg class="legend-swatch" viewBox="0 0 16 12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" class="area"/></svg><span data-w="planning_areas"></span></p>
-    <p class="attrib" data-w="page_attribution"></p>
-    <p class="attrib" data-w="hosting_privacy"></p>
-    <div id="credits"></div>
+    <footer id="sources">
+      <h2 data-w="data_sources"></h2>
+      <p class="attrib" data-w="page_attribution"></p>
+      <p class="attrib" data-w="hosting_privacy"></p>
+      <div id="credits"></div>
+    </footer>
   </div>
-  <aside id="side">
-    <section id="list-section" aria-labelledby="list-heading">
-      <h2 id="list-heading" data-w="project_list_heading"></h2>
-      <ul id="project-list"></ul>
-      <p class="legend-note" data-w="legend_classification"></p>
-    </section>
-    <section id="panel" hidden aria-labelledby="panel-title" tabindex="-1">
-      <button id="close" type="button">×</button>
-      <div id="panel-body"></div>
-    </section>
-  </aside>
 </main>
 <p id="error" role="alert" hidden></p>
 <script src="vendor/d3-7.9.0.min.js"></script>

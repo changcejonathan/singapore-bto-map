@@ -130,8 +130,11 @@ def _read(root):
     problems += _check_documents(roles, settings)
     for name, slot in slots.items():
         problems += _check_slot(name, slot, slots, types, units)
+    slot_types, type_problems = _slot_field_types(slots, types)
+    problems += type_problems
     for name, table in tables.items():
         problems += _check_table(name, table)
+        problems += _check_table_types(name, table, types, slot_types)
         if table.get("group") == "curated":
             problems += _check_curated_header(root, name, table)
     problems += _check_settings(settings, slots)
@@ -324,6 +327,71 @@ def _check_table(name, table):
         problems.append(f"{where}: no key")
     problems += [f"{where}: key column {k!r} not in columns" for k in key if k not in columns]
     return problems
+
+
+# Column types (2026-11-29, panel gap G1). A table column's type is declared once: by the slot
+# schemas that hold a field of that name, or, for a column no slot declares (the derived
+# tables' computed figures), by the table's own `types:` map in slots.yaml. build_site converts
+# the site data by these types, never by a panel fact's display format.
+NUMERIC_TYPES = {"int", "decimal"}
+
+
+def _slot_field_types(slots, known=None):
+    """({field: type} declared by the slot schemas (and release_fields), problems). A field
+    name that the schemas declare numeric in one slot and non-numeric in another is a
+    problem: its type would depend on which slot is read."""
+    seen, problems = {}, []
+    for name, slot in slots.items():
+        if not isinstance(slot, dict):
+            continue
+        for part in ("schema", "release_fields"):
+            for field, spec in (slot.get(part) or {}).items():
+                t = spec.get("type") if isinstance(spec, dict) else None
+                if t is None or (known is not None and t not in known):
+                    continue                    # an unknown type is _check_field's problem
+                seen.setdefault(field, {})[name] = t
+    out = {}
+    for field, by_slot in seen.items():
+        kinds = {t in NUMERIC_TYPES for t in by_slot.values()}
+        if len(kinds) > 1:
+            problems.append(f"slots.yaml: field {field!r} is numeric in some slots and not in "
+                            f"others: {by_slot}")
+        numeric = [t for t in by_slot.values() if t in NUMERIC_TYPES]
+        out[field] = ("decimal" if "decimal" in numeric else "int") if numeric else next(iter(by_slot.values()))
+    return out, problems
+
+
+def _check_table_types(name, table, types, slot_types):
+    """A table's own `types:` may only declare its columns that no slot schema declares."""
+    own = table.get("types") if isinstance(table, dict) else None
+    if own is None:
+        return []
+    where = f"slots.yaml tables.{name}.types"
+    if not isinstance(own, dict):
+        return [f"{where}: not a mapping"]
+    problems = []
+    for col, t in own.items():
+        if col not in (table.get("columns") or []):
+            problems.append(f"{where}: {col!r} is not a column")
+        if t not in types:
+            problems.append(f"{where}: {col!r} type {t!r} not one of {sorted(types)}")
+        if col in slot_types:
+            problems.append(f"{where}: {col!r} is already declared by a slot schema "
+                            f"({slot_types[col]}): declare a type once")
+    return problems
+
+
+def column_types(cat):
+    """{(table, column): type} for every table column with a declared type (see above)."""
+    slot_types, _ = _slot_field_types(cat.slots)
+    out = {}
+    for name, table in cat.tables.items():
+        own = table.get("types") or {}
+        for col in table.get("columns") or []:
+            t = own.get(col) or slot_types.get(col)
+            if t:
+                out[(name, col)] = t
+    return out
 
 
 def _check_curated_header(root, name, table):

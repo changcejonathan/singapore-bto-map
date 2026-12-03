@@ -5,6 +5,17 @@ The tables the pipeline builds. Column lists and keys are defined in `config/slo
 `docs/slot_survey.md`. A blank value always means "not stated by any source" and is logged.
 It's never 0 and never a guess.
 
+**Column types.** Each column's type is declared once in `config/slots.yaml`: by the slot
+schemas that hold a field of that name, or, for a column no slot declares (the derived tables'
+computed figures: `resale_levels` n, median, q1, q3, min, max, comparable_k, comparable_min,
+comparable_max, ref_n, ref_median, ref_median_lease_years; `walk_to_mrt` walk_minutes,
+walk_metres, start_gap_m), by the table's own `types:` map. A field the slots declare numeric
+in one slot and not in another, or a table type that repeats a slot's, fails the catalogue
+check. `build-site` writes int and decimal columns as JSON numbers and stops on a value that
+isn't one; text columns (e.g. `est_wait_months`, floor areas) stay as printed. A panel fact of
+one field with a numeric format must sit on an int or decimal column (user, 2026-11-29, panel
+gap G1).
+
 **Project ID.** `<release>_<TOWN>_<n>`, e.g. `2026-06_BUKIT-MERAH_1`. TOWN is the press release
 town, upper-cased with spaces as hyphens. n counts projects within that town in order of first
 appearance in Annex A's supply table. The ID is assigned at preview when a preview is captured
@@ -42,6 +53,12 @@ Snapshots with the same `as_at` follow the D4 rule (user, 2026-11-06): provision
 the latest snapshot and log the others as superseded (HDB updates three times a day); final
 pages must print the same figures in every snapshot, or the run fails and asks. Different
 `as_at` dates are all kept. The raw files keep the full history.
+
+The site data holds one date only (user, 2026-11-29, panel gap G3): `build-site` writes a closed
+release's final rows, or a launched release's newest `as_at`, and the earlier dates stay in
+this table and the frozen copy. It checks each release's site data has exactly one `as_at` (a
+launched release may have none yet), every row final when closed and none when launched.
+Rates logged as unpublished stop the build until the page's handling of that case is decided.
 
 `units` is checked against `supply_pricing` (rule `units_match_supply`): summed over the
 projects the row names and its pooled flat types (`5-Room/ 3Gen` = 5-room + 3Gen; the 2-Room
@@ -276,6 +293,10 @@ row's.
 - **CCAs** are their own `flat_types` rows: flat_type `Community Care Apartment`,
   flat_type_printed `CCA (40-yr Lease)`, lease_years 40. They get no resale mapping:
   `resale_levels.blank_reason` is filled and the level is blank.
+- **A stated reason replaces the resale level** (user, 2026-11-29, panel gap G2): the panel
+  shows only `blank_reason` where it's filled. `build-site` checks such a row has tier `none`
+  (or blank, CCA), comparable_k 0 (or blank, CCA) and every level figure blank, so a reason
+  never hides figures.
 - **White flats** are an option on the base 3-, 4- and 5-room rows (decided 2026-11-06,
   replacing "own flat-type rows"): `white_option = true`, with `white_price_reduction_sgd`
   copied from Annex A's note. No price is computed and no units are split. Resale uses the base

@@ -58,3 +58,8 @@ the page is open; the page stores nothing. No OneMap data is stored or published
 ## Third-party code
 
 D3 7.9.0 is bundled in `web/vendor/` under the ISC licence (`web/vendor/d3-LICENSE.txt`).
+
+The Barlow and Barlow Semi Condensed typefaces (Jeremy Tribby) are bundled in
+`web/vendor/fonts/` (Latin subset, WOFF2, from Google Fonts) under the SIL Open Font
+License 1.1 (`web/vendor/fonts/OFL-Barlow.txt`, `OFL-BarlowSemiCondensed.txt`). The page
+loads them from the site itself; it makes no request to a font service.

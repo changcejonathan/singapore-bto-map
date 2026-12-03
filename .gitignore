@@ -244,3 +244,8 @@ tests/fixtures/policy/*.html
 tests/fixtures/*/onemap/
 # PoC: OneMap geocoding results for resale addresses (raw API output, not used by pipeline/).
 poc_pipeline/resale_blocks.csv
+# Impeccable (design skill) files stay local, never in git (user, 2026-12-03): its working
+# folder and the context files it writes and reads.
+.impeccable/
+DESIGN.md
+PRODUCT.md

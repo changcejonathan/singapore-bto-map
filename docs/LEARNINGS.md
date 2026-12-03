@@ -1214,6 +1214,99 @@ comparison." The note pattern needed literal spaces,
   - a post-deploy CI job (`live-smoke`) runs the smoke test against the deployed URL with
     OneMap blocked, after waiting until the site serves the build (Pages caches for
     max-age=600 s). No new wording.
+- **Panel gaps found in the layout inventory (2026-11-29; docs/panel_inventory.md G1–G4).**
+  Found while listing what the panel shows; none fixed yet, all raised with the user:
+  - G1: `resale_levels.comparable_k` is a string in the site JSON ("1"), and `panel.js` tests
+    `k === 1`, so the one-comparable-sale sentence never renders (Toa Payoh Hillside 2-room
+    Flexi). `k >= 2` works only by JavaScript's coercion.
+  - G2: tier-none rows with a `blank_reason` (Plantation Dew, 5 rows) show "Too few recent
+    sales..." and never the stated reason.
+  - G3: `rate_pools` keeps every `as_at`, and the panel draws every pool with the badge of the
+    first, so closed November shows "Provisional" over four undated copies of each rate table.
+  - G4: the walk REVIEW flag (start gap over 100 m) isn't in the site data.
+
+  G1 to G3 fixed on branch `panel-fixes`, one commit each (user, 2026-11-29). No frozen or
+  processed file changed: all 30 files in `data/processed/frozen/` are byte-identical after
+  the rebuild, and `run` exits 0 for February, June and November.
+  - G1 cause: `build_site.value()` converted a value by the display format of the last panel
+    fact naming its field, so a field named by a `text` fact stayed a string. Fix: convert by
+    the column types slots.yaml declares (`catalogue.column_types`), with a `types:` map added
+    for the derived tables' computed figures; a value that isn't a number in an int column
+    stops the build; a single-field fact with a numeric format must sit on a numeric column.
+    The literal "one format per field" check would have failed on six multi-field facts that
+    rightly mix a label with figures (walk_map_label, income_ceilings.category, grant_tiers
+    scheme and income bounds), so it holds single-field facts only. web/data change: these
+    are now numbers, values unchanged: resale comparable_k, comparable_min, comparable_max,
+    ref_n, ref_median, ref_median_lease_years; walk_minutes, walk_metres; HDB comparables'
+    comparable_remaining_lease_years; white_price_reduction_sgd (November); grant band_seq.
+    Toa Payoh Hillside's 2-room Flexi now shows "1 flat with 75+ years of lease left sold".
+  - G2 fix: `panel.js` shows a `blank_reason` alone, in place of "Too few recent sales...".
+    `build-site` checks every resale row with a reason has tier none and comparable_k 0, or
+    both blank (the CCA row, which has no resale flat type: the check as first worded would
+    have failed on it), and no level figure. No web/data change (page only).
+  - G3 fix: `build-site` writes only the rates the panel shows: a closed release's final rows,
+    a launched release's newest as-at date. It checks one as-at date per release (none allowed
+    while launched: rates aren't required then), every row final when closed and none when
+    launched; rates logged as unpublished stop the build. `panel.js` shows the one date and
+    takes the label from those rows. web/data change: November's application_rates 204 -> 51
+    rows and rate_pools 80 -> 20, all as at 11 Nov 2026 and final; February and June
+    unchanged (one date each). The smoke test checks every closed panel reads "Final
+    Applications as at: <date>" and a dummy launched release (served by route, never in
+    web/data) reads "Provisional".
+- **Front-end redesign, "Void Deck" (branch redesign-void-deck, 2026-12-03).** Following an
+  design critique (made with the Impeccable skill; its files stay local and are git-ignored),
+  the page was restyled and the panel restructured. Changes:
+  - The panel opens with key facts (walk, MOP, subsidy recovery), then one table of flat
+    types (From and To prices, units).
+  - Each flat type then gets its own folding block, holding sizes, resale prices nearby and
+    its application rate.
+  - The policy tables moved to an exercise sheet ("Income ceilings and grants for this
+    exercise").
+  - The side column gains a List | Table switch: an unranked table of every Annex A row in
+    the exercise.
+  - New in the panel: Previous and Next buttons; Back and Forward now follow project
+    selection (pushState).
+  - Flat-type filter: the matching block moves first and is tinted; the others fold.
+  - Phones: an open project shows a map strip above its details.
+  - Classification colours changed to three equal-weight hues with no red.
+  - Barlow fonts are bundled in `web/vendor/fonts/` (SIL OFL), so there is no outside font
+    request.
+  - 25 new `ui_text` rows in panel_facts.csv are `not approved` until the user approves them,
+    so `build-site --publish` refuses until then.
+  - Smoke test: resale checks now find `.resale-pair[data-flat]`; new checks cover
+    Previous/Next and Back, the exercise sheet, and the exercise table.
+  - The `cream-palette` warning from the Impeccable detector stays: the ground is the brief's
+    terrazzo grey, chosen deliberately.
+  - Flat type first (same day). The user said visitors mostly know their flat type already,
+    so the panel follows that type.
+    - The prices table at the top and the notes block at the foot were removed.
+    - Each flat type's block now holds the type's whole record, in three sections: sizes and
+      prices, application rates (with the Final/Provisional line, gloss and HDB's definition),
+      and resale prices nearby (with the two-sources caveat, the middle-half gloss and HDB's
+      note).
+    - Blocks start folded, so together they list the project's flat types. The type chosen in
+      the filter opens first.
+    - The walk section drops the minutes and exit, which the key facts already show.
+    - Wording: `rate_type_heading` was replaced by `block_flats` ("Sizes and prices").
+    - The smoke test expects one identical rates line per flat type that a rate pool covers.
+- **What the larger floor area includes; balcony rows unclear (2026-12-03).** Annex A's supply
+  table heads the larger figure "Estimated Floor Area*". Its footnote is identical in February,
+  June and November 2026: "* Refers to the estimated area of the whole apartment, comprising
+  the internal floor area and the air-conditioner ledge."
+  - The floor plans in June's Annex A agree ("APPROX FLOOR AREA ... Inclusive of Internal Floor
+    Area of ... sqm and Air-Con Ledge"). So `size_heading` reads "{area} sqm including air-con
+    ledge (internal {internal} sqm)".
+  - The footnote doesn't mention balconies. The one balcony row so far is 2026-11 Toa Payoh
+    Hillside, "4-room (with balcony)", 93 / 89 sqm.
+  - November's Annex A has no floor plans, and no saved document shows one for that project.
+    Its only balcony mention is "^Selling prices are based on units without balconies." on
+    the comparables table.
+  - So balcony rows use their own row, `size_heading_balcony`, approved as "{area} sqm
+    (internal {internal} sqm)", and their block summary is unlabelled. Nothing is inferred
+    about whether the 93 sqm counts the balcony.
+  - The user chose not to save a brochure for this. **To do at each new exercise:** if a
+    saved document (for example a Flat Portal save) shows a with-balcony floor plan with an
+    "Inclusive of ..." line, flag it to the user so they can revisit this wording.
 
 ## Workarounds
 
@@ -1339,3 +1432,11 @@ comparison." The note pattern needed literal spaces,
   CONDA_PREFIX). `conda run -n bto_visualiser python -m pipeline build-site` passed.
 - **Fixtures would be about 1 MB in total (block 3 plan).** Single-page excerpts each embed their
   fonts, so the June Annex A pages and press release body are about 750 KB on their own.
+- **"A panel fact's display format says what JSON type its field is" (block 6; found
+  2026-11-29, panel gap G1).** A field can be named by several facts with different formats
+  (comparable_k by a text sentence), and the last one won. Types now come from slots.yaml, once
+  per column.
+- **"Different as_at dates are all kept" meant the page shows them all (block 6; found
+  2026-11-29, panel gap G3).** The history belongs in the tables; the page needs one date.
+  November's panel drew four copies of each rate table under the first copy's Provisional
+  badge.
